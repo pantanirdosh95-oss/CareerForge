@@ -6,7 +6,8 @@ import { compareKeywords, resumeStructureChecks, scoreChecks } from "@/lib/analy
 import { REFLECTIONS, citation } from "@/lib/content/stoic";
 import { useStore } from "@/lib/store/StoreProvider";
 import { Logo, ThemeToggle } from "../AppShell";
-import { Icon, type IconName } from "../ui/Icon";
+import { Icon } from "../ui/Icon";
+import { FeatureExplorer } from "./FeatureExplorer";
 
 function PrimaryCta({ className = "" }: { className?: string }) {
     const { data, ready } = useStore();
@@ -147,14 +148,6 @@ function ResumeDemo() {
     );
 }
 
-const CHAPTERS: { n: string; title: string; text: string; icon: IconName; points: string[] }[] = [
-    { n: "01", title: "A roadmap that knows where you are", icon: "map", text: "Ten stages from profile to offer. Each one measured from what you've actually done, so your progress is never invented.", points: ["Personalized from onboarding", "Clear next step on every page", "Readiness you can explain"] },
-    { n: "02", title: "Every application, one calm place", icon: "briefcase", text: "Cards, list, timeline or Kanban board. Status changes ripple through your dashboard, roadmap and activity automatically.", points: ["Deadlines & follow-up reminders", "Attach the resume you sent", "Drag-and-drop pipeline"] },
-    { n: "03", title: "Resumes measured against real jobs", icon: "file", text: "Store versions, compare them with job descriptions, and see missing keywords and structural fixes, with scoring explained.", points: ["Keyword & skill alignment", "11 format checks", "Analysis history"] },
-    { n: "04", title: "Skill gaps turned into projects", icon: "sprout", text: "Pick a target role, see the gap, and close it through portfolio projects worth talking about in interviews.", points: ["Role-based skill maps", "Learning roadmap", "Job-description comparison"] },
-    { n: "05", title: "Interview practice that builds calm", icon: "mic", text: "Behavioral, technical and role-specific questions with a STAR editor, feedback and a history that shows your growth.", points: ["STAR-structured answers", "Prep checklist", "Progress over time"] },
-];
-
 const CHALLENGES = [
     { q: "“I don't have any experience yet.”", a: "Projects count. CareerForge helps you pick ones that close real skill gaps and present them well.", href: "/skills" },
     { q: "“I don't know where to start.”", a: "Onboarding builds a ten-stage roadmap with exactly one next step at a time.", href: "/onboarding" },
@@ -215,25 +208,15 @@ export function LandingView() {
                     </div>
                 </section>
 
-                {/* Chapters */}
+                {/* Feature explorer */}
                 <section id="features" className="border-y border-line bg-surface/40 py-24">
                     <div className="mx-auto max-w-6xl px-5">
                         <p className="eyebrow mb-3">What&apos;s inside</p>
-                        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Five tools, <span className="font-serif font-normal italic">one connected journey.</span></h2>
-                        <ol className="mt-14 space-y-4">
-                            {CHAPTERS.map((c) => (
-                                <li key={c.n} className="group grid gap-6 rounded-2xl border border-transparent p-6 transition duration-300 hover:border-line hover:bg-surface md:grid-cols-[5rem_1.2fr_1fr] md:items-center">
-                                    <span className="font-serif text-5xl italic text-ink-soft/40 transition group-hover:text-accent">{c.n}</span>
-                                    <div>
-                                        <h3 className="flex items-center gap-2 text-xl font-semibold"><Icon name={c.icon} className="h-5 w-5 text-accent" /> {c.title}</h3>
-                                        <p className="mt-2 text-ink-soft">{c.text}</p>
-                                    </div>
-                                    <ul className="space-y-1.5 text-sm">
-                                        {c.points.map((p) => <li key={p} className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-success" />{p}</li>)}
-                                    </ul>
-                                </li>
-                            ))}
-                        </ol>
+                        <div className="flex flex-wrap items-end justify-between gap-4">
+                            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Five tools, <span className="font-serif font-normal italic">one connected journey.</span></h2>
+                            <p className="max-w-sm text-sm text-ink-soft">Pick a tool to see it in action. Everything shares the same data, so progress in one shows up everywhere.</p>
+                        </div>
+                        <FeatureExplorer />
                     </div>
                 </section>
 
