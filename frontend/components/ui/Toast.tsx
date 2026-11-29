@@ -46,7 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     <div
                         key={t.id}
                         role={t.kind === "error" ? "alert" : "status"}
-                        className="glass pointer-events-auto flex animate-pop items-start gap-3 rounded-xl px-4 py-3 shadow-[var(--shadow-lift)]"
+                        className="modal-surface pointer-events-auto flex animate-pop items-start gap-3 px-4 py-3"
                     >
                         <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${STYLES[t.kind].bg}`}><Icon name={STYLES[t.kind].icon} className="h-3.5 w-3.5" /></span>
                         <p className="flex-1 text-sm font-medium">{t.message}</p>
