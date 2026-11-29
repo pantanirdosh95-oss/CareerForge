@@ -92,7 +92,7 @@ export function DashboardView() {
 
             {!data.profile && (
                 <section className="card flex flex-col gap-4 border-accent/40 p-6 sm:flex-row sm:items-center">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-lavender-soft text-lavender-ink"><Icon name="sparkles" className="h-6 w-6" /></span>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pineapple-soft text-pineapple-ink"><Icon name="sparkles" className="h-6 w-6" /></span>
                     <div className="flex-1">
                         <h2 className="font-semibold">Personalize CareerForge in about 5 minutes</h2>
                         <p className="text-sm text-ink-soft">A short guided setup builds your roadmap, skill plan and recommendations around your goals.</p>
@@ -167,7 +167,7 @@ export function DashboardView() {
                     <StatCard label="Total tracked" value={d.apps.total} color="sky" icon="briefcase" hint="Including drafts" href="/applications" />
                     <StatCard label="Submitted" value={d.apps.submitted} color="sky" icon="send" hint="Not in Draft" />
                     <StatCard label="Pending" value={d.apps.pending} color="amber" icon="clock" hint="Waiting to hear back" />
-                    <StatCard label="Under review" value={d.apps.underReview} color="lavender" icon="eye" />
+                    <StatCard label="Under review" value={d.apps.underReview} color="pineapple" icon="eye" />
                     <StatCard label="Interviews" value={d.apps.interviews} color="amber" icon="mic" hint="Ever reached Interview" />
                     <StatCard label="Rejected" value={d.apps.rejected} color="rose" icon="x" hint="Part of every search" />
                     <StatCard label="Offers" value={d.apps.offers} color="emerald" icon="star" hint="Received" />
@@ -262,7 +262,7 @@ export function DashboardView() {
                     {d.badges.map((b) => (
                         <li
                             key={b.id}
-                            className={`flex flex-col items-center rounded-xl border p-4 text-center transition duration-300 ${b.unlocked ? "border-accent/30 bg-lavender-soft hover:-translate-y-0.5" : "border-dashed border-line opacity-70"}`}
+                            className={`flex flex-col items-center rounded-xl border p-4 text-center transition duration-300 ${b.unlocked ? "border-accent/30 bg-pineapple-soft hover:-translate-y-0.5" : "border-dashed border-line opacity-70"}`}
                         >
                             <span className={`grid h-10 w-10 place-items-center rounded-full ${b.unlocked ? "bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_6px_16px_-6px_var(--accent)]" : "bg-surface-3 text-ink-soft"}`}>
                                 <Icon name={b.unlocked ? (b.icon as IconName) : "lock"} className="h-[18px] w-[18px]" />

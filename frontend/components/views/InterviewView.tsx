@@ -36,7 +36,7 @@ export function InterviewView() {
             <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 <StatCard label="Questions practiced" value={stats.practicedCount} color="amber" icon="quote" hint={`Target: ${INTERVIEW_PRACTICE_TARGET}`} />
                 <StatCard label="Sessions" value={stats.sessions} color="amber" icon="refresh" />
-                <StatCard label="Behavioral / technical" value={`${stats.behavioral} / ${stats.technical}`} color="lavender" icon="mic" />
+                <StatCard label="Behavioral / technical" value={`${stats.behavioral} / ${stats.technical}`} color="pineapple" icon="mic" />
                 <StatCard label="Avg. self-rating" value={stats.avgRating === null ? "—" : `${stats.avgRating}/5`} color="emerald" icon="star" />
             </section>
             <div className="card p-5">

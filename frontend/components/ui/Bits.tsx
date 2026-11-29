@@ -119,7 +119,7 @@ export function StatCard({
 }
 
 export function EmptyState({
-    icon, title, children, action, color = "lavender",
+    icon, title, children, action, color = "pineapple",
 }: {
     icon: IconName;
     title: string;

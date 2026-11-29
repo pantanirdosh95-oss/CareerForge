@@ -45,7 +45,7 @@ export function HBarChart({ data, title, unit = "" }: { data: BarDatum[]; title:
 
 /** Vertical columns over time (single series). */
 export function ColumnChart({
-    data, title, color = "var(--color-lavender)", formatLabel,
+    data, title, color = "var(--color-pineapple)", formatLabel,
 }: {
     data: { key: string | number; value: number; label: string }[];
     title: string;
