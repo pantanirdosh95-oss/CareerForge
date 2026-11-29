@@ -75,7 +75,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     <span className="absolute inset-0 rounded-full bg-[var(--hud)]/20 blur-sm transition group-hover:bg-[var(--hud)]/40" />
                     <span className="relative h-2 w-2 rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" />
                 </span>
-                <span className="flex-1">Ask Forger…</span>
+                <span className="flex-1">Forger</span>
                 <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
             </button>
             <nav aria-label="Main" className="flex flex-col gap-0.5">
@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="glass sticky top-0 z-40 flex items-center justify-between border-x-0 border-t-0 px-4 py-3 lg:hidden">
                 <Logo />
                 <div className="flex items-center gap-1">
-                    <button className="btn btn-ghost btn-icon" onClick={openForge} aria-label="Ask Forger"><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /></button>
+                    <button className="btn btn-ghost btn-icon" onClick={openForge} aria-label="Open Forger"><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /></button>
                     <ThemeToggle />
                     <button className="btn btn-secondary btn-icon" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open}>
                         <Icon name="menu" className="h-4 w-4" />
@@ -153,14 +153,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <CommandConsole />
             <button
                 onClick={openForge}
-                aria-label="Ask Forger (Ctrl K)"
-                title="Ask Forger (Ctrl K)"
+                aria-label="Open Forger (Ctrl K)"
+                title="Forger (Ctrl K)"
                 className="glass fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift),0_0_30px_-8px_var(--accent)] transition hover:scale-105"
             >
                 <span className="pulse-core absolute inset-0 rounded-full border border-accent/40" aria-hidden="true" />
-                <BrandMark className="h-8 w-8 text-ink" />
+                <BrandMark className="h-7 w-7 text-ink" />
             </button>
-            <div className="hud-scan" aria-hidden="true" />
             {ready && <BootSequence />}
         </div>
     );

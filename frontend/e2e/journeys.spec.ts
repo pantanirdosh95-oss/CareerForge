@@ -89,11 +89,11 @@ test("onboarding personalizes the dashboard, roadmap and skills", async ({ page 
     await page.goto("/roadmap");
     await expect(page.getByText("Stages complete").locator("..")).toContainText(/2\s*\/ 10/);
     await page.goto("/skills");
-    await expect(page.getByText("You have this").first()).toBeVisible();
+    await expect(page.getByText(/Core · Acquired/).first()).toBeVisible();
     // learning flow
     await page.getByRole("button", { name: "Start learning" }).first().click();
     await page.getByRole("button", { name: "Mark learned" }).first().click();
-    await page.getByRole("radio", { name: /Have \(/ }).click();
+    await page.getByRole("radio", { name: /Acquired \(/ }).click();
     await expect(page.getByText("Learned here").first()).toBeVisible();
     expect(errors).toEqual([]);
 });
@@ -237,7 +237,7 @@ test("mobile layout: drawer navigation works", async ({ page }) => {
 test("Forge console answers from real data, navigates and pre-fills", async ({ page }) => {
     await setup(page);
     await page.goto("/dashboard");
-    await expect(page.getByText("FORGER · DAILY BRIEFING")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Read briefing aloud" }).or(page.getByText(/Career readiness is at/))).toBeVisible();
     await page.keyboard.press("Control+k");
     const forge = page.getByRole("dialog", { name: "Forger command console" });
     await expect(forge).toBeVisible();
@@ -253,7 +253,7 @@ test("Forge console answers from real data, navigates and pre-fills", async ({ p
     await page.getByRole("button", { name: "Add application", exact: true }).last().click();
     await expect(page.getByRole("button", { name: "Google", exact: true })).toBeVisible();
 
-    await page.getByRole("button", { name: /Ask Forger/ }).first().click();
+    await page.getByRole("button", { name: /Open Forger/ }).first().click();
     await forge.getByRole("textbox", { name: "Command" }).fill("open skills page");
     await forge.getByRole("textbox", { name: "Command" }).press("Enter");
     await expect(page).toHaveURL(/\/skills/);

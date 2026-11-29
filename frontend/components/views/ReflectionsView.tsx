@@ -25,7 +25,7 @@ export function ReflectionsView() {
 
     return (
         <div className="space-y-8">
-            <PageHeader color="gold" icon="feather" eyebrow="Reflections" title="The inner side of the search" subtitle="Short readings from the Stoics on discipline, patience and rejection, with a private place to think them through." />
+            <PageHeader color="gold" icon="feather" eyebrow="Reflections" title="The inner side of the search" subtitle="Short readings from great thinkers on discipline, patience and rejection, with a private place to think them through." />
 
             <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
                 <figure className="card relative overflow-hidden p-8 sm:p-10">

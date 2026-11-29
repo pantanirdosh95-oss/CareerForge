@@ -4,6 +4,7 @@
 import { GUIDES, type Guide } from "./content/guides";
 import { INTERVIEW_CHECKLIST, INTERVIEW_PRACTICE_TARGET, QUESTION_BANK } from "./content/interview";
 import { PROJECTS, type ProjectIdea } from "./content/projects";
+import { greetingFor } from "./locale";
 import { ROLE_SKILLS, findSkillDef, type RoleSkill } from "./content/skills";
 import type { AppData, Application, ApplicationStatus, Profile, ResumeAnalysis } from "./types";
 
@@ -503,8 +504,7 @@ export function levelInfo(xp: number) {
 /** A short spoken/typed status briefing built from real data. */
 export function briefing(data: AppData, now: number): string {
     const name = data.profile?.name.split(" ")[0];
-    const hour = new Date(now).getHours();
-    const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    const greet = greetingFor(now);
     const stages = roadmap(data);
     const score = readiness(stages);
     const apps = applicationStats(data.applications);

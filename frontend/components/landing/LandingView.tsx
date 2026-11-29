@@ -194,7 +194,7 @@ const AUDIENCES: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const FAQ = [
-    { q: "What is CareerForge?", a: "A career workspace that connects everything in your job search: a personal roadmap, an application tracker, resume analysis, skill-gap planning, interview practice and Stoic reflections. Every part shares the same data, so progress in one place shows up everywhere." },
+    { q: "What is CareerForge?", a: "A career workspace that connects everything in your job search: a personal roadmap, an application tracker, resume analysis, skill-gap planning, interview practice and daily reflections. Every part shares the same data, so progress in one place shows up everywhere." },
     { q: "Does it work outside the United States?", a: "Yes. Roadmaps, resume analysis, skill planning and interview practice work for any job market. Worldwide job discovery is on the way and will cover companies hiring across many countries." },
     { q: "Is Forger an AI?", a: "Forger, the assistant inside CareerForge, currently understands a fixed set of commands about your saved data. The full AI mentor, with natural conversation and personalized coaching, is incoming. We'll always label which answers come from AI." },
     { q: "How are resume scores calculated?", a: "Keyword match compares known skills in a job description with your resume; format checks are 11 transparent rules worth 100 points. They're estimates to guide your edits. No tool can promise how a specific employer will score you." },
@@ -202,9 +202,9 @@ const FAQ = [
     { q: "Can I use it on my phone?", a: "Yes. Every page works on phones, tablets and desktops, in light and dark themes." },
 ];
 
-// ---------- Stoic section: a new reflection on every visit ----------
+// ---------- Wisdom section: a new reflection on every visit ----------
 
-function StoicSection() {
+function WisdomSection() {
     const [r, setR] = useState<Reflection | null>(null);
     const pick = (avoid?: string) => {
         const pool = REFLECTIONS.filter((x) => x.kind !== "reflection" && x.id !== avoid);
@@ -226,7 +226,7 @@ function StoicSection() {
             </div>
             <div className="relative mx-auto max-w-4xl px-5 text-center">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent-ink shadow-[0_0_40px_-10px_var(--accent)]"><Icon name="feather" className="h-6 w-6" /></span>
-                <p className="eyebrow mt-6">Stoic wisdom for the search</p>
+                <p className="eyebrow mt-6">Timeless wisdom for the search</p>
                 <div className="min-h-[14rem]">
                     {r && (
                         <figure key={r.id} style={{ animation: "rise 0.7s cubic-bezier(0.2,0.8,0.2,1) both" }}>
@@ -274,7 +274,7 @@ function ForgerLauncher() {
                 className="glass relative grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift),0_0_30px_-8px_var(--accent)] transition hover:scale-105"
             >
                 <span className="pulse-core absolute inset-0 rounded-full border border-accent/40" aria-hidden="true" />
-                <BrandMark className="h-8 w-8 text-ink" />
+                <BrandMark className="h-7 w-7 text-ink" />
             </button>
         </div>
     );
@@ -381,7 +381,7 @@ export function LandingView() {
                 {/* Worldwide */}
                 <section id="global" className="py-24">
                     <div className="mx-auto max-w-6xl px-5">
-                        <SectionHead eyebrow="Built for students everywhere" title="Questions from every corner of the world," accent="answered." text="Students from Lagos to Tokyo face the same hard questions. Spin the globe to see what they ask, and how CareerForge helps." />
+                        <SectionHead eyebrow="Built for students everywhere" title="The world is small." accent="So are its questions." text="Wherever you are, the questions are the same, and we're here to answer every one of them. Spin the globe to see what students ask." />
                         <div className="mt-12" data-reveal><Globe /></div>
                     </div>
                 </section>
@@ -476,7 +476,7 @@ export function LandingView() {
                     </div>
                 </section>
 
-                <StoicSection />
+                <WisdomSection />
 
                 {/* FAQ */}
                 <section id="faq" className="py-24">

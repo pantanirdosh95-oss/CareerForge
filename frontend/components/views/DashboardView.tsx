@@ -1,28 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { citation, reflectionForDay } from "@/lib/content/stoic";
+import { cityFromTimeZone, greetingFor } from "@/lib/locale";
 import {
-    achievements, applicationStats, briefing, interviewStats, readiness, reminders, resumeStats, roadmap, skillStats, suggestions,
-    weeklyActivity, weeklyProgress,
+    achievements, applicationStats, briefing, interviewStats, levelInfo, readiness, reminders, resumeStats, roadmap,
+    skillStats, suggestions, weeklyActivity, weeklyProgress, xpBreakdown,
 } from "@/lib/selectors";
+import { canSpeak, speak, stopSpeaking } from "@/lib/sound";
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { APPLICATION_STATUSES, type WeeklyGoals } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
-import { cityFromTimeZone, greetingFor } from "@/lib/locale";
 import { ColumnChart, HBarChart } from "../charts";
+import { openForge } from "../hud/CommandConsole";
+import { useTypewriter } from "../hud/Hud";
 import { SECTION, STATUS_META } from "../theme";
-import { TipCard } from "../TipCard";
-import { AnimatedNumber, EmptyState, SectionTitle, StatCard, formatDate, timeAgo } from "../ui/Bits";
+import { AnimatedNumber, EmptyState, formatDate, timeAgo } from "../ui/Bits";
 import { TextField } from "../ui/Field";
 import { Icon, type IconName } from "../ui/Icon";
 import { Modal } from "../ui/Modal";
-import { ProgressBar } from "../ui/Progress";
-import { openForge } from "../hud/CommandConsole";
-import { ArcCore, useTypewriter } from "../hud/Hud";
-import { canSpeak, speak, stopSpeaking } from "@/lib/sound";
+import { ProgressBar, ProgressRing } from "../ui/Progress";
 import { ActivityIcon } from "./ActivityView";
+
+function Panel({ title, action, children, className = "" }: { title?: string; action?: ReactNode; children: ReactNode; className?: string }) {
+    return (
+        <section className={`card p-5 sm:p-6 ${className}`}>
+            {(title || action) && (
+                <div className="mb-4 flex items-center justify-between gap-3">
+                    {title && <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>}
+                    {action}
+                </div>
+            )}
+            {children}
+        </section>
+    );
+}
+
+const more = (href: string, label = "View all") => (
+    <Link href={href} className="inline-flex items-center gap-1 text-xs font-medium text-ink-soft transition hover:text-ink">{label} <Icon name="arrowRight" className="h-3.5 w-3.5" /></Link>
+);
 
 export function DashboardView() {
     const { data } = useStore();
@@ -39,6 +56,7 @@ export function DashboardView() {
             skills: skillStats(data),
             interview: interviewStats(data),
             badges: achievements(data),
+            level: levelInfo(xpBreakdown(data).total),
         };
     }, [data]);
     const time = useMemo(
@@ -54,194 +72,177 @@ export function DashboardView() {
     );
 
     const firstName = data.profile?.name.split(" ")[0];
-    const next = d.stages.filter((s) => !s.done).slice(0, 3);
-    const greeting = now ? greetingFor(now) : "Hello";
+    const next = d.stages.filter((s) => !s.done);
+    const city = now ? cityFromTimeZone() : null;
+    const projectsDone = data.projects.filter((p) => p.status === "done").length;
+    const unlocked = d.badges.filter((b) => b.unlocked).length;
 
     return (
-        <div className="space-y-8">
-            {/* Hero */}
-            <header className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-surface via-surface to-surface-2 p-6 sm:p-8">
-                <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
-                <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-                    <div>
-                        <p className="eyebrow mb-2">{now ? `${formatDate(now, { weekday: "long", month: "long", day: "numeric" })}${cityFromTimeZone() ? ` · ${cityFromTimeZone()}` : ""}` : "Dashboard"}</p>
-                        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                            {firstName ? <>{greeting}, <span className="text-gradient">{firstName}</span></> : <>Your career <span className="text-gradient">command center</span></>}
+        <div className="space-y-6">
+            {/* ===== Hero + readiness ===== */}
+            <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+                <section className="card relative overflow-hidden p-6 sm:p-8">
+                    <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
+                    <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-accent-2/15 blur-3xl" aria-hidden="true" />
+                    <div className="relative">
+                        <p className="text-xs font-medium text-ink-soft">{now ? formatDate(now, { weekday: "long", month: "long", day: "numeric" }) : ""}{city ? ` · ${city}` : ""}</p>
+                        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                            {now ? greetingFor(now) : "Hello"}{firstName ? <>, <span className="text-gradient">{firstName}</span></> : ""}
                         </h1>
-                        <Briefing text={time.briefing} voice={data.settings.voice} />
+                        <Briefing text={time.briefing} />
                         <div className="mt-6 flex flex-wrap gap-2">
-                            {next[0] ? (
-                                <Link href={next[0].href} className="btn btn-primary">{next[0].cta} <Icon name="arrowRight" className="h-4 w-4" /></Link>
-                            ) : null}
+                            {next[0] && <Link href={next[0].href} className="btn btn-primary">{next[0].cta} <Icon name="arrowRight" className="h-4 w-4" /></Link>}
                             <Link href="/applications?new=1" className="btn btn-secondary"><Icon name="plus" className="h-4 w-4" /> Add application</Link>
-                            <button className="btn btn-ghost" onClick={openForge}><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /> Ask Forgerr</button>
+                            <button className="btn btn-ghost" onClick={openForge}><Icon name="sparkles" className="h-4 w-4 text-accent-ink" /> Forger</button>
                         </div>
                     </div>
-                    <Link href="/roadmap" className="group mx-auto flex flex-col items-center" aria-label={`Career readiness ${d.score}%. Open roadmap`}>
-                        <div className="rounded-full">
-                        <ArcCore value={d.score} label="Career readiness" size={210}>
-                            <div>
-                                <p className="hud-text text-4xl font-semibold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
-                                <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-ink-soft">Readiness</p>
-                                <p className="text-[11px] text-ink-soft">{d.stages.filter((s) => s.done).length}/10 stages</p>
-                            </div>
-                        </ArcCore>
+                </section>
+
+                <Link href="/roadmap" className="card card-hover flex flex-col items-center justify-center p-6 text-center" aria-label={`Career readiness ${d.score}%. Open roadmap`}>
+                    <ProgressRing value={d.score} label="Career readiness" color="var(--color-accent)" size={150} stroke={11}>
+                        <div>
+                            <p className="text-4xl font-bold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
+                            <p className="text-[11px] text-ink-soft">readiness</p>
                         </div>
-                        <span className="mt-1 text-xs text-ink-soft transition group-hover:text-ink">Open roadmap →</span>
-                    </Link>
-                </div>
-            </header>
+                    </ProgressRing>
+                    <p className="mt-3 text-sm font-medium">{d.stages.filter((s) => s.done).length} of 10 stages complete</p>
+                    <div className="mt-4 w-full rounded-xl bg-surface-2/60 px-4 py-3 text-left">
+                        <div className="flex items-baseline justify-between text-xs">
+                            <span className="font-semibold">Level {d.level.level} · {d.level.title}</span>
+                            <span className="tabular-nums text-ink-soft">{d.level.intoLevel}/{d.level.levelSize} XP</span>
+                        </div>
+                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700" style={{ width: `${d.level.progress}%` }} /></div>
+                    </div>
+                </Link>
+            </div>
 
             {!data.profile && (
-                <section className="card flex flex-col gap-4 border-accent/40 p-6 sm:flex-row sm:items-center">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-azure-soft text-azure-ink"><Icon name="sparkles" className="h-6 w-6" /></span>
+                <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-ink"><Icon name="sparkles" className="h-5 w-5" /></span>
                     <div className="flex-1">
-                        <h2 className="font-semibold">Personalize CareerForge in about 5 minutes</h2>
-                        <p className="text-sm text-ink-soft">A short guided setup builds your roadmap, skill plan and recommendations around your goals.</p>
+                        <p className="font-semibold">Personalize CareerForge in about 5 minutes</p>
+                        <p className="text-sm text-ink-soft">A short setup builds your roadmap, skill plan and recommendations around your goals.</p>
                     </div>
                     <Link href="/onboarding" className="btn btn-primary">Start setup <Icon name="arrowRight" className="h-4 w-4" /></Link>
                 </section>
             )}
 
-            {/* Suggestions + reflection */}
-            <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
-                <div className="card p-6">
-                    <SectionTitle action={<Link href="/roadmap" className="text-xs font-medium text-ink-soft hover:text-ink">Full roadmap →</Link>}>Recommended next</SectionTitle>
-                    <ul className="stagger space-y-2.5">
-                        {time.suggestions.map((s, i) => {
+            {/* ===== Key numbers ===== */}
+            <section className="card grid grid-cols-2 divide-line overflow-hidden sm:grid-cols-4 sm:divide-x" aria-label="Key numbers">
+                {([
+                    ["Applications", d.apps.total, "briefcase", `${d.apps.counts.Draft} drafts`, "/applications"],
+                    ["Submitted", d.apps.submitted, "send", `${d.apps.pending + d.apps.underReview} awaiting reply`, "/applications"],
+                    ["Interviews", d.apps.interviews, "mic", `${d.interview.practicedCount} questions practiced`, "/interview"],
+                    ["Offers", d.apps.offers, "trophy", d.apps.accepted ? `${d.apps.accepted} accepted` : "keep going", "/applications"],
+                ] as [string, number, IconName, string, string][]).map(([label, v, icon, sub, href]) => (
+                    <Link key={label} href={href} className="group flex items-center gap-4 p-5 transition hover:bg-surface-2/40">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent-ink transition group-hover:scale-105"><Icon name={icon} className="h-5 w-5" /></span>
+                        <div className="min-w-0">
+                            <p className="text-xs text-ink-soft">{label}</p>
+                            <p className="text-2xl font-bold leading-tight"><AnimatedNumber value={v} /></p>
+                            <p className="truncate text-[11px] text-ink-soft">{sub}</p>
+                        </div>
+                    </Link>
+                ))}
+            </section>
+
+            {/* ===== Next steps + reflection ===== */}
+            <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+                <Panel title="Recommended next" action={more("/roadmap", "Roadmap")}>
+                    <ul className="space-y-2">
+                        {time.suggestions.map((s) => {
                             const c = SECTION[s.color];
                             return (
-                                <li key={s.id} style={{ ["--i" as string]: i }} className="group flex items-start gap-3 rounded-xl border border-line bg-surface-2/50 p-3.5 transition hover:border-line-strong">
+                                <li key={s.id} className="group flex items-center gap-3 rounded-xl border border-line bg-surface-2/40 p-3 transition hover:border-line-strong">
                                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${c.soft} ${c.ink}`}><Icon name={s.icon as IconName} className="h-4 w-4" /></span>
                                     <div className="min-w-0 flex-1">
                                         <p className="text-sm font-semibold">{s.title}</p>
-                                        <p className="text-xs leading-relaxed text-ink-soft">{s.body}</p>
+                                        <p className="truncate text-xs text-ink-soft">{s.body}</p>
                                     </div>
-                                    <div className="flex shrink-0 items-center gap-1">
-                                        <Link href={s.href} className="btn btn-secondary btn-sm">{s.cta}</Link>
-                                        <button className="btn btn-ghost btn-icon opacity-60 group-hover:opacity-100" onClick={() => dispatch({ type: "suggestion/dismiss", id: s.id })} aria-label={`Dismiss: ${s.title}`} title="Dismiss">
-                                            <Icon name="x" className="h-3.5 w-3.5" />
-                                        </button>
-                                    </div>
+                                    <Link href={s.href} className="btn btn-secondary btn-sm">{s.cta}</Link>
+                                    <button className="btn btn-ghost btn-icon opacity-50 transition group-hover:opacity-100" onClick={() => dispatch({ type: "suggestion/dismiss", id: s.id })} aria-label={`Dismiss: ${s.title}`}><Icon name="x" className="h-3.5 w-3.5" /></button>
                                 </li>
                             );
                         })}
-                        {next.slice(0, Math.max(0, 3 - time.suggestions.length)).map((s, i) => {
+                        {next.slice(0, Math.max(0, 3 - time.suggestions.length)).map((s) => {
                             const c = SECTION[s.color];
                             return (
-                                <li key={s.id} style={{ ["--i" as string]: time.suggestions.length + i }} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/50 p-3.5">
-                                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sm font-semibold ${c.soft} ${c.ink}`}>{s.step}</span>
+                                <li key={s.id} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/40 p-3">
+                                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sm font-bold ${c.soft} ${c.ink}`}>{s.step}</span>
                                     <div className="min-w-0 flex-1">
                                         <p className="text-sm font-semibold">{s.title}</p>
-                                        <p className="text-xs text-ink-soft">{s.detail}</p>
+                                        <p className="truncate text-xs text-ink-soft">{s.detail}</p>
                                     </div>
                                     <Link href={s.href} className="btn btn-secondary btn-sm">{s.cta}</Link>
                                 </li>
                             );
                         })}
-                        {time.suggestions.length === 0 && next.length === 0 && <li className="text-sm text-ink-soft">You&apos;re all caught up. Take a breath.</li>}
+                        {time.suggestions.length === 0 && next.length === 0 && <li className="text-sm text-ink-soft">You&apos;re all caught up.</li>}
                     </ul>
-                </div>
+                </Panel>
 
-                {data.settings.showReflections && (
+                {data.settings.showReflections ? (
                     <figure className="card relative flex flex-col overflow-hidden p-6">
-                        <div className="pointer-events-none absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-gold/10 blur-2xl" aria-hidden="true" />
-                        <p className="eyebrow mb-3 flex items-center gap-2"><Icon name="feather" className="h-3.5 w-3.5" /> Daily reflection</p>
-                        <blockquote className="text-xl leading-snug">
-                            {time.reflection.kind === "quote" ? `“${time.reflection.text}”` : time.reflection.text}
-                        </blockquote>
-                        <figcaption className="mt-3 text-xs text-ink-soft">
-                            {time.reflection.kind === "paraphrase" && <span className="chip mr-1.5">Paraphrase</span>}
-                            {citation(time.reflection)}
-                        </figcaption>
-                        <p className="mt-4 border-t border-line pt-4 text-sm text-ink-soft">{time.reflection.application}</p>
-                        <Link href="/reflections" className="mt-auto pt-4 text-xs font-medium text-accent-ink hover:underline">Reflect & journal →</Link>
+                        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent-2/15 blur-2xl" aria-hidden="true" />
+                        <p className="flex items-center gap-2 text-xs font-semibold text-ink-soft"><Icon name="feather" className="h-3.5 w-3.5 text-accent-ink" /> Daily reflection</p>
+                        <blockquote className="mt-3 text-lg font-semibold leading-snug">{time.reflection.kind === "quote" ? `“${time.reflection.text}”` : time.reflection.text}</blockquote>
+                        <figcaption className="mt-2 text-xs text-ink-soft">{citation(time.reflection)}</figcaption>
+                        <p className="mt-4 border-t border-line pt-3 text-sm text-ink-soft">{time.reflection.application}</p>
+                        <Link href="/reflections" className="mt-auto pt-3 text-xs font-medium text-accent-ink hover:underline">Reflect & journal →</Link>
                     </figure>
+                ) : (
+                    <WeeklyGoalsCard weekly={time.weekly} goals={data.weeklyGoals} />
                 )}
-            </section>
+            </div>
 
-            <TipCard context="dashboard" />
-
-            {/* Application stats */}
-            <section aria-labelledby="apps-stats">
-                <SectionTitle id="apps-stats" action={<Link href="/applications" className="text-xs font-medium text-ink-soft hover:text-ink">Open tracker →</Link>}>Applications</SectionTitle>
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                    <StatCard label="Total tracked" value={d.apps.total} color="sky" icon="briefcase" hint="Including drafts" href="/applications" />
-                    <StatCard label="Submitted" value={d.apps.submitted} color="sky" icon="send" hint="Not in Draft" />
-                    <StatCard label="Pending" value={d.apps.pending} color="amber" icon="clock" hint="Waiting to hear back" />
-                    <StatCard label="Under review" value={d.apps.underReview} color="azure" icon="eye" />
-                    <StatCard label="Interviews" value={d.apps.interviews} color="amber" icon="mic" hint="Ever reached Interview" />
-                    <StatCard label="Rejected" value={d.apps.rejected} color="rose" icon="x" hint="Part of every search" />
-                    <StatCard label="Offers" value={d.apps.offers} color="emerald" icon="star" hint="Received" />
-                    <StatCard label="Accepted" value={d.apps.accepted} color="teal" icon="trophy" />
-                </div>
-            </section>
-
-            {/* Charts */}
-            <section className="grid gap-6 lg:grid-cols-2">
-                <div className="card p-6">
-                    <SectionTitle>Pipeline by status</SectionTitle>
+            {/* ===== Charts ===== */}
+            <div className="grid gap-6 lg:grid-cols-2">
+                <Panel title="Pipeline" action={more("/applications", "Tracker")}>
                     {d.apps.total === 0 ? (
-                        <EmptyState icon="briefcase" title="No applications yet" color="sky" action={<Link href="/applications?new=1" className="btn btn-primary btn-sm">Add your first</Link>}>
-                            Your pipeline appears once you track applications.
-                        </EmptyState>
+                        <EmptyState icon="briefcase" title="No applications yet" color="sky" action={<Link href="/applications?new=1" className="btn btn-primary btn-sm">Add your first</Link>}>Your pipeline appears once you track applications.</EmptyState>
                     ) : (
-                        <HBarChart
-                            title="Applications by current status"
-                            data={APPLICATION_STATUSES.map((s) => ({ label: s, value: d.apps.counts[s], color: STATUS_META[s].hex, symbol: STATUS_META[s].symbol }))}
-                        />
+                        <HBarChart title="Applications by current status" data={APPLICATION_STATUSES.map((s) => ({ label: s, value: d.apps.counts[s], color: STATUS_META[s].hex, symbol: STATUS_META[s].symbol }))} />
                     )}
-                </div>
-                <div className="card p-6">
-                    <SectionTitle>Weekly activity</SectionTitle>
-                    <p className="-mt-2 mb-3 text-xs text-ink-soft">Meaningful actions logged in each of the last 8 weeks.</p>
-                    <ColumnChart
-                        title="Actions per week, last 8 weeks"
-                        color="var(--color-accent)"
-                        data={time.activity.map((w) => ({ key: w.from, value: w.count, label: formatDate(w.from, { month: "short", day: "numeric" }) }))}
-                    />
-                </div>
+                </Panel>
+                <Panel title="Weekly activity" action={more("/activity", "History")}>
+                    <ColumnChart title="Actions per week, last 8 weeks" color="var(--color-accent)" data={time.activity.map((w) => ({ key: w.from, value: w.count, label: formatDate(w.from, { month: "short", day: "numeric" }) }))} />
+                </Panel>
+            </div>
+
+            {/* ===== Progress across the workspace ===== */}
+            <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Progress">
+                {([
+                    { title: "Resume", href: "/resumes", icon: "file", value: d.res.bestMatch ?? 0, big: d.res.bestMatch === null ? "—" : `${d.res.bestMatch}%`, sub: d.res.uploaded ? `best match · ${d.res.uploaded} uploaded` : "upload to analyze", color: "var(--color-rose)" },
+                    { title: "Skills", href: "/skills", icon: "sprout", value: d.skills.coverage, big: `${d.skills.coverage}%`, sub: d.skills.gap.role ? `core coverage · ${d.skills.needsImprovement} to learn` : "set a target role", color: "var(--color-emerald)" },
+                    { title: "Interview", href: "/interview", icon: "mic", value: d.interview.progress, big: `${d.interview.progress}%`, sub: `${d.interview.practicedCount} practiced · ${d.interview.checklistDone}/${d.interview.checklistTotal} checklist`, color: "var(--color-amber)" },
+                    { title: "Projects", href: "/projects", icon: "lightbulb", value: data.projects.length ? (projectsDone / data.projects.length) * 100 : 0, big: `${projectsDone}`, sub: `${data.projects.length - projectsDone} in progress`, color: "var(--color-gold)" },
+                ] as { title: string; href: string; icon: IconName; value: number; big: string; sub: string; color: string }[]).map((m) => (
+                    <Link key={m.title} href={m.href} className="card card-hover flex items-center gap-4 p-4">
+                        <ProgressRing value={m.value} label={`${m.title} progress`} color={m.color} size={64} stroke={7}>
+                            <Icon name={m.icon} className="h-5 w-5 text-ink-soft" />
+                        </ProgressRing>
+                        <div className="min-w-0">
+                            <p className="text-xs text-ink-soft">{m.title}</p>
+                            <p className="text-xl font-bold">{m.big}</p>
+                            <p className="truncate text-[11px] text-ink-soft">{m.sub}</p>
+                        </div>
+                    </Link>
+                ))}
             </section>
 
-            {/* Resume / skills / interview */}
-            <section className="grid gap-6 md:grid-cols-3">
-                <Panel title="Resumes" href="/resumes" color="rose" icon="file">
-                    <Metric label="Uploaded" value={d.res.uploaded} />
-                    <Metric label="Analyzed" value={d.res.analyzed} />
-                    <Metric label="Latest match" value={d.res.latestMatch === null ? "—" : `${d.res.latestMatch}%`} />
-                    <Metric label="Best match" value={d.res.bestMatch === null ? "—" : `${d.res.bestMatch}%`} />
-                    <p className="col-span-2 text-[11px] text-ink-soft">Match = share of a job&apos;s keywords found in your resume (estimate).</p>
-                </Panel>
-                <Panel title="Skills" href="/skills" color="emerald" icon="sprout">
-                    <Metric label="Identified" value={d.skills.identified} />
-                    <Metric label="Learning" value={d.skills.learning} />
-                    <Metric label="To improve" value={d.skills.needsImprovement} />
-                    <Metric label="Completed" value={d.skills.completed} />
-                    {d.skills.gap.role && <div className="col-span-2"><ProgressBar value={d.skills.coverage} label={`${d.skills.gap.role} core skills`} color="bg-emerald" size="sm" /></div>}
-                </Panel>
-                <Panel title="Interview prep" href="/interview" color="amber" icon="mic">
-                    <Metric label="Questions" value={d.interview.practicedCount} />
-                    <Metric label="Sessions" value={d.interview.sessions} />
-                    <Metric label="Checklist" value={`${d.interview.checklistDone}/${d.interview.checklistTotal}`} />
-                    <Metric label="Avg. self-rating" value={d.interview.avgRating ?? "—"} />
-                    <div className="col-span-2"><ProgressBar value={d.interview.progress} label="Preparation" color="bg-amber" size="sm" /></div>
-                </Panel>
-            </section>
-
-            {/* Reminders + weekly goals */}
-            <section className="grid gap-6 lg:grid-cols-2">
-                <div className="card p-6">
-                    <SectionTitle>Upcoming reminders</SectionTitle>
+            {/* ===== Reminders + goals ===== */}
+            <div className="grid gap-6 lg:grid-cols-2">
+                <Panel title="Upcoming" action={more("/applications", "Tracker")}>
                     {time.reminders.length === 0 ? (
-                        <p className="text-sm text-ink-soft">Nothing due in the next 7 days. Add a deadline or follow-up date to an application to see reminders here.</p>
+                        <p className="text-sm text-ink-soft">Nothing due in the next 7 days. Add deadlines or follow-up dates to applications to see them here.</p>
                     ) : (
                         <ul className="space-y-2">
                             {time.reminders.map((r) => (
-                                <li key={`${r.app.id}-${r.kind}`} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/50 px-3 py-2.5 text-sm">
-                                    <Icon name={r.kind === "deadline" ? "flag" : "bell"} className="h-4 w-4 shrink-0 text-ink-soft" />
+                                <li key={`${r.app.id}-${r.kind}`} className="flex items-center gap-3 rounded-xl bg-surface-2/50 px-3 py-2.5 text-sm">
+                                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-ink"><Icon name={r.kind === "deadline" ? "flag" : "bell"} className="h-4 w-4" /></span>
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate font-medium">{r.app.company} · {r.app.title}</p>
-                                        <p className="text-xs text-ink-soft">{r.kind === "deadline" ? "Application deadline" : "Follow up"} · {formatDate(r.date)}</p>
+                                        <p className="text-xs text-ink-soft">{r.kind === "deadline" ? "Deadline" : "Follow up"} · {formatDate(r.date)}</p>
                                     </div>
                                     <span className={`chip ${r.daysLeft < 0 ? "bg-danger/15 text-danger" : r.daysLeft <= 1 ? "bg-amber-soft text-amber-ink" : ""}`}>
                                         {r.daysLeft < 0 ? `${-r.daysLeft}d overdue` : r.daysLeft === 0 ? "Today" : `in ${r.daysLeft}d`}
@@ -250,104 +251,66 @@ export function DashboardView() {
                             ))}
                         </ul>
                     )}
-                    <p className="mt-4 text-[11px] text-ink-soft">In-app reminders only. Email and push notifications require the backend (not yet built).</p>
-                </div>
-                <WeeklyGoalsCard weekly={time.weekly} goals={data.weeklyGoals} />
-            </section>
+                </Panel>
+                {data.settings.showReflections ? <WeeklyGoalsCard weekly={time.weekly} goals={data.weeklyGoals} /> : <div />}
+            </div>
 
-            {/* Achievements */}
-            <section className="card p-6" aria-labelledby="achievements">
-                <SectionTitle id="achievements">
-                    Milestones <span className="ml-1 text-sm font-normal text-ink-soft">{d.badges.filter((b) => b.unlocked).length} of {d.badges.length}</span>
-                </SectionTitle>
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    {d.badges.map((b) => (
-                        <li
-                            key={b.id}
-                            className={`flex flex-col items-center rounded-xl border p-4 text-center transition duration-300 ${b.unlocked ? "border-accent/30 bg-azure-soft hover:-translate-y-0.5" : "border-dashed border-line opacity-70"}`}
-                        >
-                            <span className={`grid h-10 w-10 place-items-center rounded-full ${b.unlocked ? "bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_6px_16px_-6px_var(--accent)]" : "bg-surface-3 text-ink-soft"}`}>
-                                <Icon name={b.unlocked ? (b.icon as IconName) : "lock"} className="h-[18px] w-[18px]" />
-                            </span>
-                            <p className="mt-2 text-xs font-semibold leading-tight">{b.title}</p>
-                            <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">{b.description}</p>
-                            <span className="sr-only">{b.unlocked ? "Unlocked" : "Locked"}</span>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-
-            {/* Recent activity */}
-            <section className="card p-6">
-                <SectionTitle action={<Link href="/activity" className="text-xs font-medium text-ink-soft hover:text-ink">View all →</Link>}>Recent activity</SectionTitle>
-                {data.activity.length === 0 ? (
-                    <p className="text-sm text-ink-soft">Your actions across CareerForge will appear here automatically.</p>
-                ) : (
-                    <ul className="space-y-2.5">
-                        {data.activity.slice(0, 6).map((a) => (
-                            <li key={a.id} className="flex items-center gap-3 text-sm">
-                                <ActivityIcon type={a.type} />
-                                <span className="flex-1">{a.message}</span>
-                                <time className="shrink-0 text-xs text-ink-soft" dateTime={new Date(a.at).toISOString()}>{now ? timeAgo(a.at, now) : ""}</time>
-                            </li>
+            {/* ===== Milestones + recent activity ===== */}
+            <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+                <Panel title={`Milestones · ${unlocked} of ${d.badges.length}`} action={<span className="text-xs text-ink-soft">{Math.round((unlocked / d.badges.length) * 100)}%</span>}>
+                    <div id="achievements" className="grid grid-cols-5 gap-2 sm:grid-cols-7">
+                        {d.badges.map((b) => (
+                            <div key={b.id} title={`${b.title}: ${b.description}${b.unlocked ? "" : " (locked)"}`}
+                                className={`group grid aspect-square place-items-center rounded-xl transition duration-300 ${b.unlocked ? "bg-gradient-to-br from-accent to-accent-2 text-white shadow-[0_8px_20px_-10px_var(--accent)] hover:-translate-y-0.5" : "border border-dashed border-line-strong text-ink-soft/60"}`}>
+                                <Icon name={b.unlocked ? (b.icon as IconName) : "lock"} className="h-5 w-5" />
+                                <span className="sr-only">{b.title}: {b.unlocked ? "unlocked" : "locked"}</span>
+                            </div>
                         ))}
-                    </ul>
-                )}
-            </section>
+                    </div>
+                    <p className="mt-3 text-xs text-ink-soft">Hover a badge to see what it&apos;s for.</p>
+                </Panel>
+                <Panel title="Recent activity" action={more("/activity")}>
+                    {data.activity.length === 0 ? (
+                        <p className="text-sm text-ink-soft">Your actions across CareerForge appear here automatically.</p>
+                    ) : (
+                        <ul className="space-y-2.5">
+                            {data.activity.slice(0, 6).map((a) => (
+                                <li key={a.id} className="flex items-center gap-3 text-sm">
+                                    <ActivityIcon type={a.type} />
+                                    <span className="min-w-0 flex-1 truncate">{a.message}</span>
+                                    <time className="shrink-0 text-xs text-ink-soft" dateTime={new Date(a.at).toISOString()}>{now ? timeAgo(a.at, now) : ""}</time>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </Panel>
+            </div>
         </div>
     );
 }
 
-/** Forger's daily briefing, typed out; optionally spoken aloud. */
-function Briefing({ text, voice }: { text: string; voice: boolean }) {
-    const { shown, done } = useTypewriter(text, 16);
+/** Forger's daily briefing, typed out; optionally read aloud. */
+function Briefing({ text }: { text: string }) {
+    const { shown, done } = useTypewriter(text, 14);
     const [speaking, setSpeaking] = useState(false);
     return (
-        <div className="mt-4 max-w-xl rounded-lg border border-line bg-surface-2/40 px-4 py-3">
-            <div className="mb-1 flex items-center justify-between gap-2">
-                <p className="hud-text text-[10px] tracking-[0.2em]">FORGER · DAILY BRIEFING</p>
-                {canSpeak() && text && (
-                    <button
-                        className="btn btn-ghost btn-sm -my-1"
-                        onClick={() => {
-                            if (speaking) { stopSpeaking(); setSpeaking(false); return; }
-                            speak(text);
-                            setSpeaking(true);
-                            setTimeout(() => setSpeaking(false), Math.max(3000, text.length * 65));
-                        }}
-                        aria-label={speaking ? "Stop reading briefing" : "Read briefing aloud"}
-                        title={voice ? "Read aloud" : "Read aloud (turn on Forger voice in Settings to hear answers automatically)"}
-                    >
-                        <Icon name={speaking ? "volumeOff" : "volume"} className="h-4 w-4" />
-                    </button>
-                )}
-            </div>
-            <p className={`text-sm leading-relaxed text-ink-soft ${!done ? "caret" : ""}`} aria-live="polite">{shown}</p>
-        </div>
-    );
-}
-
-function Panel({ title, href, color, icon, children }: { title: string; href: string; color: keyof typeof SECTION; icon: IconName; children: React.ReactNode }) {
-    const c = SECTION[color];
-    return (
-        <div className="card card-hover p-5">
-            <div className="mb-4 flex items-center justify-between">
-                <h2 className="flex items-center gap-2 text-sm font-semibold">
-                    <span className={`grid h-7 w-7 place-items-center rounded-lg ${c.soft} ${c.ink}`}><Icon name={icon} className="h-3.5 w-3.5" /></span>
-                    {title}
-                </h2>
-                <Link href={href} className="text-xs font-medium text-ink-soft hover:text-ink">Open →</Link>
-            </div>
-            <dl className="grid grid-cols-2 gap-3">{children}</dl>
-        </div>
-    );
-}
-
-function Metric({ label, value }: { label: string; value: React.ReactNode }) {
-    return (
-        <div className="rounded-lg bg-surface-2/60 px-3 py-2">
-            <dt className="text-[11px] text-ink-soft">{label}</dt>
-            <dd className="text-lg font-semibold tabular-nums">{typeof value === "number" ? <AnimatedNumber value={value} /> : value}</dd>
+        <div className="mt-4 flex max-w-2xl items-start gap-3">
+            <p className={`flex-1 leading-relaxed text-ink-soft ${!done ? "caret" : ""}`} aria-live="polite">{shown}</p>
+            {canSpeak() && text && (
+                <button
+                    className="btn btn-ghost btn-icon -mt-1 shrink-0"
+                    onClick={() => {
+                        if (speaking) { stopSpeaking(); setSpeaking(false); return; }
+                        speak(text);
+                        setSpeaking(true);
+                        setTimeout(() => setSpeaking(false), Math.max(3000, text.length * 65));
+                    }}
+                    aria-label={speaking ? "Stop reading briefing" : "Read briefing aloud"}
+                    title="Read aloud"
+                >
+                    <Icon name={speaking ? "volumeOff" : "volume"} className="h-4 w-4" />
+                </button>
+            )}
         </div>
     );
 }
@@ -357,55 +320,42 @@ function WeeklyGoalsCard({ weekly, goals }: { weekly: { applications: number; qu
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(goals);
     const [error, setError] = useState("");
-
     const rows = [
         { key: "applications" as const, label: "Applications submitted", color: "bg-sky" },
-        { key: "questions" as const, label: "Interview questions practiced", color: "bg-amber" },
-        { key: "learning" as const, label: "Learning actions (skills, guides)", color: "bg-emerald" },
+        { key: "questions" as const, label: "Questions practiced", color: "bg-amber" },
+        { key: "learning" as const, label: "Learning actions", color: "bg-emerald" },
     ];
-
     const save = () => {
-        if (Object.values(draft).some((v) => !Number.isInteger(v) || v < 0 || v > 50)) {
-            setError("Use whole numbers between 0 and 50.");
-            return;
-        }
+        if (Object.values(draft).some((v) => !Number.isInteger(v) || v < 0 || v > 50)) return setError("Use whole numbers between 0 and 50.");
         dispatch({ type: "goals/set", goals: draft });
         setEditing(false);
     };
-
     return (
-        <div className="card p-6">
-            <SectionTitle action={<button className="btn btn-ghost btn-sm" onClick={() => { setDraft(goals); setError(""); setEditing(true); }}><Icon name="edit" className="h-4 w-4" /> Edit</button>}>
-                This week
-            </SectionTitle>
+        <Panel title="This week" action={<button className="btn btn-ghost btn-sm" onClick={() => { setDraft(goals); setError(""); setEditing(true); }}><Icon name="edit" className="h-3.5 w-3.5" /> Edit</button>}>
             <div className="space-y-4">
                 {rows.map((r) => {
-                    const target = goals[r.key];
-                    const done = weekly[r.key];
+                    const target = goals[r.key], done = weekly[r.key];
                     return (
                         <div key={r.key}>
                             <div className="mb-1.5 flex justify-between text-sm">
                                 <span>{r.label}</span>
-                                <span className="font-medium tabular-nums">{done} / {target}{target > 0 && done >= target && <Icon name="check" className="ml-1 inline h-3.5 w-3.5 text-success" />}</span>
+                                <span className="font-semibold tabular-nums">{done} / {target}{target > 0 && done >= target && <Icon name="check" className="ml-1 inline h-3.5 w-3.5 text-success" />}</span>
                             </div>
                             <ProgressBar value={target ? (done / target) * 100 : 0} label={r.label} color={r.color} size="sm" showValue={false} />
                         </div>
                     );
                 })}
             </div>
-            <p className="mt-4 text-[11px] text-ink-soft">Weeks start Monday. Choose goals you can keep during exams; steady beats intense.</p>
-
+            <p className="mt-4 text-[11px] text-ink-soft">Weeks start Monday. Steady beats intense.</p>
             <Modal open={editing} onClose={() => setEditing(false)} title="Weekly goals" size="sm"
                 footer={<><button className="btn btn-secondary" onClick={() => setEditing(false)}>Cancel</button><button className="btn btn-primary" onClick={save}>Save goals</button></>}>
                 <div className="space-y-4">
                     {rows.map((r) => (
-                        <TextField key={r.key} label={r.label} type="number" min={0} max={50}
-                            value={Number.isNaN(draft[r.key]) ? "" : draft[r.key]}
-                            onChange={(e) => setDraft({ ...draft, [r.key]: e.target.valueAsNumber })} />
+                        <TextField key={r.key} label={r.label} type="number" min={0} max={50} value={Number.isNaN(draft[r.key]) ? "" : draft[r.key]} onChange={(e) => setDraft({ ...draft, [r.key]: e.target.valueAsNumber })} />
                     ))}
                     {error && <p className="text-sm font-medium text-danger" role="alert">{error}</p>}
                 </div>
             </Modal>
-        </div>
+        </Panel>
     );
 }

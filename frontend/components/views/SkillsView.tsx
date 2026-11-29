@@ -67,11 +67,11 @@ export function SkillsView() {
                                         </span>
                                         <div className="min-w-0 flex-1">
                                             <p className="truncate text-sm font-medium">{r.name}</p>
-                                            <p className="text-[11px] text-ink-soft">{r.priority === "core" ? "Core" : "Bonus"} · {state === "have" ? "You have this" : state === "learning" ? "Learning" : "Missing"}</p>
+                                            <p className="text-[11px] text-ink-soft">{r.priority === "core" ? "Core" : "Bonus"} · {state === "have" ? "Acquired" : state === "learning" ? "Learning" : "Missing"}</p>
                                         </div>
                                         {state === "missing" && (
                                             <div className="flex shrink-0 gap-1">
-                                                <button className="btn btn-ghost btn-sm" onClick={() => add(r.name, "have")} title="I already have this skill">I have it</button>
+                                                <button className="btn btn-ghost btn-sm" onClick={() => add(r.name, "have")} title="I already have this skill">Acquired</button>
                                                 <button className="btn btn-secondary btn-sm" onClick={() => add(r.name, "learning")}>Learn</button>
                                             </div>
                                         )}
@@ -139,10 +139,10 @@ function MySkills({ have, learning, onDelete }: { have: Skill[]; learning: Skill
         <div className="card p-6">
             <div className="mb-4 flex items-center justify-between gap-3">
                 <h2 className="text-base font-semibold">My skills</h2>
-                <Segmented label="Skill list" value={tab} onChange={setTab} options={[{ value: "have", label: `Have (${have.length})` }, { value: "learning", label: `Learning (${learning.length})` }]} />
+                <Segmented label="Skill list" value={tab} onChange={setTab} options={[{ value: "have", label: `Acquired (${have.length})` }, { value: "learning", label: `Learning (${learning.length})` }]} />
             </div>
             {list.length === 0 ? (
-                <p className="text-sm text-ink-soft">{tab === "have" ? "No skills recorded yet. Add some, or mark role skills above." : "Nothing in progress. Pick a missing skill to start learning."}</p>
+                <p className="text-sm text-ink-soft">{tab === "have" ? "No acquired skills yet. Add some, or mark role skills above." : "Nothing in progress. Pick a missing skill to start learning."}</p>
             ) : (
                 <ul className="divide-y divide-line">
                     {list.map((s) => (
@@ -185,7 +185,7 @@ function AddSkill({ onAdd }: { onAdd: (name: string, status: Skill["status"], le
             <datalist id="skill-options">{SKILL_LIBRARY.map((s) => <option key={s.name} value={s.name} />)}</datalist>
             <div className="grid gap-4 sm:grid-cols-2">
                 <SelectField label="Status" value={status} onChange={(e) => setStatus(e.target.value as Skill["status"])}>
-                    <option value="have">I have this</option>
+                    <option value="have">Acquired</option>
                     <option value="learning">I&apos;m learning this</option>
                 </SelectField>
                 <SelectField label="Level" value={level} onChange={(e) => setLevel(e.target.value as SkillLevel)}>
@@ -223,7 +223,7 @@ function JobCompare({ onAdd }: { onAdd: (name: string, status: Skill["status"]) 
             {result && (
                 <div className="mt-5 grid gap-6 md:grid-cols-2">
                     <div>
-                        <p className="mb-2 text-sm font-semibold">You have ({result.have.length})</p>
+                        <p className="mb-2 text-sm font-semibold">Acquired ({result.have.length})</p>
                         <div className="flex flex-wrap gap-1.5">{result.have.map((s) => <span key={s.name} className="chip text-emerald-ink">{s.name}</span>)}{result.have.length === 0 && <span className="text-sm text-ink-soft">None yet</span>}</div>
                     </div>
                     <div>
