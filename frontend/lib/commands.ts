@@ -5,7 +5,7 @@
 import { QUESTION_BANK } from "./content/interview";
 import { citation, reflectionForDay } from "./content/stoic";
 import {
-    applicationStats, briefing, interviewStats, levelInfo, readiness, roadmap, skillGap, xpBreakdown,
+    applicationStats, briefing, interviewStats, levelInfo, readiness, recommendProjects, roadmap, skillGap, xpBreakdown,
 } from "./selectors";
 import type { AppData, Settings } from "./types";
 
@@ -23,6 +23,7 @@ export const PAGES: { href: string; label: string; words: string[] }[] = [
     { href: "/applications", label: "Applications", words: ["applications", "application", "tracker", "jobs", "kanban", "board"] },
     { href: "/resumes", label: "Resumes", words: ["resumes", "resume", "cv"] },
     { href: "/skills", label: "Skills", words: ["skills", "skill", "learning plan", "gap"] },
+    { href: "/projects", label: "Project Lab", words: ["projects", "project lab", "portfolio"] },
     { href: "/interview", label: "Interview Prep", words: ["interview", "interviews", "practice"] },
     { href: "/career-center", label: "Career Center", words: ["career center", "guides", "resources", "library"] },
     { href: "/reflections", label: "Reflections", words: ["reflections", "reflection", "journal", "stoic"] },
@@ -36,6 +37,7 @@ export const EXAMPLES = [
     "How many applications are pending?",
     "Add application at Google for SWE Intern",
     "What skills am I missing?",
+    "What project should I build?",
     "Quiz me with an interview question",
     "What's my level?",
 ];
@@ -159,6 +161,16 @@ export function runCommand(input: string, data: AppData, now: number): CommandRe
         return {
             reply: `Readiness is ${readiness(stages)}%. ${done} of 10 roadmap stages complete.${next ? ` Next: ${next.title}. ${next.detail}` : " Every stage is done. Outstanding."}`,
             links: [{ label: "View roadmap", href: "/roadmap" }],
+        };
+    }
+
+    // Project recommendation
+    if (/\b(project|build|portfolio)\b/.test(t) && !/\b(open|go)\b/.test(t)) {
+        const top = recommendProjects(data).slice(0, 2);
+        if (!top.length) return { reply: "Set a target role and I'll recommend projects.", links: [{ label: "Set up profile", href: "/onboarding" }] };
+        return {
+            reply: `Top pick: “${top[0].project.title}” (${top[0].project.level}, ~${top[0].project.weeks} weeks). ${top[0].project.why}${top[1] ? `\nRunner-up: “${top[1].project.title}”.` : ""}`,
+            links: [{ label: "Open Project Lab", href: "/projects" }],
         };
     }
 

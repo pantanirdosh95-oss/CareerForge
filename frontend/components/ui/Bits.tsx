@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SectionColor } from "@/lib/selectors";
 import type { ApplicationStatus } from "@/lib/types";
 import { SECTION, STATUS_META } from "../theme";
-import { Tilt } from "../fx/Tilt";
 import { Icon, type IconName } from "./Icon";
 
 export function PageHeader({
@@ -111,7 +110,7 @@ export function StatCard({
         </>
     );
     return (
-        <Tilt max={10} className="rounded-xl">
+        <div className="rounded-xl">
             {href ? (
                 <Link href={href} className="card card-hover relative block overflow-hidden p-4">
                     {body}
@@ -119,12 +118,12 @@ export function StatCard({
             ) : (
                 <div className="card relative overflow-hidden p-4">{body}</div>
             )}
-        </Tilt>
+        </div>
     );
 }
 
 export function EmptyState({
-    icon, title, children, action, color = "pineapple",
+    icon, title, children, action, color = "azure",
 }: {
     icon: IconName;
     title: string;

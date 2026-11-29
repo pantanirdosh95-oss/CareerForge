@@ -180,6 +180,15 @@ export type Settings = {
     sounds: boolean; // subtle interface sounds
 };
 
+export type ProjectProgress = {
+    projectId: string; // id from the project library
+    status: "building" | "done";
+    milestonesDone: number[]; // indexes into the project's milestones
+    startedAt: number;
+    completedAt: number | null;
+    link: string; // repo or demo URL
+};
+
 export type ReflectionNote = { id: string; at: number; reflectionId: string; text: string };
 
 export type AppData = {
@@ -197,5 +206,6 @@ export type AppData = {
     dismissedSuggestions: string[];
     reflectionNotes: ReflectionNote[];
     seenLevel: number; // highest level already celebrated
+    projects: ProjectProgress[];
     settings: Settings;
 };

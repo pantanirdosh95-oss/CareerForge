@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import type { SectionColor } from "@/lib/selectors";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { SECTION } from "../theme";
-import { Tilt } from "../fx/Tilt";
 import { Icon, type IconName } from "../ui/Icon";
 
 type Feature = {
@@ -40,7 +39,7 @@ function RoadmapPreview() {
                         <span className={`absolute -left-8 grid h-6 w-6 place-items-center rounded-full text-[10px] font-semibold ${s.done ? "bg-gradient-to-br from-accent to-accent-2 text-on-accent" : s.current ? "border border-accent bg-surface text-accent-ink ring-4 ring-accent/15" : "border border-line-strong bg-surface text-ink-soft"}`}>
                             {s.done ? <Icon name="check" className="h-3 w-3" /> : i + 1}
                         </span>
-                        <span className={`flex-1 rounded-lg px-3 py-2 text-sm ${s.current ? "border border-accent/40 bg-pineapple-soft font-medium" : "text-ink-soft"}`}>{s.t}</span>
+                        <span className={`flex-1 rounded-lg px-3 py-2 text-sm ${s.current ? "border border-accent/40 bg-azure-soft font-medium" : "text-ink-soft"}`}>{s.t}</span>
                         {s.current && <span className="chip border-accent/40 text-[10px] text-accent-ink">You are here</span>}
                     </li>
                 ))}
@@ -161,7 +160,7 @@ function InterviewPreview() {
 }
 
 const FEATURES: Feature[] = [
-    { id: "roadmap", tab: "Roadmap", icon: "map", color: "pineapple", title: "A roadmap that knows where you are", text: "Ten stages from profile to offer, each measured from what you've actually done, so your progress is never invented.", points: ["Personalized from onboarding", "One clear next step", "Readiness you can explain"], preview: RoadmapPreview },
+    { id: "roadmap", tab: "Roadmap", icon: "map", color: "azure", title: "A roadmap that knows where you are", text: "Ten stages from profile to offer, each measured from what you've actually done, so your progress is never invented.", points: ["Personalized from onboarding", "One clear next step", "Readiness you can explain"], preview: RoadmapPreview },
     { id: "tracker", tab: "Tracker", icon: "briefcase", color: "sky", title: "Every application, one calm place", text: "Cards, list, timeline or Kanban. Status changes ripple through your dashboard, roadmap and activity automatically.", points: ["Deadline & follow-up reminders", "Attach the resume you sent", "Drag-and-drop pipeline"], preview: TrackerPreview },
     { id: "resume", tab: "Resume", icon: "file", color: "rose", title: "Resumes measured against real jobs", text: "Compare any version with a job description and see missing keywords and format fixes, with every score explained.", points: ["Keyword & skill alignment", "11 format checks", "Analysis history"], preview: ResumePreview },
     { id: "skills", tab: "Skills", icon: "sprout", color: "emerald", title: "Skill gaps turned into projects", text: "Pick a target role, see the gap, and close it through portfolio projects worth talking about in interviews.", points: ["Role-based skill maps", "Learning roadmap", "Job-description comparison"], preview: SkillsPreview },
@@ -266,12 +265,12 @@ export function FeatureExplorer() {
                             ))}
                         </ul>
                     </div>
-                    <Tilt max={9} className="rounded-2xl">
+                    <div className="rounded-2xl">
                         <div className="relative rounded-2xl border border-line bg-canvas/60 p-5 shadow-[var(--shadow-lift)]" style={{ animation: "pop 0.5s cubic-bezier(0.2,0.8,0.2,1) 0.1s both" }}>
                             <span className="absolute right-3 top-3 text-[9px] uppercase tracking-[0.2em] text-ink-soft/70">Example</span>
                             <div className="pt-3"><Preview /></div>
                         </div>
-                    </Tilt>
+                    </div>
                 </div>
             </div>
         </div>
