@@ -7,7 +7,7 @@ import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { Icon, type IconName } from "./ui/Icon";
 import { Modal } from "./ui/Modal";
 
-const SPARK_COLORS = ["var(--color-lavender)", "var(--color-sky)", "var(--color-teal)", "var(--color-gold)"];
+const SPARK_COLORS = ["var(--color-pineapple)", "var(--color-sky)", "var(--color-teal)", "var(--color-gold)"];
 
 /** Deterministic pseudo-random so renders stay pure. */
 const rand = (i: number, salt: number) => {

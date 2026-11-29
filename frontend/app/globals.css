@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------
-   CareerForge design tokens: midnight navy + lavender.
+   CareerForge design tokens: midnight navy + pineapple.
    Every color is a CSS variable so light and dark mode swap in one place.
    Section identities: -soft = tinted background, -ink = readable text on it.
 ------------------------------------------------------------------- */
@@ -24,9 +24,9 @@
     --color-warning: var(--warning);
     --color-danger: var(--danger);
 
-    --color-lavender: var(--lavender);
-    --color-lavender-soft: var(--lavender-soft);
-    --color-lavender-ink: var(--lavender-ink);
+    --color-pineapple: var(--pineapple);
+    --color-pineapple-soft: var(--pineapple-soft);
+    --color-pineapple-ink: var(--pineapple-ink);
     --color-sky: var(--sky);
     --color-sky-soft: var(--sky-soft);
     --color-sky-ink: var(--sky-ink);
@@ -72,33 +72,33 @@
     --line-strong: rgb(15 23 42 / 0.18);
     --ink: #0f172a;
     --ink-soft: #4b5568;
-    --accent: #7a5af5;
-    --accent-2: #5b63e8;
+    --accent: #9c6500;
+    --accent-2: #c2570c;
     --on-accent: #ffffff;
     --success: #0f8a5f;
-    --warning: #a76a00;
+    --warning: #c2410c;
     --danger: #c43c3c;
 
-    --lavender: #8b6cf6;
-    --sky: #6672ee;
+    --pineapple: #d99a00;
+    --sky: #3b82c4;
     --rose: #d9668f;
     --emerald: #1fa37a;
     --amber: #d9930d;
     --teal: #149e94;
-    --gold: #c19a3e;
-    --lavender-ink: #5b3fd1;
-    --sky-ink: #3c45c4;
+    --gold: #d9711a;
+    --pineapple-ink: #8a5a00;
+    --sky-ink: #1f5f99;
     --rose-ink: #a83463;
     --emerald-ink: #0c6e50;
     --amber-ink: #8a5800;
     --teal-ink: #0b6b64;
-    --gold-ink: #7a5d15;
+    --gold-ink: #8f430b;
     --tint: 11%;
 
     --shadow-1: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 14px -6px rgb(15 23 42 / 0.12);
     --shadow-2: 0 2px 4px rgb(15 23 42 / 0.06), 0 14px 32px -12px rgb(15 23 42 / 0.22);
-    --glow-a: rgb(167 139 250 / 0.18);
-    --glow-b: rgb(129 140 248 / 0.14);
+    --glow-a: rgb(255 201 60 / 0.22);
+    --glow-b: rgb(74 222 128 / 0.14);
     --highlight: rgb(255 255 255 / 0.9);
 }
 
@@ -113,38 +113,38 @@
     --line-strong: rgb(148 163 184 / 0.28);
     --ink: #f8fafc;
     --ink-soft: #a3b0c4;
-    --accent: #a78bfa;
-    --accent-2: #818cf8;
+    --accent: #ffc93c;
+    --accent-2: #ff9f43;
     --on-accent: #0b1020;
-    --success: #34d399;
-    --warning: #fbbf24;
+    --success: #4ade80;
+    --warning: #fb923c;
     --danger: #f87171;
 
-    --lavender: #a78bfa;
-    --sky: #818cf8;
+    --pineapple: #ffc93c;
+    --sky: #7cb8f2;
     --rose: #f0a3c4;
     --emerald: #34d399;
     --amber: #fbbf24;
     --teal: #2dd4bf;
-    --gold: #e7c27d;
-    --lavender-ink: #c9b8fd;
-    --sky-ink: #b4bcfb;
+    --gold: #ffa94d;
+    --pineapple-ink: #ffe08a;
+    --sky-ink: #b9dafa;
     --rose-ink: #f7c3da;
     --emerald-ink: #7ee8c0;
     --amber-ink: #fcd77a;
     --teal-ink: #85eadc;
-    --gold-ink: #f1d9a8;
+    --gold-ink: #ffd0a1;
     --tint: 14%;
 
     --shadow-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
     --shadow-2: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 18px 40px -16px rgb(0 0 0 / 0.75);
-    --glow-a: rgb(167 139 250 / 0.16);
-    --glow-b: rgb(129 140 248 / 0.12);
+    --glow-a: rgb(255 201 60 / 0.13);
+    --glow-b: rgb(74 222 128 / 0.10);
     --highlight: rgb(255 255 255 / 0.12);
 }
 
 :root, .dark {
-    --lavender-soft: color-mix(in oklab, var(--lavender) var(--tint), transparent);
+    --pineapple-soft: color-mix(in oklab, var(--pineapple) var(--tint), transparent);
     --sky-soft: color-mix(in oklab, var(--sky) var(--tint), transparent);
     --rose-soft: color-mix(in oklab, var(--rose) var(--tint), transparent);
     --emerald-soft: color-mix(in oklab, var(--emerald) var(--tint), transparent);
@@ -362,7 +362,7 @@ body::before {
     }
 
     .text-gradient {
-        background: linear-gradient(100deg, var(--accent), var(--accent-2) 60%, var(--teal));
+        background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--emerald));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -411,7 +411,7 @@ html.reduce-motion .draw-path { stroke-dashoffset: 0; }
    HUD layer: holographic interface effects.
    Active only with <html class="dark hud"> (Settings → HUD effects).
 =================================================================== */
-:root { --hud: #67e8f9; --hud-soft: rgb(103 232 249 / 0.12); }
+:root { --hud: #86efac; --hud-soft: rgb(134 239 172 / 0.12); }
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes spin-rev { to { transform: rotate(-360deg); } }
@@ -431,8 +431,8 @@ html.reduce-motion .draw-path { stroke-dashoffset: 0; }
     background:
         radial-gradient(40% 35% at 15% 10%, var(--glow-a), transparent 70%),
         radial-gradient(35% 30% at 85% 85%, var(--glow-b), transparent 70%),
-        linear-gradient(rgb(103 232 249 / 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
-        linear-gradient(90deg, rgb(103 232 249 / 0.035) 1px, transparent 1px) 0 0 / 44px 44px;
+        linear-gradient(rgb(134 239 172 / 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, rgb(134 239 172 / 0.035) 1px, transparent 1px) 0 0 / 44px 44px;
 }
 /* scanlines + a slow sweeping scan beam */
 .dark.hud body::after {
@@ -445,7 +445,7 @@ html.reduce-motion .draw-path { stroke-dashoffset: 0; }
 }
 .hud-scan {
     position: fixed; left: 0; right: 0; top: 0; height: 18vh; pointer-events: none; z-index: 89;
-    background: linear-gradient(180deg, transparent, rgb(103 232 249 / 0.05), transparent);
+    background: linear-gradient(180deg, transparent, rgb(134 239 172 / 0.05), transparent);
     animation: scan 9s linear infinite;
 }
 html:not(.dark.hud) .hud-scan { display: none; }
@@ -454,7 +454,7 @@ html:not(.dark.hud) .hud-scan { display: none; }
 .dark.hud .card {
     --bc: color-mix(in oklab, var(--hud) 55%, transparent);
     border-radius: 0.75rem;
-    border-color: rgb(103 232 249 / 0.13);
+    border-color: rgb(134 239 172 / 0.13);
     background:
         linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 12px 1.5px no-repeat,
         linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 1.5px 12px no-repeat,
@@ -464,14 +464,14 @@ html:not(.dark.hud) .hud-scan { display: none; }
         linear-gradient(var(--bc), var(--bc)) left 6px bottom 6px / 1.5px 12px no-repeat,
         linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 12px 1.5px no-repeat,
         linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 1.5px 12px no-repeat,
-        linear-gradient(180deg, rgb(103 232 249 / 0.025), transparent 40%),
+        linear-gradient(180deg, rgb(134 239 172 / 0.025), transparent 40%),
         var(--surface);
-    box-shadow: var(--shadow-1), inset 0 1px 0 rgb(103 232 249 / 0.06);
+    box-shadow: var(--shadow-1), inset 0 1px 0 rgb(134 239 172 / 0.06);
 }
 .dark.hud .card-hover:hover {
     --bc: var(--hud);
-    border-color: rgb(103 232 249 / 0.35);
-    box-shadow: var(--shadow-2), 0 0 0 1px rgb(103 232 249 / 0.08), 0 0 28px -8px rgb(103 232 249 / 0.35);
+    border-color: rgb(134 239 172 / 0.35);
+    box-shadow: var(--shadow-2), 0 0 0 1px rgb(134 239 172 / 0.08), 0 0 28px -8px rgb(134 239 172 / 0.35);
 }
 .dark.hud .eyebrow {
     font-family: var(--font-mono);
@@ -479,12 +479,12 @@ html:not(.dark.hud) .hud-scan { display: none; }
     color: color-mix(in oklab, var(--hud) 70%, var(--ink-soft));
 }
 .dark.hud .btn-primary {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 18px -6px color-mix(in oklab, var(--accent) 70%, transparent), 0 0 0 1px rgb(103 232 249 / 0.15);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 18px -6px color-mix(in oklab, var(--accent) 70%, transparent), 0 0 0 1px rgb(134 239 172 / 0.15);
 }
-.dark.hud .input { border-color: rgb(103 232 249 / 0.18); }
-.dark.hud .input:focus { border-color: var(--hud); box-shadow: 0 0 0 4px rgb(103 232 249 / 0.15), 0 0 18px -4px rgb(103 232 249 / 0.4); }
+.dark.hud .input { border-color: rgb(134 239 172 / 0.18); }
+.dark.hud .input:focus { border-color: var(--hud); box-shadow: 0 0 0 4px rgb(134 239 172 / 0.15), 0 0 18px -4px rgb(134 239 172 / 0.4); }
 .dark.hud :focus-visible { outline-color: var(--hud); }
-.hud-text { font-family: var(--font-mono); color: var(--hud); text-shadow: 0 0 8px rgb(103 232 249 / 0.5); }
+.hud-text { font-family: var(--font-mono); color: var(--hud); text-shadow: 0 0 8px rgb(134 239 172 / 0.5); }
 html:not(.dark) .hud-text { color: var(--accent); text-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {

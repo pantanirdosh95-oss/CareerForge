@@ -2,7 +2,7 @@
 // so they always reflect real user data.
 
 export function ProgressBar({
-    value, label, color = "bg-lavender", showValue = true, size = "md",
+    value, label, color = "bg-pineapple", showValue = true, size = "md",
 }: {
     value: number; // 0-100
     label: string;
@@ -34,7 +34,7 @@ export function ProgressBar({
 }
 
 export function ProgressRing({
-    value, size = 140, stroke = 14, color = "var(--color-lavender)", label, children,
+    value, size = 140, stroke = 14, color = "var(--color-pineapple)", label, children,
 }: {
     value: number;
     size?: number;

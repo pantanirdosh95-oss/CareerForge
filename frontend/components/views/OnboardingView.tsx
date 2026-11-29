@@ -332,7 +332,7 @@ function Choice<T extends string>({ label, options, value, onChange }: { label: 
                         key={o}
                         onClick={() => onChange(o)}
                         className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200 ${
-                            value === o ? "border-accent bg-lavender-soft shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_18%,transparent)]" : "border-line-strong hover:border-accent/50 hover:bg-surface-2"
+                            value === o ? "border-accent bg-pineapple-soft shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_18%,transparent)]" : "border-line-strong hover:border-accent/50 hover:bg-surface-2"
                         }`}
                     >
                         <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${value === o ? "border-accent" : "border-line-strong"}`}>

@@ -17,7 +17,7 @@ function Toggle({ label, description, checked, onChange }: { label: string; desc
             </span>
             <span className="relative mt-1 inline-flex shrink-0">
                 <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-                <span className="h-7 w-12 rounded-full border border-line bg-surface-3 transition peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lavender-ink" />
+                <span className="h-7 w-12 rounded-full border border-line bg-surface-3 transition peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pineapple-ink" />
                 <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-surface shadow transition peer-checked:translate-x-5" />
             </span>
         </label>
@@ -78,14 +78,14 @@ export function SettingsView() {
 
     return (
         <div className="space-y-8">
-            <PageHeader color="lavender" icon="settings" title="Settings" subtitle="Control how CareerForge looks and behaves, and manage your data." />
+            <PageHeader color="pineapple" icon="settings" title="Settings" subtitle="Control how CareerForge looks and behaves, and manage your data." />
 
             <section className="card space-y-3 p-6">
                 <h2 className="text-base font-semibold">Appearance</h2>
                 <div role="radiogroup" aria-label="Theme" className="grid gap-2 sm:grid-cols-3">
                     {(["dark", "light", "system"] as const).map((t) => (
                         <button key={t} role="radio" aria-checked={data.settings.theme === t} onClick={() => dispatch({ type: "settings/update", settings: { theme: t } })}
-                            className={`flex items-center gap-3 rounded-xl border p-4 text-left text-sm transition ${data.settings.theme === t ? "border-accent bg-lavender-soft" : "border-line-strong hover:border-accent/50"}`}>
+                            className={`flex items-center gap-3 rounded-xl border p-4 text-left text-sm transition ${data.settings.theme === t ? "border-accent bg-pineapple-soft" : "border-line-strong hover:border-accent/50"}`}>
                             <Icon name={t === "dark" ? "moon" : t === "light" ? "sun" : "settings"} className="h-4 w-4" />
                             <span><span className="block font-semibold capitalize">{t === "system" ? "Match system" : `${t} mode`}</span><span className="text-xs text-ink-soft">{t === "dark" ? "The signature look" : t === "light" ? "Bright and crisp" : "Follows your OS"}</span></span>
                         </button>

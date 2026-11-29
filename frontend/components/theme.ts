@@ -4,7 +4,7 @@ import type { ApplicationStatus } from "@/lib/types";
 
 /** Static class strings per section color (written out in full so Tailwind can see them). */
 export const SECTION: Record<SectionColor, { bg: string; soft: string; ink: string; fill: string; hex: string }> = {
-    lavender: { bg: "bg-lavender", soft: "bg-lavender-soft", ink: "text-lavender-ink", fill: "fill-lavender", hex: "var(--color-lavender)" },
+    pineapple: { bg: "bg-pineapple", soft: "bg-pineapple-soft", ink: "text-pineapple-ink", fill: "fill-pineapple", hex: "var(--color-pineapple)" },
     sky: { bg: "bg-sky", soft: "bg-sky-soft", ink: "text-sky-ink", fill: "fill-sky", hex: "var(--color-sky)" },
     rose: { bg: "bg-rose", soft: "bg-rose-soft", ink: "text-rose-ink", fill: "fill-rose", hex: "var(--color-rose)" },
     emerald: { bg: "bg-emerald", soft: "bg-emerald-soft", ink: "text-emerald-ink", fill: "fill-emerald", hex: "var(--color-emerald)" },
@@ -16,7 +16,7 @@ export const SECTION: Record<SectionColor, { bg: string; soft: string; ink: stri
 export type NavItem = { href: string; label: string; icon: IconName; color: SectionColor };
 
 export const NAV: NavItem[] = [
-    { href: "/dashboard", label: "Dashboard", icon: "home", color: "lavender" },
+    { href: "/dashboard", label: "Dashboard", icon: "home", color: "pineapple" },
     { href: "/roadmap", label: "Roadmap", icon: "map", color: "gold" },
     { href: "/applications", label: "Applications", icon: "briefcase", color: "sky" },
     { href: "/resumes", label: "Resumes", icon: "file", color: "rose" },
@@ -24,12 +24,12 @@ export const NAV: NavItem[] = [
     { href: "/interview", label: "Interview Prep", icon: "mic", color: "amber" },
     { href: "/career-center", label: "Career Center", icon: "compass", color: "teal" },
     { href: "/reflections", label: "Reflections", icon: "feather", color: "gold" },
-    { href: "/activity", label: "Activity", icon: "activity", color: "lavender" },
+    { href: "/activity", label: "Activity", icon: "activity", color: "pineapple" },
 ];
 
 export const SECONDARY_NAV: NavItem[] = [
-    { href: "/profile", label: "Profile", icon: "user", color: "lavender" },
-    { href: "/settings", label: "Settings", icon: "settings", color: "lavender" },
+    { href: "/profile", label: "Profile", icon: "user", color: "pineapple" },
+    { href: "/settings", label: "Settings", icon: "settings", color: "pineapple" },
 ];
 
 /**
