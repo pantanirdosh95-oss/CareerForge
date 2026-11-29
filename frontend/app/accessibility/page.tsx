@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DocPage } from "@/components/landing/DocPage";
 
-export const metadata: Metadata = { title: "Accessibility", description: "Accessibility features and known limitations of CareerForge AI.", alternates: { canonical: "/accessibility" } };
+export const metadata: Metadata = { title: "Accessibility", description: "Accessibility features and known limitations of CareerForge.", alternates: { canonical: "/accessibility" } };
 
 export default function Page() {
     return (

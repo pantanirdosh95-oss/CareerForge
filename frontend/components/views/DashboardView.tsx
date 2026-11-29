@@ -10,6 +10,7 @@ import {
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { APPLICATION_STATUSES, type WeeklyGoals } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
+import { cityFromTimeZone, greetingFor } from "@/lib/locale";
 import { ColumnChart, HBarChart } from "../charts";
 import { SECTION, STATUS_META } from "../theme";
 import { TipCard } from "../TipCard";
@@ -20,6 +21,7 @@ import { Modal } from "../ui/Modal";
 import { ProgressBar } from "../ui/Progress";
 import { openForge } from "../hud/CommandConsole";
 import { ArcCore, useTypewriter } from "../hud/Hud";
+import { Tilt } from "../fx/Tilt";
 import { canSpeak, speak, stopSpeaking } from "@/lib/sound";
 import { ActivityIcon } from "./ActivityView";
 
@@ -54,8 +56,7 @@ export function DashboardView() {
 
     const firstName = data.profile?.name.split(" ")[0];
     const next = d.stages.filter((s) => !s.done).slice(0, 3);
-    const hour = now ? new Date(now).getHours() : 12;
-    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    const greeting = now ? greetingFor(now) : "Hello";
 
     return (
         <div className="space-y-8">
@@ -64,9 +65,9 @@ export function DashboardView() {
                 <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
                 <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
                     <div>
-                        <p className="eyebrow mb-2">{now ? formatDate(now, { weekday: "long", month: "long", day: "numeric" }) : "Dashboard"}</p>
+                        <p className="eyebrow mb-2">{now ? `${formatDate(now, { weekday: "long", month: "long", day: "numeric" })}${cityFromTimeZone() ? ` · ${cityFromTimeZone()}` : ""}` : "Dashboard"}</p>
                         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                            {firstName ? <>{greeting}, <span className="font-serif font-normal italic text-gradient">{firstName}</span></> : <>Your career <span className="font-serif font-normal italic text-gradient">command center</span></>}
+                            {firstName ? <>{greeting}, <span className="text-gradient">{firstName}</span></> : <>Your career <span className="text-gradient">command center</span></>}
                         </h1>
                         <Briefing text={time.briefing} voice={data.settings.voice} />
                         <div className="mt-6 flex flex-wrap gap-2">
@@ -74,17 +75,19 @@ export function DashboardView() {
                                 <Link href={next[0].href} className="btn btn-primary">{next[0].cta} <Icon name="arrowRight" className="h-4 w-4" /></Link>
                             ) : null}
                             <Link href="/applications?new=1" className="btn btn-secondary"><Icon name="plus" className="h-4 w-4" /> Add application</Link>
-                            <button className="btn btn-ghost" onClick={openForge}><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /> Ask Forge</button>
+                            <button className="btn btn-ghost" onClick={openForge}><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /> Ask Forgerr</button>
                         </div>
                     </div>
                     <Link href="/roadmap" className="group mx-auto flex flex-col items-center" aria-label={`Career readiness ${d.score}%. Open roadmap`}>
+                        <Tilt max={14} glare={false} className="rounded-full">
                         <ArcCore value={d.score} label="Career readiness" size={210}>
                             <div>
                                 <p className="hud-text text-4xl font-semibold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
-                                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">Readiness</p>
+                                <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-ink-soft">Readiness</p>
                                 <p className="text-[11px] text-ink-soft">{d.stages.filter((s) => s.done).length}/10 stages</p>
                             </div>
                         </ArcCore>
+                        </Tilt>
                         <span className="mt-1 text-xs text-ink-soft transition group-hover:text-ink">Open roadmap →</span>
                     </Link>
                 </div>
@@ -145,7 +148,7 @@ export function DashboardView() {
                     <figure className="card relative flex flex-col overflow-hidden p-6">
                         <div className="pointer-events-none absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-gold/10 blur-2xl" aria-hidden="true" />
                         <p className="eyebrow mb-3 flex items-center gap-2"><Icon name="feather" className="h-3.5 w-3.5" /> Daily reflection</p>
-                        <blockquote className="font-serif text-xl leading-snug">
+                        <blockquote className="text-xl leading-snug">
                             {time.reflection.kind === "quote" ? `“${time.reflection.text}”` : time.reflection.text}
                         </blockquote>
                         <figcaption className="mt-3 text-xs text-ink-soft">
@@ -153,7 +156,7 @@ export function DashboardView() {
                             {citation(time.reflection)}
                         </figcaption>
                         <p className="mt-4 border-t border-line pt-4 text-sm text-ink-soft">{time.reflection.application}</p>
-                        <Link href="/reflections" className="mt-auto pt-4 text-xs font-medium text-accent hover:underline">Reflect & journal →</Link>
+                        <Link href="/reflections" className="mt-auto pt-4 text-xs font-medium text-accent-ink hover:underline">Reflect & journal →</Link>
                     </figure>
                 )}
             </section>
@@ -296,14 +299,14 @@ export function DashboardView() {
     );
 }
 
-/** Forge's daily briefing, typed out; optionally spoken aloud. */
+/** Forger's daily briefing, typed out; optionally spoken aloud. */
 function Briefing({ text, voice }: { text: string; voice: boolean }) {
     const { shown, done } = useTypewriter(text, 16);
     const [speaking, setSpeaking] = useState(false);
     return (
         <div className="mt-4 max-w-xl rounded-lg border border-line bg-surface-2/40 px-4 py-3">
             <div className="mb-1 flex items-center justify-between gap-2">
-                <p className="hud-text text-[10px] tracking-[0.2em]">FORGE · DAILY BRIEFING</p>
+                <p className="hud-text text-[10px] tracking-[0.2em]">FORGER · DAILY BRIEFING</p>
                 {canSpeak() && text && (
                     <button
                         className="btn btn-ghost btn-sm -my-1"
@@ -314,7 +317,7 @@ function Briefing({ text, voice }: { text: string; voice: boolean }) {
                             setTimeout(() => setSpeaking(false), Math.max(3000, text.length * 65));
                         }}
                         aria-label={speaking ? "Stop reading briefing" : "Read briefing aloud"}
-                        title={voice ? "Read aloud" : "Read aloud (turn on Forge voice in Settings to hear answers automatically)"}
+                        title={voice ? "Read aloud" : "Read aloud (turn on Forger voice in Settings to hear answers automatically)"}
                     >
                         <Icon name={speaking ? "volumeOff" : "volume"} className="h-4 w-4" />
                     </button>

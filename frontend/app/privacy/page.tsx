@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DocPage } from "@/components/landing/DocPage";
 
-export const metadata: Metadata = { title: "Privacy", description: "How CareerForge AI handles your data during early access.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy", description: "How CareerForge handles your data during early access.", alternates: { canonical: "/privacy" } };
 
 export default function Page() {
     return (

@@ -46,7 +46,7 @@ export function CareerCenterView() {
                 </div>
                 {!data.profile ? (
                     <p className="text-sm text-ink-soft">
-                        <Link href="/onboarding" className="font-medium text-accent hover:underline">Complete your profile</Link> to get recommendations based on your experience, interests and graduation date.
+                        <Link href="/onboarding" className="font-medium text-accent-ink hover:underline">Complete your profile</Link> to get recommendations based on your experience, interests and graduation date.
                     </p>
                 ) : forYou.length === 0 ? (
                     <p className="text-sm text-ink-soft">No strong matches from your profile yet. Browse the full library below.</p>

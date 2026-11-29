@@ -124,12 +124,12 @@ export function CommandConsole() {
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 z-[85] flex items-start justify-center px-4 pt-[10vh]" role="dialog" aria-modal="true" aria-label="Forge command console">
+        <div className="fixed inset-0 z-[85] flex items-start justify-center px-4 pt-[10vh]" role="dialog" aria-modal="true" aria-label="Forger command console">
             <button className="absolute inset-0 bg-black/55 backdrop-blur-sm motion-safe:animate-[rise_0.2s_ease-out]" onClick={() => setOpen(false)} aria-label="Close console" />
             <div className="card relative flex max-h-[75vh] w-full max-w-2xl flex-col overflow-hidden shadow-[var(--shadow-lift),0_0_60px_-20px_var(--hud)] motion-safe:animate-pop">
                 <div className="flex items-center justify-between border-b border-line px-5 py-3">
                     <p className="hud-text flex items-center gap-2 text-xs tracking-[0.2em]">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" /> FORGE · ONLINE
+                        <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" /> FORGER · ONLINE
                     </p>
                     <div className="flex items-center gap-1">
                         <button className={`btn btn-ghost btn-sm ${settings.voice ? "text-[var(--hud)]" : ""}`} onClick={() => dispatch({ type: "settings/update", settings: { voice: !settings.voice } })} aria-pressed={settings.voice} title="Read answers aloud">
@@ -178,7 +178,7 @@ export function CommandConsole() {
                     </button>
                     <button type="submit" className="btn btn-primary btn-sm" disabled={!input.trim()}>Run</button>
                 </form>
-                <p className="border-t border-line px-5 py-2 text-[10px] text-ink-soft">Rule-based assistant (not AI). Understands a fixed set of commands. Voice uses your browser&apos;s built-in speech features.</p>
+                <p className="border-t border-line px-5 py-2 text-[10px] text-ink-soft">Forger preview: rule-based, not AI yet. The AI mentor is incoming. Voice uses your browser&apos;s built-in speech features.</p>
             </div>
         </div>
     );

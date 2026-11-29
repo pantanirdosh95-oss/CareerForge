@@ -49,7 +49,7 @@ export function RoadmapView() {
                 <div className="card p-5">
                     <p className="text-xs text-ink-soft">You are here</p>
                     <p className="mt-1 text-lg font-semibold">{stages[currentIdx]?.title ?? "Journey complete"}</p>
-                    {stages[currentIdx] && <Link href={stages[currentIdx].href} className="mt-2 inline-flex text-sm font-medium text-accent hover:underline">{stages[currentIdx].cta} →</Link>}
+                    {stages[currentIdx] && <Link href={stages[currentIdx].href} className="mt-2 inline-flex text-sm font-medium text-accent-ink hover:underline">{stages[currentIdx].cta} →</Link>}
                 </div>
             </section>
 
@@ -81,7 +81,7 @@ export function RoadmapView() {
                                                         s.done
                                                             ? "border-transparent bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_6px_18px_-6px_var(--accent)]"
                                                             : isCurrent
-                                                              ? "border-accent bg-surface text-accent ring-4 ring-accent/15"
+                                                              ? "border-accent bg-surface text-accent-ink ring-4 ring-accent/15"
                                                               : "border-line-strong bg-surface text-ink-soft"
                                                     }`}
                                                     aria-hidden="true"
@@ -98,7 +98,7 @@ export function RoadmapView() {
                                                         <div className="min-w-0 flex-1">
                                                             <p className="font-semibold">
                                                                 {s.title}
-                                                                {isCurrent && <span className="chip ml-2 border-accent/40 text-accent">You are here</span>}
+                                                                {isCurrent && <span className="chip ml-2 border-accent/40 text-accent-ink">You are here</span>}
                                                             </p>
                                                             <p className="text-sm text-ink-soft">{s.description}</p>
                                                         </div>

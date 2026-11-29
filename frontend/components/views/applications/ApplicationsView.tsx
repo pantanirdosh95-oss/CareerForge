@@ -211,7 +211,7 @@ function RejectionSupport({ app, onClose }: { app: Application; onClose: () => v
             footer={<><Link href="/settings" className="btn btn-ghost btn-sm" onClick={onClose}>Don&apos;t show these</Link><button className="btn btn-primary" onClick={onClose}>Continue</button></>}>
             <p className="text-sm text-ink-soft">Rejections are part of every search, including successful ones. If it helps, here&apos;s something to sit with:</p>
             <figure className="my-4 border-l-2 border-gold pl-4">
-                <blockquote className="font-serif text-lg leading-snug">{r.kind === "quote" ? `“${r.text}”` : r.text}</blockquote>
+                <blockquote className="text-lg leading-snug">{r.kind === "quote" ? `“${r.text}”` : r.text}</blockquote>
                 <figcaption className="mt-2 text-xs text-ink-soft">{citation(r)}</figcaption>
             </figure>
             <p className="mb-2 text-sm font-semibold">Practical next steps</p>
