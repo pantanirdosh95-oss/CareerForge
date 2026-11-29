@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { EXAMPLES, runCommand, type CommandResult } from "@/lib/commands";
+import { runCommand, type CommandResult } from "@/lib/commands";
 import { createRecognizer, playSound, speak, stopSpeaking } from "@/lib/sound";
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { useNow } from "@/lib/useNow";
+import { BrandMark } from "../brand/Logo";
 import { Icon } from "../ui/Icon";
 import { useTypewriter } from "./Hud";
 
@@ -20,11 +21,9 @@ function ForgeReply({ entry, latest, onNavigate }: { entry: Entry; latest: boole
     const text = latest ? shown : entry.text;
     return (
         <div className="flex gap-3">
-            <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[var(--hud)]/40 bg-[var(--hud-soft)] shadow-[0_0_12px_-2px_var(--hud)]" aria-hidden="true">
-                <span className="h-2 w-2 rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" />
-            </span>
+            <BrandMark className="mt-0.5 h-7 w-7 text-ink" />
             <div className="min-w-0 flex-1">
-                <p className={`whitespace-pre-wrap text-sm leading-relaxed ${latest && !done ? "caret" : ""}`}>{text}</p>
+                <p className={`w-fit whitespace-pre-wrap rounded-2xl rounded-tl-md bg-surface-2 px-4 py-2.5 text-sm leading-relaxed ${latest && !done ? "caret" : ""}`}>{text}</p>
                 {(done || !latest) && entry.result?.links && (
                     <div className="mt-2 flex flex-wrap gap-2">
                         {entry.result.links.map((l) => (
@@ -123,36 +122,59 @@ export function CommandConsole() {
 
     if (!open) return null;
 
+    const first = data.profile?.name.split(" ")[0];
+    const SUGGESTIONS: { icon: "target" | "clock" | "briefcase" | "sprout" | "lightbulb" | "mic"; text: string }[] = [
+        { icon: "target", text: "What should I focus on?" },
+        { icon: "clock", text: "How many applications are pending?" },
+        { icon: "sprout", text: "What skills am I missing?" },
+        { icon: "lightbulb", text: "What project should I build?" },
+        { icon: "mic", text: "Quiz me with an interview question" },
+        { icon: "briefcase", text: "Add application at Google for SWE Intern" },
+    ];
+
     return (
-        <div className="fixed inset-0 z-[85] flex items-start justify-center px-4 pt-[10vh]" role="dialog" aria-modal="true" aria-label="Forger command console">
-            <button className="absolute inset-0 bg-black/55 backdrop-blur-sm motion-safe:animate-[rise_0.2s_ease-out]" onClick={() => setOpen(false)} aria-label="Close console" />
-            <div className="card relative flex max-h-[75vh] w-full max-w-2xl flex-col overflow-hidden shadow-[var(--shadow-lift),0_0_60px_-20px_var(--hud)] motion-safe:animate-pop">
-                <div className="flex items-center justify-between border-b border-line px-5 py-3">
-                    <p className="hud-text flex items-center gap-2 text-xs tracking-[0.2em]">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" /> FORGER · ONLINE
-                    </p>
+        <div className="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-label="Forger command console">
+            <button className="absolute inset-0 bg-black/25 motion-safe:animate-[rise_0.2s_ease-out]" onClick={() => setOpen(false)} aria-label="Close Forger" />
+            <aside className="modal-surface absolute bottom-3 right-3 top-3 flex w-[min(440px,calc(100vw-1.5rem))] flex-col overflow-hidden motion-safe:animate-[panel-in_0.35s_cubic-bezier(0.2,0.8,0.2,1)]">
+                {/* header */}
+                <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+                    <div className="flex items-center gap-3">
+                        <BrandMark className="h-9 w-9 text-ink" />
+                        <div>
+                            <p className="font-semibold leading-tight">Forger</p>
+                            <p className="flex items-center gap-1.5 text-[11px] text-ink-soft"><span className="h-1.5 w-1.5 rounded-full bg-success" /> Online · works from your data</p>
+                        </div>
+                    </div>
                     <div className="flex items-center gap-1">
-                        <button className={`btn btn-ghost btn-sm ${settings.voice ? "text-[var(--hud)]" : ""}`} onClick={() => dispatch({ type: "settings/update", settings: { voice: !settings.voice } })} aria-pressed={settings.voice} title="Read answers aloud">
-                            <Icon name={settings.voice ? "volume" : "volumeOff"} className="h-4 w-4" /> Voice
+                        <button className={`btn btn-ghost btn-icon ${settings.voice ? "text-accent-ink" : ""}`} onClick={() => dispatch({ type: "settings/update", settings: { voice: !settings.voice } })} aria-pressed={settings.voice} aria-label={settings.voice ? "Turn voice replies off" : "Turn voice replies on"} title="Voice replies">
+                            <Icon name={settings.voice ? "volume" : "volumeOff"} className="h-4 w-4" />
                         </button>
-                        <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-ink-soft sm:inline">Esc</kbd>
+                        <button className="btn btn-ghost btn-icon" onClick={() => setOpen(false)} aria-label="Close Forger"><Icon name="x" className="h-4 w-4" /></button>
                     </div>
                 </div>
 
+                {/* conversation */}
                 <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-5" aria-live="polite">
                     {log.length === 0 ? (
-                        <div>
-                            <p className="text-sm text-ink-soft">Ask about your progress, jump anywhere, or start a task. I answer from your saved data only.</p>
-                            <div className="mt-4 flex flex-wrap gap-2">
-                                {EXAMPLES.map((e) => (
-                                    <button key={e} className="chip cursor-pointer px-3 py-1.5 transition hover:border-[var(--hud)]/60 hover:text-ink" onClick={() => submit(e)}>{e}</button>
+                        <div className="motion-safe:animate-rise">
+                            <p className="text-xl font-semibold tracking-tight">{first ? `Hi ${first}, ` : "Hi, "}<span className="text-gradient">how can I help?</span></p>
+                            <p className="mt-1 text-sm text-ink-soft">Ask about your progress, jump anywhere, or start a task.</p>
+                            <ul className="mt-5 space-y-1.5">
+                                {SUGGESTIONS.map((s) => (
+                                    <li key={s.text}>
+                                        <button onClick={() => submit(s.text)} className="group flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2/50 px-3 py-2.5 text-left text-sm transition hover:border-accent/40 hover:bg-accent/5">
+                                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-ink"><Icon name={s.icon} className="h-4 w-4" /></span>
+                                            <span className="flex-1">{s.text}</span>
+                                            <Icon name="arrowRight" className="h-4 w-4 text-ink-soft opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                                        </button>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </div>
                     ) : (
                         log.map((e, i) =>
                             e.role === "you" ? (
-                                <p key={e.id} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2 text-sm text-on-accent">{e.text}</p>
+                                <p key={e.id} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-accent to-accent-2 px-4 py-2.5 text-sm text-white shadow-[0_8px_20px_-12px_var(--accent)]">{e.text}</p>
                             ) : (
                                 <ForgeReply key={e.id} entry={e} latest={i === log.length - 1} onNavigate={() => setOpen(false)} />
                             )
@@ -160,26 +182,30 @@ export function CommandConsole() {
                     )}
                 </div>
 
-                <form className="flex items-center gap-2 border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); submit(input); }}>
-                    <Icon name="sparkles" className="ml-2 h-4 w-4 shrink-0 text-[var(--hud)]" />
-                    <label className="sr-only" htmlFor="forge-input">Command</label>
-                    <input
-                        id="forge-input"
-                        ref={inputRef}
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-                        placeholder={listening ? "Listening…" : "Type a command, e.g. “what should I focus on?”"}
-                        autoComplete="off"
-                        className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm outline-none placeholder:text-ink-soft/70"
-                    />
-                    <button type="button" onClick={listen} className={`btn btn-icon ${listening ? "btn-primary animate-pulse" : "btn-ghost"}`} aria-label={listening ? "Stop listening" : "Speak a command"} aria-pressed={listening}>
-                        <Icon name="mic" className="h-4 w-4" />
-                    </button>
-                    <button type="submit" className="btn btn-primary btn-sm" disabled={!input.trim()}>Run</button>
+                {/* composer */}
+                <form className="border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); submit(input); }}>
+                    <div className="flex items-center gap-1 rounded-2xl border border-line-strong bg-surface-2/60 py-1 pl-4 pr-1 transition focus-within:border-accent/60 focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_15%,transparent)]">
+                        <label className="sr-only" htmlFor="forge-input">Command</label>
+                        <input
+                            id="forge-input"
+                            ref={inputRef}
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+                            placeholder={listening ? "Listening…" : "Message Forger"}
+                            autoComplete="off"
+                            className="no-focus-ring min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-ink-soft/70"
+                        />
+                        <button type="button" onClick={listen} className={`btn btn-icon ${listening ? "btn-primary animate-pulse" : "btn-ghost"}`} aria-label={listening ? "Stop listening" : "Speak a command"} aria-pressed={listening}>
+                            <Icon name="mic" className="h-4 w-4" />
+                        </button>
+                        <button type="submit" className="btn btn-primary btn-icon" disabled={!input.trim()} aria-label="Send">
+                            <Icon name="send" className="h-4 w-4" />
+                        </button>
+                    </div>
+                    <p className="mt-2 px-1 text-[10px] text-ink-soft">Preview: Forger understands set commands about your data. The AI mentor is incoming. Ctrl K to open anywhere.</p>
                 </form>
-                <p className="border-t border-line px-5 py-2 text-[10px] text-ink-soft">Forger preview: rule-based, not AI yet. The AI mentor is incoming. Voice uses your browser&apos;s built-in speech features.</p>
-            </div>
+            </aside>
         </div>
     );
 }

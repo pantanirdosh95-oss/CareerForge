@@ -121,7 +121,7 @@ export function SettingsView() {
                     onChange={(v) => dispatch({ type: "settings/update", settings: { sounds: v } })}
                 />
                 <Toggle
-                    label="Show Stoic reflections"
+                    label="Show daily reflections"
                     description="The daily reflection on your dashboard and an optional supportive note when you record a rejection."
                     checked={data.settings.showReflections}
                     onChange={(v) => dispatch({ type: "settings/update", settings: { showReflections: v } })}

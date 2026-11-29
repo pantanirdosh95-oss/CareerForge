@@ -1,17 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4fd6"/><stop offset=".55" stop-color="#13235c"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
-    <linearGradient id="st" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#5b9bff"/><stop offset="1" stop-color="#e6f0ff"/></linearGradient>
-  </defs>
-  <rect x="1" y="1" width="46" height="46" rx="12" fill="url(#bg)"/>
-  <g transform="translate(24 25) scale(1.16) translate(-24 -25.5)">
-  <path d="M8 31.6c2.4-1 4.6-1.4 7-1.4h21.2v3.4h-5.6l-1.8 3.2h3.3v3.4H17.4v-3.4h3.2l-1.8-3.2h-3.7c-2.6 0-4.9-.7-7.1-2z" fill="#e8eefc"/>
-  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g stroke="#5b9bff" stroke-opacity=".35" stroke-width="6"><path d="M16.5 27 26.5 17"/><path d="M20.5 17h6v6"/></g>
-    <g stroke="url(#st)" stroke-width="3"><path d="M16.5 27 26.5 17"/><path d="M20.5 17h6v6"/></g>
-  </g>
-  <line x1="32.5" y1="13.5" x2="40" y2="21" stroke="#e8eefc" stroke-width="2.4" stroke-linecap="round"/>
-  <rect x="27.8" y="11.2" width="9.4" height="4.8" rx="1.1" transform="rotate(-45 32.5 13.6)" fill="#e8eefc"/>
-  <g stroke="#bfe3ff" stroke-width="1.4" stroke-linecap="round"><path d="M23.6 12.4 22.2 10.2"/><path d="M26.8 11.8l.2-2.6"/><path d="M21.6 15.2l-2.6-.5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs><linearGradient id="s" x1="9" y1="0" x2="27" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".6" stop-color="#4f8dff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+  <rect width="32" height="32" rx="8" fill="#0b1020"/>
+  <g transform="translate(16 16) scale(0.86) translate(-15.5 -18)">
+    <path d="M10 9.6h13.2l4.3 1.65-4.3 1.65H10a1.65 1.65 0 0 1 0-3.3z" fill="url(#s)"/>
+    <g fill="#e8eefc">
+      <path d="M8 14h19.5a1.5 1.5 0 0 1 1.5 1.5v1.5a1.5 1.5 0 0 1-1.5 1.5H8c-2.6 0-4.8-1.1-6-2.25C3.2 14.9 5.4 14 8 14z"/>
+      <path d="M12 18.5h12l-2.6 4.5h-6.8z" opacity=".85"/>
+      <rect x="9.5" y="23" width="17" height="4.5" rx="1.6"/>
+    </g>
   </g>
 </svg>

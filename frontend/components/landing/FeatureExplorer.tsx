@@ -122,7 +122,7 @@ function SkillsPreview() {
                     <span className="h-1.5 overflow-hidden rounded-full bg-surface-3">
                         <span className={`block h-full rounded-full ${s.learning ? "bg-amber" : "bg-emerald"}`} style={{ width: `${s.v}%`, animation: `grow 0.9s cubic-bezier(0.2,0.8,0.2,1) ${i * 100}ms both` }} />
                     </span>
-                    <span className={`text-right text-[10px] ${s.have ? "text-emerald-ink" : s.learning ? "text-amber-ink" : "text-ink-soft"}`}>{s.have ? "Have" : s.learning ? "Learning" : "Missing"}</span>
+                    <span className={`text-right text-[10px] ${s.have ? "text-emerald-ink" : s.learning ? "text-amber-ink" : "text-ink-soft"}`}>{s.have ? "Acquired" : s.learning ? "Learning" : "Missing"}</span>
                 </div>
             ))}
             <div className="mt-3 rounded-lg border border-line bg-surface-2/50 p-3 text-xs">
