@@ -265,14 +265,14 @@ function ForgerLauncher() {
     return (
         <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
             {open && (
-                <div className="glass w-72 rounded-2xl p-5 shadow-[var(--shadow-lift)] motion-safe:animate-pop" role="dialog" aria-label="Forger, AI mentor">
+                <div className="modal-surface w-80 p-5 motion-safe:animate-pop" role="dialog" aria-label="Forger, AI mentor">
                     <div className="flex items-center justify-between gap-2">
                         <p className="flex items-center gap-2 font-semibold"><BrandMark className="h-6 w-6 text-ink" /> Forger</p>
                         <span className="chip ml-auto border-gold/50 text-gold-ink">Incoming</span>
                         <button className="btn btn-ghost btn-icon -mr-2" onClick={() => setOpen(false)} aria-label="Close Forger"><Icon name="x" className="h-4 w-4" /></button>
                     </div>
-                    <p className="mt-3 text-sm text-ink-soft">Your AI career mentor is being forged: personal coaching from your real profile, resumes and applications.</p>
-                    <a href="#forger" onClick={() => setOpen(false)} className="btn btn-secondary btn-sm mt-4 w-full">Learn about Forger</a>
+                    <p className="mt-3 text-sm font-medium leading-relaxed text-ink">Your AI career mentor is being forged: personal coaching from your real profile, resumes and applications.</p>
+                    <a href="#forger" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">Learn about Forger <Icon name="arrowRight" className="h-4 w-4" /></a>
                 </div>
             )}
             <button

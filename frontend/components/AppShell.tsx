@@ -125,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </aside>
 
             {/* Mobile top bar + drawer */}
-            <div className="glass sticky top-0 z-40 flex items-center justify-between border-x-0 border-t-0 px-4 py-3 lg:hidden">
+            <div className="glass glass-strong sticky top-0 z-40 flex items-center justify-between border-x-0 border-t-0 px-4 py-3 lg:hidden">
                 <Logo />
                 <div className="flex items-center gap-1">
                     <button className="btn btn-ghost btn-icon" onClick={openForge} aria-label="Open Forger"><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /></button>
