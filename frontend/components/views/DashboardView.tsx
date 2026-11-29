@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { citation, reflectionForDay } from "@/lib/content/stoic";
 import {
-    achievements, applicationStats, interviewStats, readiness, reminders, resumeStats, roadmap, skillStats, suggestions,
+    achievements, applicationStats, briefing, interviewStats, readiness, reminders, resumeStats, roadmap, skillStats, suggestions,
     weeklyActivity, weeklyProgress,
 } from "@/lib/selectors";
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
@@ -17,7 +17,10 @@ import { AnimatedNumber, EmptyState, SectionTitle, StatCard, formatDate, timeAgo
 import { TextField } from "../ui/Field";
 import { Icon, type IconName } from "../ui/Icon";
 import { Modal } from "../ui/Modal";
-import { ProgressBar, ProgressRing } from "../ui/Progress";
+import { ProgressBar } from "../ui/Progress";
+import { openForge } from "../hud/CommandConsole";
+import { ArcCore, useTypewriter } from "../hud/Hud";
+import { canSpeak, speak, stopSpeaking } from "@/lib/sound";
 import { ActivityIcon } from "./ActivityView";
 
 export function DashboardView() {
@@ -44,6 +47,7 @@ export function DashboardView() {
             reminders: reminders(data, now),
             suggestions: suggestions(data, now),
             reflection: reflectionForDay(now || 1),
+            briefing: now ? briefing(data, now) : "",
         }),
         [data, now]
     );
@@ -64,26 +68,24 @@ export function DashboardView() {
                         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                             {firstName ? <>{greeting}, <span className="font-serif font-normal italic text-gradient">{firstName}</span></> : <>Your career <span className="font-serif font-normal italic text-gradient">command center</span></>}
                         </h1>
-                        <p className="mt-3 max-w-xl text-ink-soft">
-                            {d.score === 0
-                                ? "Everything here fills in from real steps you take. Nothing is pre-filled or estimated without saying so."
-                                : `You're ${d.score}% along your roadmap toward ${data.profile?.targetRole ?? "your goal"}. ${next[0] ? `Next up: ${next[0].title.toLowerCase()}.` : "Every stage is complete."}`}
-                        </p>
+                        <Briefing text={time.briefing} voice={data.settings.voice} />
                         <div className="mt-6 flex flex-wrap gap-2">
                             {next[0] ? (
                                 <Link href={next[0].href} className="btn btn-primary">{next[0].cta} <Icon name="arrowRight" className="h-4 w-4" /></Link>
                             ) : null}
                             <Link href="/applications?new=1" className="btn btn-secondary"><Icon name="plus" className="h-4 w-4" /> Add application</Link>
+                            <button className="btn btn-ghost" onClick={openForge}><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /> Ask Forge</button>
                         </div>
                     </div>
                     <Link href="/roadmap" className="group mx-auto flex flex-col items-center" aria-label={`Career readiness ${d.score}%. Open roadmap`}>
-                        <ProgressRing value={d.score} label="Career readiness" color="var(--color-accent)" size={168} stroke={10}>
+                        <ArcCore value={d.score} label="Career readiness" size={210}>
                             <div>
-                                <p className="text-4xl font-semibold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
-                                <p className="text-xs text-ink-soft">{d.stages.filter((s) => s.done).length} of 10 stages</p>
+                                <p className="hud-text text-4xl font-semibold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
+                                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">Readiness</p>
+                                <p className="text-[11px] text-ink-soft">{d.stages.filter((s) => s.done).length}/10 stages</p>
                             </div>
-                        </ProgressRing>
-                        <span className="mt-2 text-xs text-ink-soft transition group-hover:text-ink">Career readiness →</span>
+                        </ArcCore>
+                        <span className="mt-1 text-xs text-ink-soft transition group-hover:text-ink">Open roadmap →</span>
                     </Link>
                 </div>
             </header>
@@ -290,6 +292,35 @@ export function DashboardView() {
                     </ul>
                 )}
             </section>
+        </div>
+    );
+}
+
+/** Forge's daily briefing, typed out; optionally spoken aloud. */
+function Briefing({ text, voice }: { text: string; voice: boolean }) {
+    const { shown, done } = useTypewriter(text, 16);
+    const [speaking, setSpeaking] = useState(false);
+    return (
+        <div className="mt-4 max-w-xl rounded-lg border border-line bg-surface-2/40 px-4 py-3">
+            <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="hud-text text-[10px] tracking-[0.2em]">FORGE · DAILY BRIEFING</p>
+                {canSpeak() && text && (
+                    <button
+                        className="btn btn-ghost btn-sm -my-1"
+                        onClick={() => {
+                            if (speaking) { stopSpeaking(); setSpeaking(false); return; }
+                            speak(text);
+                            setSpeaking(true);
+                            setTimeout(() => setSpeaking(false), Math.max(3000, text.length * 65));
+                        }}
+                        aria-label={speaking ? "Stop reading briefing" : "Read briefing aloud"}
+                        title={voice ? "Read aloud" : "Read aloud (turn on Forge voice in Settings to hear answers automatically)"}
+                    >
+                        <Icon name={speaking ? "volumeOff" : "volume"} className="h-4 w-4" />
+                    </button>
+                )}
+            </div>
+            <p className={`text-sm leading-relaxed text-ink-soft ${!done ? "caret" : ""}`} aria-live="polite">{shown}</p>
         </div>
     );
 }

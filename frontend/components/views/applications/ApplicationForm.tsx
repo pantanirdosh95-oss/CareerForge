@@ -39,15 +39,16 @@ export function validateApplication(v: ApplicationInput): Errors {
 }
 
 export function ApplicationForm({
-    open, initial, onClose, onSave,
+    open, initial, onClose, onSave, prefill,
 }: {
     open: boolean;
     initial: Application | null;
+    prefill?: { company: string; title: string };
     onClose: () => void;
     onSave: (input: ApplicationInput) => void;
 }) {
     const { data } = useStore();
-    const [v, setV] = useState<ApplicationInput>(() => (initial ? toInput(initial) : EMPTY_INPUT));
+    const [v, setV] = useState<ApplicationInput>(() => (initial ? toInput(initial) : { ...EMPTY_INPUT, company: prefill?.company ?? "", title: prefill?.title ?? "" }));
     const [errors, setErrors] = useState<Errors>({});
 
     const set = <K extends keyof ApplicationInput>(k: K, value: ApplicationInput[K]) => {

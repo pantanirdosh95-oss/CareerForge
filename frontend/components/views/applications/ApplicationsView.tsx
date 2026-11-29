@@ -60,6 +60,8 @@ export function ApplicationsView() {
     const [sort, setSort] = useState<Sort>("updated");
     const [form, setForm] = useState<{ open: boolean; editing: Application | null }>(() => ({ open: params.get("new") === "1", editing: null }));
     const [viewing, setViewing] = useState<Application | null>(null);
+    // Forge can pre-fill a new application: /applications?new=1&company=...&title=...
+    const [prefill] = useState(() => ({ company: params.get("company") ?? "", title: params.get("title") ?? "" }));
 
     // ?new=1 (from dashboard buttons) opens the form once, then clean the URL
     useEffect(() => {
@@ -178,6 +180,7 @@ export function ApplicationsView() {
                     key={form.editing?.id ?? "new"}
                     open
                     initial={form.editing}
+                    prefill={prefill}
                     onClose={() => setForm({ open: false, editing: null })}
                     onSave={(input) => {
                         if (form.editing) {

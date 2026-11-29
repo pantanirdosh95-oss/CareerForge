@@ -175,6 +175,9 @@ export type Settings = {
     reduceMotion: boolean;
     theme: Theme;
     showReflections: boolean;
+    hud: boolean; // holographic HUD effects (dark mode)
+    voice: boolean; // Forge speaks its answers
+    sounds: boolean; // subtle interface sounds
 };
 
 export type ReflectionNote = { id: string; at: number; reflectionId: string; text: string };
@@ -193,5 +196,6 @@ export type AppData = {
     seenAchievements: string[];
     dismissedSuggestions: string[];
     reflectionNotes: ReflectionNote[];
+    seenLevel: number; // highest level already celebrated
     settings: Settings;
 };

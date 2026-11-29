@@ -102,6 +102,24 @@ export function SettingsView() {
                     onChange={(v) => dispatch({ type: "settings/update", settings: { showTips: v } })}
                 />
                 <Toggle
+                    label="HUD effects"
+                    description="Holographic grid, scanlines, corner frames and the boot sequence (dark mode)."
+                    checked={data.settings.hud}
+                    onChange={(v) => dispatch({ type: "settings/update", settings: { hud: v } })}
+                />
+                <Toggle
+                    label="Forge voice"
+                    description="Forge reads its answers aloud using your browser's speech engine."
+                    checked={data.settings.voice}
+                    onChange={(v) => dispatch({ type: "settings/update", settings: { voice: v } })}
+                />
+                <Toggle
+                    label="Interface sounds"
+                    description="Soft tones when Forge answers and when you reach a milestone or level."
+                    checked={data.settings.sounds}
+                    onChange={(v) => dispatch({ type: "settings/update", settings: { sounds: v } })}
+                />
+                <Toggle
                     label="Show Stoic reflections"
                     description="The daily reflection on your dashboard and an optional supportive note when you record a rejection."
                     checked={data.settings.showReflections}

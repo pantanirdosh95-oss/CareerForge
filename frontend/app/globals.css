@@ -406,3 +406,88 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
     scroll-behavior: auto !important;
 }
 html.reduce-motion .draw-path { stroke-dashoffset: 0; }
+
+/* ==================================================================
+   HUD layer: holographic interface effects.
+   Active only with <html class="dark hud"> (Settings → HUD effects).
+=================================================================== */
+:root { --hud: #67e8f9; --hud-soft: rgb(103 232 249 / 0.12); }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+@keyframes pulse-core { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes boot-line { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: 0.6; } 94% { opacity: 1; } }
+
+.spin-slow { animation: spin-slow 40s linear infinite; transform-origin: center; transform-box: fill-box; }
+.spin-rev { animation: spin-rev 26s linear infinite; transform-origin: center; transform-box: fill-box; }
+.pulse-core { animation: pulse-core 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.caret::after { content: "▍"; margin-left: 1px; color: var(--hud); animation: blink 1s steps(1) infinite; }
+
+.dark.hud body::before {
+    background:
+        radial-gradient(40% 35% at 15% 10%, var(--glow-a), transparent 70%),
+        radial-gradient(35% 30% at 85% 85%, var(--glow-b), transparent 70%),
+        linear-gradient(rgb(103 232 249 / 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, rgb(103 232 249 / 0.035) 1px, transparent 1px) 0 0 / 44px 44px;
+}
+/* scanlines + a slow sweeping scan beam */
+.dark.hud body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px);
+}
+.hud-scan {
+    position: fixed; left: 0; right: 0; top: 0; height: 18vh; pointer-events: none; z-index: 89;
+    background: linear-gradient(180deg, transparent, rgb(103 232 249 / 0.05), transparent);
+    animation: scan 9s linear infinite;
+}
+html:not(.dark.hud) .hud-scan { display: none; }
+
+/* Corner-bracket frames on every panel */
+.dark.hud .card {
+    --bc: color-mix(in oklab, var(--hud) 55%, transparent);
+    border-radius: 0.75rem;
+    border-color: rgb(103 232 249 / 0.13);
+    background:
+        linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 12px 1.5px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 1.5px 12px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) right 6px top 6px / 12px 1.5px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) right 6px top 6px / 1.5px 12px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) left 6px bottom 6px / 12px 1.5px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) left 6px bottom 6px / 1.5px 12px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 12px 1.5px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 1.5px 12px no-repeat,
+        linear-gradient(180deg, rgb(103 232 249 / 0.025), transparent 40%),
+        var(--surface);
+    box-shadow: var(--shadow-1), inset 0 1px 0 rgb(103 232 249 / 0.06);
+}
+.dark.hud .card-hover:hover {
+    --bc: var(--hud);
+    border-color: rgb(103 232 249 / 0.35);
+    box-shadow: var(--shadow-2), 0 0 0 1px rgb(103 232 249 / 0.08), 0 0 28px -8px rgb(103 232 249 / 0.35);
+}
+.dark.hud .eyebrow {
+    font-family: var(--font-mono);
+    letter-spacing: 0.2em;
+    color: color-mix(in oklab, var(--hud) 70%, var(--ink-soft));
+}
+.dark.hud .btn-primary {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 18px -6px color-mix(in oklab, var(--accent) 70%, transparent), 0 0 0 1px rgb(103 232 249 / 0.15);
+}
+.dark.hud .input { border-color: rgb(103 232 249 / 0.18); }
+.dark.hud .input:focus { border-color: var(--hud); box-shadow: 0 0 0 4px rgb(103 232 249 / 0.15), 0 0 18px -4px rgb(103 232 249 / 0.4); }
+.dark.hud :focus-visible { outline-color: var(--hud); }
+.hud-text { font-family: var(--font-mono); color: var(--hud); text-shadow: 0 0 8px rgb(103 232 249 / 0.5); }
+html:not(.dark) .hud-text { color: var(--accent); text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hud-scan, .spin-slow, .spin-rev, .pulse-core { animation: none !important; }
+}
+html.reduce-motion .hud-scan, html.reduce-motion .spin-slow, html.reduce-motion .spin-rev, html.reduce-motion .pulse-core { animation: none !important; }
