@@ -2,6 +2,11 @@
 
 import { useRef } from "react";
 import { switchTheme } from "@/lib/themeTransition";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { ApiError, api } from "@/lib/api";
+import { useAuth } from "@/lib/auth/AuthProvider";
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { fileStore, normalizeData } from "@/lib/store/storage";
 import { useToast } from "../ui/Toast";
@@ -27,6 +32,7 @@ function Toggle({ label, description, checked, onChange }: { label: string; desc
 
 export function SettingsView() {
     const { data } = useStore();
+    const { user } = useAuth();
     const dispatch = useDispatch();
     const toast = useToast();
     const confirm = useConfirm();
@@ -134,11 +140,15 @@ export function SettingsView() {
                 />
             </section>
 
+            <AccountSection />
+
             <section className="card space-y-4 p-6">
                 <h2 className="text-base font-semibold">Your data</h2>
                 <p className="flex items-start gap-2 rounded-2xl bg-teal-soft p-4 text-sm">
                     <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" />
-                    Everything is stored locally in this browser (localStorage for data, IndexedDB for resume files). Nothing is sent to a server. Clearing your browser data will erase it, so export backups regularly.
+                    {user
+                        ? "Your workspace syncs to your account automatically. Uploaded resume files stay in this browser for now; their text and analyses are saved to your account."
+                        : "You're not signed in, so everything is stored only in this browser. Clearing browser data erases it. Create an account to keep it safe."}
                 </p>
                 <div className="flex flex-wrap gap-3">
                     <button className="btn btn-secondary" onClick={exportData}><Icon name="download" className="h-4 w-4" /> Export backup (JSON)</button>
@@ -168,5 +178,85 @@ export function SettingsView() {
 
             <ConfirmDialog {...confirm.props} />
         </div>
+    );
+}
+
+/** Account controls: verification, server export, permanent deletion. */
+function AccountSection() {
+    const { user, status, logout, refresh } = useAuth();
+    const toast = useToast();
+    const confirm = useConfirm();
+    const router = useRouter();
+    const [busy, setBusy] = useState(false);
+
+    if (status === "loading") return null;
+    if (!user) {
+        return (
+            <section className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+                <div className="flex-1">
+                    <h2 className="text-base font-semibold">Account</h2>
+                    <p className="mt-1 text-sm text-ink-soft">Create an account to save your workspace and use it on any device. Your current progress comes with you.</p>
+                </div>
+                <div className="flex gap-2">
+                    <Link href="/register" className="btn btn-primary">Create account</Link>
+                    <Link href="/login" className="btn btn-secondary">Log in</Link>
+                </div>
+            </section>
+        );
+    }
+
+    const exportAccount = async () => {
+        try {
+            const body = await api.exportAccount();
+            const url = URL.createObjectURL(new Blob([JSON.stringify(body, null, 2)], { type: "application/json" }));
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `careerforge-account-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch (e) {
+            toast(e instanceof ApiError ? e.message : "Export failed.", "error");
+        }
+    };
+
+    return (
+        <section className="card space-y-4 p-6">
+            <h2 className="text-base font-semibold">Account</h2>
+            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-2/50 p-4">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
+                <div className="min-w-0 flex-1">
+                    <p className="font-semibold">{user.name}</p>
+                    <p className="truncate text-sm text-ink-soft">{user.email}</p>
+                </div>
+                {user.email_verified ? (
+                    <span className="chip text-success"><Icon name="check" className="h-3.5 w-3.5" /> Verified</span>
+                ) : (
+                    <button className="btn btn-secondary btn-sm" disabled={busy} onClick={async () => {
+                        setBusy(true);
+                        try { await api.resendVerification(); toast("Verification email sent."); } catch (e) { toast(e instanceof ApiError ? e.message : "Couldn't send email.", "error"); } finally { setBusy(false); refresh(); }
+                    }}>Resend verification email</button>
+                )}
+            </div>
+            <div className="flex flex-wrap gap-3">
+                <button className="btn btn-secondary" onClick={exportAccount}><Icon name="download" className="h-4 w-4" /> Download my account data</button>
+                <button className="btn btn-secondary" onClick={async () => { await logout(); router.push("/"); }}>Log out</button>
+                <button className="btn btn-ghost text-danger" onClick={() => confirm.ask({
+                    title: "Delete your account?",
+                    message: "This permanently deletes your account and all saved data from our servers. This can't be undone.",
+                    confirmLabel: "Delete account",
+                    onConfirm: async () => {
+                        try {
+                            await api.deleteAccount();
+                            await logout();
+                            toast("Your account was deleted.", "info");
+                            router.push("/");
+                        } catch (e) {
+                            toast(e instanceof ApiError ? e.message : "Couldn't delete account.", "error");
+                        }
+                    },
+                })}><Icon name="trash" className="h-4 w-4" /> Delete account</button>
+            </div>
+            <ConfirmDialog {...confirm.props} />
+        </section>
     );
 }

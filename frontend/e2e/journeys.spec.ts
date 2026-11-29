@@ -276,3 +276,42 @@ test("Project Lab: recommendations, start, milestones and completion", async ({ 
     await expect(page.getByText("Add a repo or demo link from Details")).toBeVisible();
     expect(errors).toEqual([]);
 });
+
+test("accounts: register, data syncs to the account, log out, log back in", async ({ page }) => {
+    await setup(page);
+    const email = `student${Date.now()}@example.com`;
+    await page.goto("/register");
+    await page.getByLabel("Name").fill("Jordan Kim");
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Password", { exact: true }).fill("short");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page.locator("main").getByRole("alert")).toContainText("at least 10 characters");
+    await page.getByLabel("Password", { exact: true }).fill("forge-ahead-42");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page).toHaveURL(/\/onboarding/);
+
+    // add something to the workspace, wait for it to save to the account
+    await page.goto("/applications?new=1&company=Contoso&title=Data%20Intern");
+    await page.getByRole("button", { name: "Add application", exact: true }).last().click();
+    await expect(page.getByRole("button", { name: "Contoso", exact: true })).toBeVisible();
+    await expect(page.getByText("Saved to your account")).toBeVisible({ timeout: 10_000 });
+
+    // log out: local copy is cleared
+    await page.getByRole("button", { name: "Log out" }).first().click();
+    await expect(page).toHaveURL("http://localhost:3100/");
+    await page.goto("/applications");
+    await expect(page.getByText("Your tracker is empty")).toBeVisible();
+
+    // wrong password, then correct: data comes back from the account
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Password", { exact: true }).fill("wrong-password-1");
+    await page.getByRole("button", { name: "Log in" }).click();
+    await expect(page.locator("main").getByRole("alert")).toContainText("Incorrect email or password");
+    await page.getByLabel("Password", { exact: true }).fill("forge-ahead-42");
+    await page.getByRole("button", { name: "Log in" }).click();
+    await expect(page).toHaveURL(/\/(onboarding|dashboard)/); // wait for login to finish
+    await page.goto("/applications");
+    await expect(page.getByRole("button", { name: "Contoso", exact: true })).toBeVisible({ timeout: 10_000 });
+    expect(errors.filter((e) => !e.includes("401"))).toEqual([]);
+});

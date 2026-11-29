@@ -8,6 +8,7 @@ import { readiness, roadmap } from "@/lib/selectors";
 import { useDerived, useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { BrandMark, Logo } from "./brand/Logo";
 import { switchTheme } from "@/lib/themeTransition";
+import { AccountCard } from "./AccountCard";
 import { Celebration } from "./Celebration";
 import { CommandConsole, openForge } from "./hud/CommandConsole";
 import { BootSequence, XpMeter } from "./hud/Hud";
@@ -95,6 +96,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     </div>
                     <XpMeter />
                 </Link>
+                <AccountCard onNavigate={onNavigate} />
                 <nav aria-label="Account" className="flex flex-col gap-0.5 border-t border-line pt-3">
                     {SECONDARY_NAV.map((item) => (
                         <NavLink key={item.href} item={item} active={pathname.startsWith(item.href)} onNavigate={onNavigate} />
