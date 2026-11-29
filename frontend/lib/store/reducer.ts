@@ -36,7 +36,8 @@ export function createInitialData(): AppData {
         seenAchievements: [],
         dismissedSuggestions: [],
         reflectionNotes: [],
-        settings: { showTips: true, reduceMotion: false, theme: "dark", showReflections: true },
+        seenLevel: 0,
+        settings: { showTips: true, reduceMotion: false, theme: "dark", showReflections: true, hud: true, voice: false, sounds: false },
     };
 }
 
@@ -70,7 +71,8 @@ export type Action =
     | { type: "settings/update"; settings: Partial<Settings> }
     | { type: "suggestion/dismiss"; id: string }
     | { type: "reflection/addNote"; reflectionId: string; text: string }
-    | { type: "reflection/deleteNote"; id: string };
+    | { type: "reflection/deleteNote"; id: string }
+    | { type: "level/markSeen"; level: number; title: string };
 
 export type MetaAction = Action & { meta: Meta };
 
@@ -287,6 +289,11 @@ export function reducer(state: AppData, action: MetaAction): AppData {
                 ...state,
                 reflectionNotes: [{ id: meta.id, at: meta.now, reflectionId: action.reflectionId, text }, ...state.reflectionNotes],
             };
+        }
+
+        case "level/markSeen": {
+            if (action.level <= state.seenLevel) return state;
+            return log({ ...state, seenLevel: action.level }, meta, "milestone", `Reached level ${action.level}: ${action.title}`, "/dashboard");
         }
 
         case "reflection/deleteNote":

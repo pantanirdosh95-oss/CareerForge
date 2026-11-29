@@ -455,3 +455,64 @@ export function suggestions(data: AppData, now: number, limit = 4): Suggestion[]
 
     return out.filter((s) => !data.dismissedSuggestions.includes(s.id)).slice(0, limit);
 }
+
+// ---------- XP & levels ----------
+// XP is computed from the CURRENT state (not the activity log), so deleting
+// something removes its XP: progress can't be inflated by add/delete loops.
+
+export const LEVEL_TITLES = ["Explorer", "Apprentice", "Builder", "Contender", "Specialist", "Professional", "Trailblazer", "Luminary"];
+
+export function xpBreakdown(data: AppData) {
+    const parts = [
+        { label: "Profile complete", xp: profileCompleteness(data.profile) >= 1 ? 30 : 0 },
+        { label: "Applications submitted", xp: data.applications.filter((a) => a.status !== "Draft").length * 10 },
+        { label: "Roles saved", xp: data.applications.length * 5 },
+        { label: "Status updates", xp: data.applications.reduce((n, a) => n + Math.max(0, a.statusHistory.length - 1), 0) * 15 },
+        { label: "Resumes", xp: data.resumes.length * 15 },
+        { label: "Analyses", xp: data.resumes.reduce((n, r) => n + r.analyses.length, 0) * 20 },
+        { label: "Skills recorded", xp: data.skills.filter((s) => s.status === "have").length * 10 },
+        { label: "Skills learned", xp: data.skills.filter((s) => s.completedAt).length * 25 },
+        { label: "Practice sessions", xp: data.sessions.length * 20 },
+        { label: "Prep checklist", xp: data.interviewChecklist.length * 5 },
+        { label: "Guides read", xp: data.guidesRead.length * 10 },
+        { label: "Journal entries", xp: data.reflectionNotes.length * 10 },
+    ];
+    return { parts, total: parts.reduce((s, p) => s + p.xp, 0) };
+}
+
+/** Level n needs 100 * n(n-1)/2 XP: 0, 100, 300, 600, 1000… */
+export function levelInfo(xp: number) {
+    let level = 1;
+    while (100 * ((level + 1) * level) / 2 <= xp) level++;
+    const floor = (100 * level * (level - 1)) / 2;
+    const next = (100 * (level + 1) * level) / 2;
+    return {
+        level,
+        title: LEVEL_TITLES[Math.min(level - 1, LEVEL_TITLES.length - 1)],
+        xp,
+        intoLevel: xp - floor,
+        levelSize: next - floor,
+        progress: Math.round(((xp - floor) / (next - floor)) * 100),
+    };
+}
+
+/** A short spoken/typed status briefing built from real data. */
+export function briefing(data: AppData, now: number): string {
+    const name = data.profile?.name.split(" ")[0];
+    const hour = new Date(now).getHours();
+    const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    const stages = roadmap(data);
+    const score = readiness(stages);
+    const apps = applicationStats(data.applications);
+    const rem = reminders(data, now);
+    const sug = suggestions(data, now, 1)[0];
+    const parts = [`${greet}${name ? `, ${name}` : ""}.`, `Career readiness is at ${score} percent.`];
+    if (apps.total) parts.push(`You're tracking ${apps.total} application${apps.total === 1 ? "" : "s"}${apps.interviews ? `, with ${apps.interviews} that reached interview` : ""}.`);
+    if (rem.length) parts.push(`${rem.length} reminder${rem.length === 1 ? " needs" : "s need"} attention this week.`);
+    if (sug) parts.push(`Recommended: ${sug.title.charAt(0).toLowerCase()}${sug.title.slice(1)}.`);
+    else {
+        const next = stages.find((s) => !s.done);
+        parts.push(next ? `Next milestone: ${next.title.toLowerCase()}.` : "Every roadmap stage is complete.");
+    }
+    return parts.join(" ");
+}

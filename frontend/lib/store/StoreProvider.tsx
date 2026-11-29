@@ -52,6 +52,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return () => mq.removeEventListener("change", apply);
     }, [theme]);
 
+    // Holographic HUD layer (styled only in dark mode, see globals.css)
+    useEffect(() => {
+        document.documentElement.classList.toggle("hud", state.data.settings.hud);
+    }, [state.data.settings.hud]);
+
     // Respect the in-app reduced-motion setting (the OS setting is handled in CSS).
     useEffect(() => {
         document.documentElement.classList.toggle("reduce-motion", state.data.settings.reduceMotion);

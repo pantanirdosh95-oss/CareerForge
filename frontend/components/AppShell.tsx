@@ -6,6 +6,8 @@ import { useState, type ReactNode } from "react";
 import { readiness, roadmap } from "@/lib/selectors";
 import { useDerived, useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { Celebration } from "./Celebration";
+import { CommandConsole, openForge } from "./hud/CommandConsole";
+import { BootSequence, XpMeter } from "./hud/Hud";
 import { NAV, SECONDARY_NAV, SECTION, type NavItem } from "./theme";
 import { Skeleton } from "./ui/Bits";
 import { Icon } from "./ui/Icon";
@@ -79,6 +81,14 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 <Logo />
                 <ThemeToggle />
             </div>
+            <button onClick={() => { onNavigate?.(); openForge(); }} className="group flex items-center gap-3 rounded-lg border border-line bg-surface-2/60 px-3 py-2.5 text-left text-sm text-ink-soft transition hover:border-[var(--hud)]/50 hover:text-ink hover:shadow-[0_0_20px_-8px_var(--hud)]">
+                <span className="relative grid h-6 w-6 place-items-center">
+                    <span className="absolute inset-0 rounded-full bg-[var(--hud)]/20 blur-sm transition group-hover:bg-[var(--hud)]/40" />
+                    <span className="relative h-2 w-2 rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" />
+                </span>
+                <span className="flex-1">Ask Forge…</span>
+                <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+            </button>
             <nav aria-label="Main" className="flex flex-col gap-0.5">
                 <p className="eyebrow mb-2 px-3">Workspace</p>
                 {NAV.map((item) => (
@@ -86,12 +96,15 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 ))}
             </nav>
             <div className="mt-auto space-y-4">
-                <Link href="/roadmap" onClick={onNavigate} className="card card-hover block p-4">
-                    <div className="mb-3 flex items-center justify-between">
-                        <p className="text-xs font-medium text-ink-soft">Career readiness</p>
-                        <span className="text-sm font-semibold tabular-nums">{score}%</span>
+                <Link href="/roadmap" onClick={onNavigate} className="card card-hover block space-y-4 p-4">
+                    <div>
+                        <div className="mb-2 flex items-center justify-between">
+                            <p className="text-xs font-medium text-ink-soft">Career readiness</p>
+                            <span className="text-sm font-semibold tabular-nums">{score}%</span>
+                        </div>
+                        <ProgressBar value={score} label={data.profile ? `${data.profile.name.split(" ")[0]}'s readiness` : "Career readiness"} color="bg-gradient-to-r from-accent to-accent-2" size="sm" showValue={false} />
                     </div>
-                    <ProgressBar value={score} label={data.profile ? `${data.profile.name.split(" ")[0]}'s readiness` : "Career readiness"} color="bg-gradient-to-r from-accent to-accent-2" size="sm" showValue={false} />
+                    <XpMeter />
                 </Link>
                 <nav aria-label="Account" className="flex flex-col gap-0.5 border-t border-line pt-3">
                     {SECONDARY_NAV.map((item) => (
@@ -124,6 +137,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="glass sticky top-0 z-40 flex items-center justify-between border-x-0 border-t-0 px-4 py-3 lg:hidden">
                 <Logo />
                 <div className="flex items-center gap-1">
+                    <button className="btn btn-ghost btn-icon" onClick={openForge} aria-label="Ask Forge"><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /></button>
                     <ThemeToggle />
                     <button className="btn btn-secondary btn-icon" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open}>
                         <Icon name="menu" className="h-4 w-4" />
@@ -147,6 +161,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <div key={pathname} className="motion-safe:animate-rise">{ready ? children : <Skeleton />}</div>
             </main>
             <Celebration />
+            <CommandConsole />
+            <div className="hud-scan" aria-hidden="true" />
+            {ready && <BootSequence />}
         </div>
     );
 }

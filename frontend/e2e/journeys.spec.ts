@@ -14,6 +14,9 @@ async function setup(page: Page) {
     await page.addLocatorHandler(page.getByRole("dialog", { name: /Milestones? reached/ }), async (d) => {
         await d.getByRole("button", { name: "Continue" }).click();
     });
+    await page.addLocatorHandler(page.getByRole("dialog", { name: "Level up" }), async (d) => {
+        await d.getByRole("button", { name: "Continue" }).click();
+    });
 }
 
 async function onboard(page: Page) {
@@ -208,4 +211,30 @@ test("mobile layout: drawer navigation works", async ({ page }) => {
     await expect(page).toHaveURL(/\/skills/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(overflow).toBe(false);
+});
+
+test("Forge console answers from real data, navigates and pre-fills", async ({ page }) => {
+    await setup(page);
+    await page.goto("/dashboard");
+    await expect(page.getByText("FORGE · DAILY BRIEFING")).toBeVisible();
+    await page.keyboard.press("Control+k");
+    const forge = page.getByRole("dialog", { name: "Forge command console" });
+    await expect(forge).toBeVisible();
+    await forge.getByRole("textbox", { name: "Command" }).fill("how many applications are pending?");
+    await forge.getByRole("textbox", { name: "Command" }).press("Enter");
+    await expect(forge.getByText("0 applications are marked Pending.")).toBeVisible();
+
+    await forge.getByRole("textbox", { name: "Command" }).fill("add application at Google for SWE Intern");
+    await forge.getByRole("textbox", { name: "Command" }).press("Enter");
+    await expect(page).toHaveURL(/\/applications/);
+    await expect(page.getByLabel(/Company/)).toHaveValue("Google");
+    await expect(page.getByLabel(/Job title/)).toHaveValue("SWE Intern");
+    await page.getByRole("button", { name: "Add application", exact: true }).last().click();
+    await expect(page.getByRole("button", { name: "Google", exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: /Ask Forge/ }).first().click();
+    await forge.getByRole("textbox", { name: "Command" }).fill("open skills page");
+    await forge.getByRole("textbox", { name: "Command" }).press("Enter");
+    await expect(page).toHaveURL(/\/skills/);
+    expect(errors).toEqual([]);
 });

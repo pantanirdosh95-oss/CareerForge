@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
-import { achievements } from "@/lib/selectors";
+import { useEffect, useMemo } from "react";
+import { achievements, levelInfo, xpBreakdown } from "@/lib/selectors";
+import { playSound } from "@/lib/sound";
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { Icon, type IconName } from "./ui/Icon";
 import { Modal } from "./ui/Modal";
@@ -25,6 +26,31 @@ export function Celebration() {
         () => achievements(data).filter((a) => a.unlocked && !data.seenAchievements.includes(a.id)),
         [data]
     );
+
+    const lv = useMemo(() => levelInfo(xpBreakdown(data).total), [data]);
+    const levelUp = ready && fresh.length === 0 && lv.level > 1 && lv.level > data.seenLevel;
+    const celebrating = ready && (fresh.length > 0 || levelUp);
+    useEffect(() => {
+        if (celebrating && data.settings.sounds) playSound(levelUp ? "levelup" : "success");
+    }, [celebrating, levelUp, data.settings.sounds]);
+
+    if (levelUp) {
+        const closeLevel = () => dispatch({ type: "level/markSeen", level: lv.level, title: lv.title });
+        return (
+            <Modal open onClose={closeLevel} title="Level up" size="sm">
+                <div className="flex flex-col items-center py-2 text-center">
+                    <div className="relative grid h-28 w-28 place-items-center">
+                        <span className="spin-slow absolute inset-0 rounded-full border border-dashed border-[var(--hud)]/50" />
+                        <span className="pulse-core absolute inset-3 rounded-full bg-[var(--hud)]/15 blur-md" />
+                        <span className="hud-text relative text-5xl font-semibold">{lv.level}</span>
+                    </div>
+                    <p className="mt-4 text-xl font-semibold">{lv.title}</p>
+                    <p className="mt-1 text-sm text-ink-soft">{lv.xp} XP earned through real progress: applications, resumes, skills and practice.</p>
+                    <button className="btn btn-primary mt-6 w-full" onClick={closeLevel} autoFocus>Continue</button>
+                </div>
+            </Modal>
+        );
+    }
 
     if (!ready || fresh.length === 0) return null;
 
