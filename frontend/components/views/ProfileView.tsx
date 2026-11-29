@@ -41,7 +41,7 @@ export function ProfileView() {
     if (!p) {
         return (
             <div>
-                <PageHeader color="pineapple" icon="user" title="Your profile" subtitle="Tell CareerForge about yourself to personalize your roadmap and guidance." />
+                <PageHeader color="azure" icon="user" title="Your profile" subtitle="Tell CareerForge about yourself to personalize your roadmap and guidance." />
                 <EmptyState icon="user" title="No profile yet" action={<Link href="/onboarding" className="btn btn-primary">Start onboarding <Icon name="arrowRight" className="h-4 w-4" /></Link>}>
                     A short, guided setup (about 5 minutes) tailors your dashboard, roadmap and skill plan.
                 </EmptyState>
@@ -56,7 +56,7 @@ export function ProfileView() {
 
     return (
         <div className="space-y-6">
-            <PageHeader color="pineapple" icon="user" eyebrow="Profile" title={p.name} subtitle={`${p.educationLevel}${p.university ? ` at ${p.university}` : ""} · aiming for ${p.targetRole}`} />
+            <PageHeader color="azure" icon="user" eyebrow="Profile" title={p.name} subtitle={`${p.educationLevel}${p.university ? ` at ${p.university}` : ""} · aiming for ${p.targetRole}`} />
 
             <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                 <div className="flex-1">

@@ -9,11 +9,13 @@ import { cityFromTimeZone, greetingFor, longDate } from "@/lib/locale";
 import { useNow } from "@/lib/useNow";
 import { ThemeToggle } from "../AppShell";
 import { BrandMark, Logo } from "../brand/Logo";
-import { Tilt } from "../fx/Tilt";
 import { Expandable } from "../ui/Bits";
 import { Icon, type IconName } from "../ui/Icon";
 import { FeatureExplorer } from "./FeatureExplorer";
 import { Globe } from "./Globe";
+import { ProjectShowcase } from "./ProjectShowcase";
+import { LightMotes, RevealWords } from "./Reveal";
+import { CareerQuest } from "./CareerQuest";
 
 function PrimaryCta({ className = "" }: { className?: string }) {
     const { data, ready } = useStore();
@@ -44,68 +46,12 @@ function HeroGreeting() {
 function SectionHead({ eyebrow, title, accent, text, center = false }: { eyebrow: string; title: string; accent?: string; text?: string; center?: boolean }) {
     return (
         <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-            <p className="eyebrow mb-3">{eyebrow}</p>
+            <p className="eyebrow mb-3" data-reveal>{eyebrow}</p>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                {title} {accent && <span className="text-gradient">{accent}</span>}
+                <RevealWords text={title} /> {accent && <RevealWords text={accent} className="text-gradient" delay={title.split(" ").length} />}
             </h2>
-            {text && <p className="mt-4 text-lg leading-relaxed text-ink-soft">{text}</p>}
+            {text && <p className="mt-4 text-lg leading-relaxed text-ink-soft" data-reveal>{text}</p>}
         </div>
-    );
-}
-
-// ---------- Hero: a 3D scene of the career path with floating milestone cards ----------
-
-const JOURNEY = [
-    { x: 40, y: 250, label: "Profile" },
-    { x: 150, y: 175, label: "Resume" },
-    { x: 260, y: 205, label: "Skills" },
-    { x: 370, y: 110, label: "Apply" },
-    { x: 470, y: 50, label: "Offer" },
-];
-
-function HeroScene() {
-    const d = "M40 250 C 90 250, 100 175, 150 175 S 220 205, 260 205 S 330 110, 370 110 S 440 50, 470 50";
-    const chips: { icon: IconName; text: string; sub: string; pos: string; depth: string; delay: string }[] = [
-        { icon: "file", text: "Resume matched", sub: "keywords aligned", pos: "-left-4 top-2", depth: "depth-2", delay: "0s" },
-        { icon: "sprout", text: "Skill forged", sub: "TypeScript learned", pos: "-right-6 top-[56%]", depth: "depth-3", delay: "1.2s" },
-        { icon: "trophy", text: "Offer in hand", sub: "milestone reached", pos: "left-[16%] -bottom-5", depth: "depth-1", delay: "2.4s" },
-    ];
-    return (
-        <Tilt max={10} glare={false} className="mx-auto w-full max-w-[540px]">
-            <div className="relative" style={{ transformStyle: "preserve-3d" }}>
-                <div className="pointer-events-none absolute inset-10 -z-10 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
-                <div className="glass rounded-3xl p-4 shadow-[var(--shadow-lift)]">
-                    <svg viewBox="0 0 510 300" className="w-full" role="img" aria-label="A career path rising from Profile through Resume, Skills and Apply to Offer">
-                        <defs>
-                            <linearGradient id="path-grad" x1="0" x2="1">
-                                <stop offset="0%" stopColor="var(--color-accent-2)" />
-                                <stop offset="60%" stopColor="var(--color-accent)" />
-                                <stop offset="100%" stopColor="var(--color-emerald)" />
-                            </linearGradient>
-                        </defs>
-                        {[60, 120, 180, 240].map((y) => <line key={y} x1="20" x2="490" y1={y} y2={y} stroke="var(--color-line)" strokeDasharray="2 6" />)}
-                        <path d={d} fill="none" stroke="var(--color-surface-3)" strokeWidth="10" strokeLinecap="round" />
-                        <path d={d} fill="none" stroke="url(#path-grad)" strokeWidth="4" strokeLinecap="round" className="draw-path" style={{ filter: "drop-shadow(0 0 8px var(--accent))" }} />
-                        {JOURNEY.map((p, i) => (
-                            <g key={p.label} style={{ animation: `pop 0.5s cubic-bezier(0.2,0.9,0.3,1.2) ${0.5 + i * 0.35}s both`, transformOrigin: `${p.x}px ${p.y}px` }}>
-                                <circle cx={p.x} cy={p.y} r="13" fill="var(--color-surface)" stroke="var(--color-accent)" strokeWidth="2" />
-                                <circle cx={p.x} cy={p.y} r="5" fill={i === JOURNEY.length - 1 ? "var(--color-emerald)" : "var(--color-accent)"} />
-                                <text x={p.x} y={p.y + 34} textAnchor="middle" fontSize="13" fontWeight="600" fill="var(--color-ink-soft)">{p.label}</text>
-                            </g>
-                        ))}
-                        <circle r="6" fill="#fff" style={{ offsetPath: `path("${d}")`, animation: "travel 6s cubic-bezier(0.45,0,0.2,1) 2.4s infinite", filter: "drop-shadow(0 0 6px #fff)" } as React.CSSProperties} />
-                    </svg>
-                </div>
-                {chips.map((c) => (
-                    <div key={c.text} className={`absolute ${c.pos} ${c.depth} hidden sm:block`} aria-hidden="true">
-                        <div className="glass bob flex items-center gap-2.5 rounded-xl px-3 py-2 shadow-[var(--shadow-lift)]" style={{ animationDelay: c.delay }}>
-                            <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/15 text-accent-ink"><Icon name={c.icon} className="h-4 w-4" /></span>
-                            <span><span className="block text-xs font-semibold">{c.text}</span><span className="block text-[10px] text-ink-soft">{c.sub}</span></span>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </Tilt>
     );
 }
 
@@ -117,7 +63,7 @@ function DemoDashboard() {
         { label: "Offer", v: 1, c: "#34d399" },
     ];
     return (
-        <Tilt className="rounded-2xl">
+        <div className="rounded-2xl">
             <div className="card relative overflow-hidden p-5 shadow-[var(--shadow-lift)]">
                 <span className="chip absolute right-4 top-4 border-gold/50 text-gold-ink">Demonstration data</span>
                 <p className="eyebrow">Dashboard preview</p>
@@ -141,7 +87,7 @@ function DemoDashboard() {
                     <p className="mt-0.5 text-ink-soft">Prepare for your interview: practice 3 behavioral questions.</p>
                 </div>
             </div>
-        </Tilt>
+        </div>
     );
 }
 
@@ -285,7 +231,7 @@ function StoicSection() {
                     {r && (
                         <figure key={r.id} style={{ animation: "rise 0.7s cubic-bezier(0.2,0.8,0.2,1) both" }}>
                             <blockquote className="mt-6 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-                                <span className="text-gradient">“</span>{r.text}<span className="text-gradient">”</span>
+                                <span className="text-gradient">“</span><RevealWords text={r.text} /><span className="text-gradient">”</span>
                             </blockquote>
                             <figcaption className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-ink-soft">
                                 <span className="chip">{THEME_LABELS[r.theme]}</span>
@@ -337,7 +283,8 @@ function ForgerLauncher() {
 export function LandingView() {
     return (
         <div className="overflow-x-clip">
-            <header className="glass sticky top-0 z-40 border-x-0 border-t-0">
+            <LightMotes />
+            <header className="glass glass-strong sticky top-0 z-40 border-x-0 border-t-0">
                 <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Primary">
                     <Logo />
                     <div className="hidden items-center gap-6 text-sm text-ink-soft md:flex">
@@ -357,32 +304,28 @@ export function LandingView() {
             <main id="main">
                 {/* Hero */}
                 <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-24 pt-16 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
-                    <div className="motion-safe:animate-rise">
+                    <div>
                         <HeroGreeting />
                         <h1 className="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
-                            Forge a career that&apos;s <span className="text-gradient">unbreakable.</span>
+                            <RevealWords intro text="Come in as stone." />
+                            <span className="block"><RevealWords intro text="Leave as a sword." className="text-gradient" delay={4} /></span>
                         </h1>
-                        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-                            CareerForge turns the job search into a clear, measurable journey: a personal roadmap, an application tracker that keeps itself in sync, resume analysis, skill-gap planning and interview practice. Every number comes from what you actually do.
+                        <p className="intro mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+                            Raw talent is stone. CareerForge is the forge: a personal roadmap, an application tracker that keeps itself in sync, resume analysis, skill-gap planning and interview practice that shape you into a candidate employers can&apos;t overlook. Every number comes from what you actually do.
                         </p>
-                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <div className="intro mt-8 flex flex-wrap items-center gap-3">
                             <PrimaryCta />
                             <a href="#demo" className="btn btn-secondary">Try the resume analyzer</a>
                         </div>
-                        <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
-                            {["Roadmap", "Tracker", "Resume analysis", "Skill plans", "Interview prep"].map((t) => (
-                                <li key={t} className="flex items-center gap-1.5"><Icon name="check" className="h-4 w-4 text-success" />{t}</li>
-                            ))}
-                        </ul>
                     </div>
-                    <div className="motion-safe:animate-[rise_0.8s_0.2s_both]"><HeroScene /></div>
+                    <div className="intro"><div className="mx-auto w-full max-w-[540px] rounded-3xl"><CareerQuest /></div></div>
                 </section>
 
                 {/* Product preview */}
                 <section className="mx-auto max-w-6xl px-5 pb-24">
                     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
                         <SectionHead eyebrow="One workspace" title="See where you stand," accent="and what's next." text="Your dashboard connects every part of your search: readiness, pipeline, reminders and one recommended next step, recalculated the moment anything changes." />
-                        <DemoDashboard />
+                        <div data-reveal><DemoDashboard /></div>
                     </div>
                 </section>
 
@@ -393,13 +336,13 @@ export function LandingView() {
                         <ol className="relative mt-14 grid gap-8 md:grid-cols-4">
                             <div className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent md:block" aria-hidden="true" />
                             {STEPS.map((s, i) => (
-                                <li key={s.title} className="relative text-center">
-                                    <Tilt max={16} glare={false} className="mx-auto w-fit">
+                                <li key={s.title} className="relative text-center" data-reveal>
+                                    <div className="mx-auto w-fit">
                                         <span className="glass relative grid h-14 w-14 place-items-center rounded-2xl text-accent-ink shadow-[0_10px_30px_-12px_var(--accent)]">
                                             <Icon name={s.icon} className="h-6 w-6" />
                                             <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-bold text-on-accent">{i + 1}</span>
                                         </span>
-                                    </Tilt>
+                                    </div>
                                     <h3 className="mt-5 font-semibold">{s.title}</h3>
                                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.text}</p>
                                 </li>
@@ -415,7 +358,15 @@ export function LandingView() {
                             <SectionHead eyebrow="What's inside" title="Five tools," accent="one connected journey." />
                             <p className="max-w-sm text-sm text-ink-soft">Pick a tool to see it in action. Everything shares the same data, so progress in one shows up everywhere.</p>
                         </div>
-                        <FeatureExplorer />
+                        <div data-reveal><FeatureExplorer /></div>
+                    </div>
+                </section>
+
+                {/* Project recommendations */}
+                <section id="projects" className="border-t border-line bg-surface/40 py-24">
+                    <div className="mx-auto max-w-6xl px-5">
+                        <SectionHead eyebrow="Project Lab" title="Build projects that make you" accent="impossible to ignore." text="Employers hire proof. Pick a role and see the portfolio projects that strengthen a candidate, and why each one stands out." />
+                        <div className="mt-10" data-reveal><ProjectShowcase /></div>
                     </div>
                 </section>
 
@@ -423,7 +374,7 @@ export function LandingView() {
                 <section id="demo" className="border-y border-line bg-surface/40 py-20">
                     <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
                         <SectionHead eyebrow="Try it now" title="Resume vs. job," accent="in seconds." text="The same engine used in the app. Results update as you type." />
-                        <ResumeDemo />
+                        <div data-reveal><ResumeDemo /></div>
                     </div>
                 </section>
 
@@ -431,7 +382,7 @@ export function LandingView() {
                 <section id="global" className="py-24">
                     <div className="mx-auto max-w-6xl px-5">
                         <SectionHead eyebrow="Built for students everywhere" title="Questions from every corner of the world," accent="answered." text="Students from Lagos to Tokyo face the same hard questions. Spin the globe to see what they ask, and how CareerForge helps." />
-                        <div className="mt-12"><Globe /></div>
+                        <div className="mt-12" data-reveal><Globe /></div>
                     </div>
                 </section>
 
@@ -442,12 +393,12 @@ export function LandingView() {
                         <div>
                             <p className="eyebrow mb-3">What we stand for</p>
                             <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-                                Talent is everywhere. <span className="text-gradient">Opportunity should be too.</span>
+                                <RevealWords text="Talent is everywhere." /> <RevealWords text="Opportunity should be too." className="text-gradient" delay={3} />
                             </h2>
-                            <p className="mt-6 text-lg leading-relaxed text-ink-soft">
+                            <p className="mt-6 text-lg leading-relaxed text-ink-soft" data-reveal>
                                 We believe everyone deserves to use their skills wherever they want to build a life, regardless of the country they were born in, the school they attended or the connections they started with. Where you come from shouldn&apos;t decide how far your ability can take you.
                             </p>
-                            <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+                            <p className="mt-4 text-lg leading-relaxed text-ink-soft" data-reveal>
                                 That&apos;s why CareerForge isn&apos;t built for one market. Your roadmap, your skills and your preparation travel with you. We stand by that.
                             </p>
                         </div>
@@ -458,14 +409,14 @@ export function LandingView() {
                                 ["lock", "Honest by design", "Real progress, explained scores and no fabricated listings, ever."],
                                 ["sprout", "Growth for everyone", "From a first internship to a career change, nobody is too early or too late."],
                             ] as [IconName, string, string][]).map(([icon, t, d]) => (
-                                <li key={t}>
-                                    <Tilt max={10} className="h-full rounded-2xl">
+                                <li key={t} data-reveal>
+                                    <div className="h-full rounded-2xl">
                                         <div className="card h-full p-5">
                                             <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-accent-ink"><Icon name={icon} className="h-5 w-5" /></span>
                                             <p className="mt-4 font-semibold">{t}</p>
                                             <p className="mt-1 text-sm text-ink-soft">{d}</p>
                                         </div>
-                                    </Tilt>
+                                    </div>
                                 </li>
                             ))}
                         </ul>
@@ -478,8 +429,8 @@ export function LandingView() {
                         <SectionHead eyebrow="Who it's for" title="Wherever you are in your journey," accent="start here." center />
                         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {AUDIENCES.map((a) => (
-                                <li key={a.title}>
-                                    <Tilt className="h-full rounded-2xl">
+                                <li key={a.title} data-reveal>
+                                    <div className="h-full rounded-2xl">
                                         <div className="card card-hover flex h-full gap-4 p-5">
                                             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent-ink"><Icon name={a.icon} className="h-5 w-5" /></span>
                                             <div>
@@ -487,7 +438,7 @@ export function LandingView() {
                                                 <p className="mt-1 text-sm text-ink-soft">{a.text}</p>
                                             </div>
                                         </div>
-                                    </Tilt>
+                                    </div>
                                 </li>
                             ))}
                         </ul>
@@ -499,7 +450,7 @@ export function LandingView() {
                     <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2 lg:items-center">
                         <div>
                             <span className="chip mb-4 border-gold/50 text-gold-ink">Incoming</span>
-                            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Meet <span className="text-gradient">Forger</span>, your AI career mentor.</h2>
+                            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl"><RevealWords text="Meet" /> <RevealWords text="Forger," className="text-gradient" delay={1} /> <RevealWords text="your AI career mentor." delay={2} /></h2>
                             <p className="mt-4 text-lg leading-relaxed text-ink-soft">Forger will work from your real profile, resumes and applications: explaining gaps, suggesting projects, preparing you for specific interviews and keeping you accountable.</p>
                             <ul className="mt-6 space-y-3 text-sm">
                                 {["Remembers your goals so you never repeat yourself", "Never invents jobs, qualifications or outcomes", "Asks before taking any action on your behalf"].map((t) => (
@@ -508,7 +459,7 @@ export function LandingView() {
                             </ul>
                             <p className="mt-6 text-sm text-ink-soft">Today, Forger already answers commands about your progress inside the app. Press Ctrl K anywhere in your workspace.</p>
                         </div>
-                        <Tilt className="rounded-2xl lg:justify-self-end">
+                        <div className="rounded-2xl lg:justify-self-end">
                             <div className="card w-full max-w-md space-y-3 p-6" aria-label="Concept preview of a Forger conversation, not a working feature">
                                 <div className="flex items-center justify-between border-b border-line pb-3">
                                     <p className="flex items-center gap-2 text-sm font-semibold"><BrandMark className="h-6 w-6 text-ink" /> Forger</p>
@@ -521,7 +472,7 @@ export function LandingView() {
                                 <div className="flex gap-2 pt-1"><span className="chip">Add to goals</span><span className="chip">Show questions</span></div>
                                 <p className="text-[11px] text-ink-soft">Illustrative only. Not generated by an AI model.</p>
                             </div>
-                        </Tilt>
+                        </div>
                     </div>
                 </section>
 
@@ -533,7 +484,9 @@ export function LandingView() {
                         <SectionHead eyebrow="FAQ" title="Questions," accent="answered." center />
                         <div className="mt-10 space-y-3">
                             {FAQ.map((f) => (
-                                <Expandable key={f.q} title={f.q}><p className="leading-relaxed text-ink-soft">{f.a}</p></Expandable>
+                                <div key={f.q} data-reveal>
+                                    <Expandable title={f.q}><p className="leading-relaxed text-ink-soft">{f.a}</p></Expandable>
+                                </div>
                             ))}
                         </div>
                     </div>
@@ -541,15 +494,15 @@ export function LandingView() {
 
                 {/* CTA */}
                 <section className="mx-auto max-w-6xl px-5 pb-24">
-                    <Tilt max={4} className="rounded-3xl">
+                    <div className="rounded-3xl">
                         <div className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-surface to-surface-2 p-10 text-center sm:p-16">
                             <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
                             <BrandMark className="relative mx-auto h-16 w-16 text-ink" />
-                            <h2 className="relative mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Every great career is <span className="text-gradient">forged, not found.</span></h2>
+                            <h2 className="relative mt-6 text-3xl font-bold tracking-tight sm:text-5xl"><RevealWords text="Every great career is" /> <RevealWords text="forged, not found." className="text-gradient" delay={4} /></h2>
                             <p className="relative mx-auto mt-4 max-w-lg text-ink-soft">Five minutes of onboarding gives you a personal roadmap and a clear first move.</p>
                             <div className="relative mt-8 flex justify-center"><PrimaryCta /></div>
                         </div>
-                    </Tilt>
+                    </div>
                 </section>
             </main>
 
@@ -560,7 +513,7 @@ export function LandingView() {
                         <p className="mt-3 max-w-xs text-sm text-ink-soft">A career workspace for students and early-career professionals, everywhere in the world.</p>
                     </div>
                     {([
-                        ["Product", [["How it works", "#how"], ["Features", "#features"], ["Forger", "#forger"], ["FAQ", "#faq"]]],
+                        ["Product", [["How it works", "#how"], ["Features", "#features"], ["Project Lab", "#projects"], ["Forger", "#forger"], ["FAQ", "#faq"]]],
                         ["Resources", [["Career Center", "/career-center"], ["Reflections", "/reflections"], ["Interview prep", "/interview"]]],
                         ["Company", [["Our mission", "#mission"], ["Privacy", "/privacy"], ["Accessibility", "/accessibility"]]],
                     ] as [string, [string, string][]][]).map(([title, links]) => (

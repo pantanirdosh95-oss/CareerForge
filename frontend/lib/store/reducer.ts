@@ -37,6 +37,7 @@ export function createInitialData(): AppData {
         dismissedSuggestions: [],
         reflectionNotes: [],
         seenLevel: 0,
+        projects: [],
         settings: { showTips: true, reduceMotion: false, theme: "dark", showReflections: true, hud: true, voice: false, sounds: false },
     };
 }
@@ -72,7 +73,11 @@ export type Action =
     | { type: "suggestion/dismiss"; id: string }
     | { type: "reflection/addNote"; reflectionId: string; text: string }
     | { type: "reflection/deleteNote"; id: string }
-    | { type: "level/markSeen"; level: number; title: string };
+    | { type: "level/markSeen"; level: number; title: string }
+    | { type: "project/start"; projectId: string; title: string }
+    | { type: "project/toggleMilestone"; projectId: string; index: number; total: number; title: string }
+    | { type: "project/setLink"; projectId: string; link: string }
+    | { type: "project/remove"; projectId: string };
 
 export type MetaAction = Action & { meta: Meta };
 
@@ -290,6 +295,29 @@ export function reducer(state: AppData, action: MetaAction): AppData {
                 reflectionNotes: [{ id: meta.id, at: meta.now, reflectionId: action.reflectionId, text }, ...state.reflectionNotes],
             };
         }
+
+        case "project/start": {
+            if (state.projects.some((p) => p.projectId === action.projectId)) return state;
+            const next = { ...state, projects: [...state.projects, { projectId: action.projectId, status: "building" as const, milestonesDone: [], startedAt: meta.now, completedAt: null, link: "" }] };
+            return log(next, meta, "learning", `Started project “${action.title}”`, "/projects");
+        }
+
+        case "project/toggleMilestone": {
+            const cur = state.projects.find((p) => p.projectId === action.projectId);
+            if (!cur) return state;
+            const has = cur.milestonesDone.includes(action.index);
+            const milestonesDone = has ? cur.milestonesDone.filter((i) => i !== action.index) : [...cur.milestonesDone, action.index];
+            const done = milestonesDone.length >= action.total;
+            const updated = { ...cur, milestonesDone, status: done ? ("done" as const) : ("building" as const), completedAt: done ? cur.completedAt ?? meta.now : null };
+            const next = { ...state, projects: state.projects.map((p) => (p.projectId === action.projectId ? updated : p)) };
+            return done && cur.status !== "done" ? log(next, meta, "learning", `Completed project “${action.title}” 🎉`, "/projects") : next;
+        }
+
+        case "project/setLink":
+            return { ...state, projects: state.projects.map((p) => (p.projectId === action.projectId ? { ...p, link: action.link } : p)) };
+
+        case "project/remove":
+            return { ...state, projects: state.projects.filter((p) => p.projectId !== action.projectId) };
 
         case "level/markSeen": {
             if (action.level <= state.seenLevel) return state;

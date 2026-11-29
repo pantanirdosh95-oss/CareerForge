@@ -43,6 +43,7 @@ export function normalizeData(raw: unknown): AppData | null {
         dismissedSuggestions: arr(r.dismissedSuggestions, []),
         reflectionNotes: arr(r.reflectionNotes, []),
         seenLevel: typeof r.seenLevel === "number" ? r.seenLevel : 0,
+        projects: arr(r.projects, []),
         weeklyGoals: { ...base.weeklyGoals, ...(r.weeklyGoals ?? {}) },
         settings: { ...base.settings, ...(r.settings ?? {}) },
     };

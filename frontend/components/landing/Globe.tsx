@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import landDots from "@/lib/content/landDots.json";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Icon, type IconName } from "../ui/Icon";
 
@@ -36,176 +37,265 @@ const PLACES: Place[] = [
 ];
 
 const D2R = Math.PI / 180;
-const SIZE = 440;
-const R = 190;
-const C = SIZE / 2;
+const LAND = landDots as [number, number][];
 
-/** Orthographic projection with yaw (lon) and pitch rotation. Returns screen x/y and depth z. */
-function project(lat: number, lon: number, yaw: number, pitch: number) {
-    const l = (lon + yaw) * D2R, p = lat * D2R, t = pitch * D2R;
-    const x0 = Math.cos(p) * Math.sin(l);
+type Rot = { yaw: number; pitch: number };
+
+/** Orthographic projection with yaw (lon) and pitch. Returns unit-sphere x/y and depth z (>0 = facing us). */
+function project(lat: number, lon: number, r: Rot) {
+    const l = (lon + r.yaw) * D2R, p = lat * D2R, t = r.pitch * D2R;
+    const x = Math.cos(p) * Math.sin(l);
     const y0 = Math.sin(p);
     const z0 = Math.cos(p) * Math.cos(l);
-    const y = y0 * Math.cos(t) - z0 * Math.sin(t);
-    const z = y0 * Math.sin(t) + z0 * Math.cos(t);
-    return { x: C + R * x0, y: C - R * y, z };
+    return { x, y: y0 * Math.cos(t) - z0 * Math.sin(t), z: y0 * Math.sin(t) + z0 * Math.cos(t) };
 }
 
-/** Visible-only polyline path for a series of lat/lon points. */
-function linePath(points: [number, number][], yaw: number, pitch: number) {
-    let d = "";
-    let pen = false;
-    for (const [lat, lon] of points) {
-        const pr = project(lat, lon, yaw, pitch);
-        if (pr.z > 0) {
-            d += `${pen ? "L" : "M"}${pr.x.toFixed(1)} ${pr.y.toFixed(1)}`;
-            pen = true;
-        } else pen = false;
-    }
-    return d;
+/** Great-circle interpolation between two lat/lon points (for flight-path arcs). */
+function slerp(a: [number, number], b: [number, number], t: number): [number, number] {
+    const toV = ([la, lo]: [number, number]) => [Math.cos(la * D2R) * Math.cos(lo * D2R), Math.cos(la * D2R) * Math.sin(lo * D2R), Math.sin(la * D2R)];
+    const va = toV(a), vb = toV(b);
+    const dot = Math.min(1, Math.max(-1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2]));
+    const w = Math.acos(dot);
+    if (w < 1e-6) return a;
+    const sa = Math.sin((1 - t) * w) / Math.sin(w), sb = Math.sin(t * w) / Math.sin(w);
+    const v = [va[0] * sa + vb[0] * sb, va[1] * sa + vb[1] * sb, va[2] * sa + vb[2] * sb];
+    return [Math.asin(v[2]) / D2R, Math.atan2(v[1], v[0]) / D2R];
 }
 
-// Evenly distributed points on a sphere (Fibonacci lattice) for the dotted surface
-const DOT_COUNT = 520;
-const DOTS: [number, number][] = Array.from({ length: DOT_COUNT }, (_, i) => {
-    const y = 1 - (i / (DOT_COUNT - 1)) * 2;
-    const lon = (i * 137.508) % 360 - 180;
-    return [Math.asin(y) / D2R, lon];
-});
+function cssVar(name: string, fallback: string) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
 
 export function Globe() {
     const reduce = useReducedMotion();
-    // start facing the first featured place
-    const [yaw, setYaw] = useState(-PLACES[0].lon);
-    const [pitch, setPitch] = useState(-PLACES[0].lat * 0.9);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
     const [selected, setSelected] = useState<Place>(PLACES[0]);
-    const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
-    const target = useRef<{ yaw: number; pitch: number } | null>(null);
+    const selectedRef = useRef<Place>(PLACES[0]);
+    const rot = useRef<Rot>({ yaw: -PLACES[0].lon, pitch: PLACES[0].lat * 0.8 });
+    const target = useRef<Rot | null>(null);
+    const drag = useRef<{ x: number; y: number; rot: Rot; moved: boolean } | null>(null);
     const hovering = useRef(false);
-
-    // animation loop: ease toward a selected place, otherwise slow auto-spin
-    useEffect(() => {
-        let raf = 0;
-        const tick = () => {
-            if (target.current) {
-                const tg = target.current;
-                setYaw((y) => {
-                    const diff = ((tg.yaw - y + 540) % 360) - 180;
-                    if (Math.abs(diff) < 0.3) return tg.yaw;
-                    return y + diff * 0.08;
-                });
-                setPitch((p) => {
-                    const diff = tg.pitch - p;
-                    if (Math.abs(diff) < 0.3) { target.current = null; return tg.pitch; }
-                    return p + diff * 0.08;
-                });
-            } else if (!drag.current && !hovering.current && !reduce) {
-                setYaw((y) => (y + 0.12) % 360);
-            }
-            raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
-    }, [reduce]);
+    const reduceRef = useRef(reduce);
+    useEffect(() => { reduceRef.current = reduce; }, [reduce]);
 
     const choose = (p: Place) => {
         setSelected(p);
-        target.current = { yaw: -p.lon, pitch: Math.max(-40, Math.min(40, -p.lat * 0.9)) };
-        if (reduce) {
-            setYaw(-p.lon);
-            setPitch(Math.max(-40, Math.min(40, -p.lat * 0.9)));
-            target.current = null;
-        }
+        selectedRef.current = p;
+        const t = { yaw: -p.lon, pitch: Math.max(-45, Math.min(45, p.lat * 0.85)) }; // positive pitch brings northern latitudes to the center
+        if (reduceRef.current) rot.current = t;
+        else target.current = t;
     };
 
-    const graticule = useMemo(() => {
-        const lines: [number, number][][] = [];
-        for (let lon = -180; lon < 180; lon += 20) lines.push(Array.from({ length: 46 }, (_, i) => [-90 + i * 4, lon] as [number, number]));
-        for (let lat = -60; lat <= 60; lat += 20) lines.push(Array.from({ length: 91 }, (_, i) => [lat, -180 + i * 4] as [number, number]));
-        return lines;
+    // Render loop on canvas: draws directly each frame, no React re-renders.
+    useEffect(() => {
+        const canvas = canvasRef.current!;
+        const ctx = canvas.getContext("2d")!;
+        let raf = 0;
+        let w = 0, dpr = 1;
+        const resize = () => {
+            dpr = Math.min(2, window.devicePixelRatio || 1);
+            w = canvas.clientWidth;
+            canvas.width = w * dpr;
+            canvas.height = w * dpr;
+        };
+        resize();
+        const ro = new ResizeObserver(resize);
+        ro.observe(canvas);
+        const t0 = performance.now();
+
+        let onScreen = true;
+        const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; });
+        io.observe(canvas);
+        const draw = (now: number) => {
+            if (!onScreen || document.hidden) { raf = requestAnimationFrame(draw); return; }
+            const time = (now - t0) / 1000;
+            if (target.current) {
+                const tg = target.current, r = rot.current;
+                const dy = ((tg.yaw - r.yaw + 540) % 360) - 180;
+                r.yaw += dy * 0.08;
+                r.pitch += (tg.pitch - r.pitch) * 0.08;
+                if (Math.abs(dy) < 0.2 && Math.abs(tg.pitch - r.pitch) < 0.2) target.current = null;
+            } else if (!drag.current && !hovering.current && !reduceRef.current) {
+                rot.current.yaw = (rot.current.yaw + 0.1) % 360;
+            }
+
+            const accent = cssVar("--accent", "#4f8dff");
+            const accent2 = cssVar("--accent-2", "#2dd4bf");
+            const dark = document.documentElement.classList.contains("dark");
+            const S = w * dpr, C = S / 2, R = S * 0.42;
+            ctx.clearRect(0, 0, S, S);
+
+            // atmosphere halo
+            const halo = ctx.createRadialGradient(C, C, R * 0.92, C, C, R * 1.2);
+            halo.addColorStop(0, accent + "55");
+            halo.addColorStop(1, accent + "00");
+            ctx.fillStyle = halo;
+            ctx.beginPath(); ctx.arc(C, C, R * 1.2, 0, Math.PI * 2); ctx.fill();
+
+            // lit sphere body
+            const body = ctx.createRadialGradient(C - R * 0.35, C - R * 0.4, R * 0.1, C, C, R);
+            body.addColorStop(0, dark ? "#1d2a47" : "#ffffff");
+            body.addColorStop(0.7, dark ? "#101a30" : "#e9eef8");
+            body.addColorStop(1, dark ? "#0a1122" : "#d5deec");
+            ctx.fillStyle = body;
+            ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = accent + "66"; ctx.lineWidth = dpr; ctx.stroke();
+
+            const r = rot.current;
+            const P = (lat: number, lon: number) => {
+                const p = project(lat, lon, r);
+                return { x: C + R * p.x, y: C - R * p.y, z: p.z };
+            };
+
+            // graticule
+            ctx.strokeStyle = dark ? "rgba(148,163,184,0.09)" : "rgba(15,23,42,0.07)";
+            ctx.lineWidth = 0.8 * dpr;
+            const line = (pts: [number, number][]) => {
+                ctx.beginPath();
+                let pen = false;
+                for (const [la, lo] of pts) {
+                    const p = P(la, lo);
+                    if (p.z > 0) { if (pen) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); pen = true; } else pen = false;
+                }
+                ctx.stroke();
+            };
+            for (let lo = -180; lo < 180; lo += 30) line(Array.from({ length: 61 }, (_, i) => [-90 + i * 3, lo] as [number, number]));
+            for (let la = -60; la <= 60; la += 30) line(Array.from({ length: 121 }, (_, i) => [la, -180 + i * 3] as [number, number]));
+
+            // continents as dots, brighter and larger toward the viewer
+            for (let i = 0; i < LAND.length; i++) {
+                const [la, lo] = LAND[i];
+                const p = P(la, lo);
+                if (p.z <= 0.02) continue;
+                ctx.globalAlpha = 0.25 + p.z * 0.7;
+                ctx.fillStyle = p.z > 0.5 ? accent : dark ? "#7c8db0" : "#64748b";
+                const size = (0.9 + p.z * 1.2) * dpr;
+                ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+            }
+            ctx.globalAlpha = 1;
+
+            // arcs from the selected city, with a traveling pulse
+            const sel = selectedRef.current;
+            PLACES.forEach((pl, idx) => {
+                if (pl.id === sel.id) return;
+                ctx.beginPath();
+                let pen = false;
+                const N = 48;
+                let head: { x: number; y: number } | null = null;
+                const phase = (time * 0.35 + idx * 0.13) % 1;
+                for (let k = 0; k <= N; k++) {
+                    const tt = k / N;
+                    const [la, lo] = slerp([sel.lat, sel.lon], [pl.lat, pl.lon], tt);
+                    const lift = 1 + Math.sin(tt * Math.PI) * 0.18;
+                    const pr = project(la, lo, r);
+                    const x = C + R * lift * pr.x, y = C - R * lift * pr.y;
+                    const visible = pr.z > 0.04; // only the part of each arc on the visible hemisphere
+                    if (visible) { if (pen) ctx.lineTo(x, y); else ctx.moveTo(x, y); pen = true; } else pen = false;
+                    if (visible && Math.abs(tt - phase) < 1 / N) head = { x, y };
+                }
+                ctx.strokeStyle = accent2 + "80";
+                ctx.lineWidth = 1.2 * dpr;
+                ctx.stroke();
+                if (head && !reduceRef.current) {
+                    const h = head as { x: number; y: number };
+                    ctx.fillStyle = accent2;
+                    ctx.shadowColor = accent2; ctx.shadowBlur = 10 * dpr;
+                    ctx.beginPath(); ctx.arc(h.x, h.y, 2.2 * dpr, 0, Math.PI * 2); ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            });
+
+            // city markers
+            for (const pl of PLACES) {
+                const p = P(pl.lat, pl.lon);
+                if (p.z <= 0) continue;
+                const on = pl.id === sel.id;
+                if (on) {
+                    const pulse = reduceRef.current ? 0.5 : (time * 0.8) % 1;
+                    ctx.strokeStyle = accent; ctx.lineWidth = 2 * dpr;
+                    ctx.globalAlpha = (1 - pulse) * 0.8;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, (6 + pulse * 18) * dpr, 0, Math.PI * 2); ctx.stroke();
+                }
+                ctx.globalAlpha = 0.45 + p.z * 0.55;
+                ctx.fillStyle = on ? accent : accent2;
+                ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12 * dpr;
+                ctx.beginPath(); ctx.arc(p.x, p.y, (on ? 5.5 : 3.8) * dpr, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.lineWidth = 2 * dpr; ctx.strokeStyle = dark ? "#0b1020" : "#ffffff"; ctx.stroke();
+                ctx.globalAlpha = 1;
+                if (on) {
+                    ctx.font = "600 " + 12 * dpr + "px " + getComputedStyle(document.body).fontFamily;
+                    const tw = ctx.measureText(pl.city).width;
+                    const bx = p.x + 12 * dpr, by = p.y - 26 * dpr, bw = tw + 18 * dpr, bh = 22 * dpr;
+                    ctx.fillStyle = dark ? "rgba(17,24,39,0.92)" : "rgba(255,255,255,0.95)";
+                    ctx.strokeStyle = accent + "88"; ctx.lineWidth = dpr;
+                    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 11 * dpr); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = dark ? "#f8fafc" : "#0f172a";
+                    ctx.fillText(pl.city, bx + 9 * dpr, by + 15 * dpr);
+                }
+            }
+
+            // specular shine
+            const shine = ctx.createRadialGradient(C - R * 0.4, C - R * 0.45, 0, C - R * 0.4, C - R * 0.45, R * 0.8);
+            shine.addColorStop(0, dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.5)");
+            shine.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.fillStyle = shine;
+            ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.fill();
+
+            raf = requestAnimationFrame(draw);
+        };
+        raf = requestAnimationFrame(draw);
+        return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
     }, []);
 
-    const markers = PLACES.map((p) => ({ p, pr: project(p.lat, p.lon, yaw, pitch) }));
-    const sel = markers.find((m) => m.p.id === selected.id)!;
+    // pointer: find the city marker under the cursor
+    const hit = (e: React.PointerEvent<HTMLCanvasElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const S = rect.width, C = S / 2, R = S * 0.42;
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let best: Place | null = null, bd = 18;
+        for (const pl of PLACES) {
+            const p = project(pl.lat, pl.lon, rot.current);
+            if (p.z <= 0) continue;
+            const d = Math.hypot(C + R * p.x - mx, C - R * p.y - my);
+            if (d < bd) { bd = d; best = pl; }
+        }
+        return best;
+    };
 
     return (
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
-            <div className="relative mx-auto w-full max-w-[460px]">
-                <div className="pointer-events-none absolute inset-6 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
-                <svg
-                    viewBox={`0 0 ${SIZE} ${SIZE}`}
-                    className="relative w-full touch-none select-none cursor-grab active:cursor-grabbing"
+            <div className="relative mx-auto w-full max-w-[480px]">
+                <canvas
+                    ref={canvasRef}
+                    className="aspect-square w-full touch-none select-none cursor-grab active:cursor-grabbing"
                     role="img"
-                    aria-label="Interactive globe. Drag to rotate; choose a country below to see a student question."
+                    aria-label="Interactive globe showing where students' questions come from. Drag to rotate; choose a country to read its question."
                     onPointerDown={(e) => {
-                        (e.target as Element).setPointerCapture?.(e.pointerId);
-                        drag.current = { x: e.clientX, y: e.clientY, yaw, pitch };
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                        drag.current = { x: e.clientX, y: e.clientY, rot: { ...rot.current }, moved: false };
                         target.current = null;
                     }}
                     onPointerMove={(e) => {
-                        if (!drag.current) return;
                         const d = drag.current;
-                        setYaw(d.yaw + (e.clientX - d.x) * 0.4);
-                        setPitch(Math.max(-60, Math.min(60, d.pitch + (e.clientY - d.y) * 0.3)));
+                        if (d) {
+                            if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 3) d.moved = true;
+                            rot.current = { yaw: d.rot.yaw + (e.clientX - d.x) * 0.35, pitch: Math.max(-60, Math.min(60, d.rot.pitch + (e.clientY - d.y) * 0.25)) };
+                        } else {
+                            e.currentTarget.style.cursor = hit(e) ? "pointer" : "grab";
+                        }
                     }}
-                    onPointerUp={() => { drag.current = null; }}
+                    onPointerUp={(e) => {
+                        const d = drag.current;
+                        drag.current = null;
+                        if (d && !d.moved) { const p = hit(e); if (p) choose(p); }
+                    }}
                     onPointerCancel={() => { drag.current = null; }}
                     onPointerEnter={() => { hovering.current = true; }}
                     onPointerLeave={() => { hovering.current = false; drag.current = null; }}
-                >
-                    <defs>
-                        <radialGradient id="globe-fill" cx="0.38" cy="0.32" r="0.75">
-                            <stop offset="0%" stopColor="var(--color-surface-3)" />
-                            <stop offset="60%" stopColor="var(--color-surface)" />
-                            <stop offset="100%" stopColor="var(--color-canvas)" />
-                        </radialGradient>
-                        <radialGradient id="globe-rim" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="86%" stopColor="var(--color-accent)" stopOpacity="0" />
-                            <stop offset="97%" stopColor="var(--color-accent)" stopOpacity="0.35" />
-                            <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
-                        </radialGradient>
-                        <radialGradient id="globe-shine" cx="0.33" cy="0.25" r="0.4">
-                            <stop offset="0%" stopColor="#fff" stopOpacity="0.16" />
-                            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-                        </radialGradient>
-                    </defs>
-                    <circle cx={C} cy={C} r={R + 14} fill="url(#globe-rim)" />
-                    <circle cx={C} cy={C} r={R} fill="url(#globe-fill)" stroke="var(--color-line-strong)" />
-                    {graticule.map((pts, i) => (
-                        <path key={i} d={linePath(pts, yaw, pitch)} fill="none" stroke="var(--color-ink-soft)" strokeOpacity="0.14" strokeWidth="0.8" />
-                    ))}
-                    {DOTS.map(([lat, lon], i) => {
-                        const pr = project(lat, lon, yaw, pitch);
-                        return pr.z > 0 ? <circle key={i} cx={pr.x} cy={pr.y} r={0.6 + pr.z * 0.9} fill="var(--color-ink-soft)" opacity={0.12 + pr.z * 0.3} /> : null;
-                    })}
-                    {/* arcs from the selected place to the others = a connected world */}
-                    {markers.filter((m) => m.p.id !== selected.id && m.pr.z > 0 && sel.pr.z > 0).map((m) => {
-                        const mx = (m.pr.x + sel.pr.x) / 2, my = (m.pr.y + sel.pr.y) / 2;
-                        const lift = Math.hypot(m.pr.x - sel.pr.x, m.pr.y - sel.pr.y) * 0.25;
-                        const nx = mx + ((my - C) / R) * lift * 0.2, ny = my - lift;
-                        return <path key={m.p.id} d={`M${sel.pr.x} ${sel.pr.y} Q${nx} ${ny} ${m.pr.x} ${m.pr.y}`} fill="none" stroke="var(--color-accent)" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="3 4" />;
-                    })}
-                    {markers.filter((m) => m.pr.z > 0).sort((a, b) => a.pr.z - b.pr.z).map(({ p, pr }) => {
-                        const on = p.id === selected.id;
-                        return (
-                            <g key={p.id} transform={`translate(${pr.x} ${pr.y})`} onClick={() => choose(p)} className="cursor-pointer" opacity={0.45 + pr.z * 0.55}>
-                                {on && <circle r="16" fill="var(--color-accent)" opacity="0.18" className="pulse-core" />}
-                                <circle r={on ? 6.5 : 4.5} fill={on ? "var(--color-accent)" : "var(--color-accent-2)"} stroke="var(--color-canvas)" strokeWidth="2" />
-                                <circle r="12" fill="transparent" />
-                                {on && (
-                                    <g transform="translate(12 -14)">
-                                        <rect x="0" y="-12" width={p.city.length * 7 + 16} height="22" rx="11" fill="var(--color-surface)" stroke="var(--color-line-strong)" />
-                                        <text x="8" y="3" fontSize="11" fontWeight="600" fill="var(--color-ink)">{p.city}</text>
-                                    </g>
-                                )}
-                            </g>
-                        );
-                    })}
-                    <circle cx={C} cy={C} r={R} fill="url(#globe-shine)" pointerEvents="none" />
-                </svg>
-                <p className="mt-2 text-center text-xs text-ink-soft">Drag to spin · tap a glowing point</p>
+                />
+                <p className="mt-2 text-center text-xs text-ink-soft">Drag to spin · tap a glowing city</p>
             </div>
-
             <div>
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choose a country">
                     {PLACES.map((p) => (

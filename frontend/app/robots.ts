@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: "*",
             allow: ["/", "/privacy", "/accessibility"],
-            disallow: ["/dashboard", "/roadmap", "/applications", "/resumes", "/skills", "/interview", "/career-center", "/reflections", "/activity", "/profile", "/settings", "/onboarding"],
+            disallow: ["/dashboard", "/roadmap", "/applications", "/resumes", "/skills", "/projects", "/interview", "/career-center", "/reflections", "/activity", "/profile", "/settings", "/onboarding"],
         },
     };
 }

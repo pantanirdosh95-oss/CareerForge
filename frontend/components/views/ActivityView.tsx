@@ -18,7 +18,7 @@ const TYPE_META: Record<ActivityType, { label: string; icon: IconName; bg: strin
     skill: { label: "Skills", icon: "sprout", bg: "bg-emerald-soft" },
     learning: { label: "Learning", icon: "book", bg: "bg-emerald-soft" },
     interview: { label: "Interview practice", icon: "mic", bg: "bg-amber-soft" },
-    profile: { label: "Profile", icon: "user", bg: "bg-pineapple-soft" },
+    profile: { label: "Profile", icon: "user", bg: "bg-azure-soft" },
     milestone: { label: "Milestones", icon: "trophy", bg: "bg-gold-soft" },
 };
 
@@ -69,7 +69,7 @@ export function ActivityView() {
 
     return (
         <div className="space-y-8">
-            <PageHeader color="pineapple" icon="activity" title="Activity" subtitle="Every meaningful step you take is recorded here automatically, so you can see how far you've come." />
+            <PageHeader color="azure" icon="activity" title="Activity" subtitle="Every meaningful step you take is recorded here automatically, so you can see how far you've come." />
 
             <section className="grid gap-6 lg:grid-cols-[1fr_300px]">
                 <div className="card p-6">

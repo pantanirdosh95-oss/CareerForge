@@ -52,9 +52,14 @@ async function onboard(page: Page) {
 test("landing page loads and the live resume demo analyzes", async ({ page }) => {
     await setup(page);
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Forge a career");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Come in as stone.");
     await expect(page.getByText(/Good (morning|afternoon|evening)|Working late/).first()).toBeVisible();
     await expect(page.getByText("Demonstration data")).toBeVisible();
+    // Forge your career game: strike to complete level 1 and upgrade the character
+    await expect(page.getByText("Student", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Strike to forge level 1/ }).click();
+    await expect(page.getByText("Explorer", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Unlocked: Personal roadmap/)).toBeVisible();
     // feature explorer: click + keyboard navigation
     await page.getByRole("tab", { name: /^Resume/ }).first().click();
     await expect(page.locator("#features").getByRole("tabpanel")).toContainText("Resumes measured against real jobs");
@@ -203,7 +208,7 @@ test("settings: theme switch, reflections journal, export", async ({ page }) => 
 
 test("every navigation page loads without errors, and unknown routes 404", async ({ page }) => {
     await setup(page);
-    for (const path of ["/dashboard", "/roadmap", "/applications", "/resumes", "/skills", "/interview", "/career-center", "/reflections", "/activity", "/profile", "/settings", "/privacy", "/accessibility"]) {
+    for (const path of ["/dashboard", "/roadmap", "/applications", "/resumes", "/skills", "/projects", "/interview", "/career-center", "/reflections", "/activity", "/profile", "/settings", "/privacy", "/accessibility"]) {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
     }
@@ -252,5 +257,22 @@ test("Forge console answers from real data, navigates and pre-fills", async ({ p
     await forge.getByRole("textbox", { name: "Command" }).fill("open skills page");
     await forge.getByRole("textbox", { name: "Command" }).press("Enter");
     await expect(page).toHaveURL(/\/skills/);
+    expect(errors).toEqual([]);
+});
+
+test("Project Lab: recommendations, start, milestones and completion", async ({ page }) => {
+    await setup(page);
+    await page.goto("/projects");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("stronger candidate");
+    await page.getByRole("button", { name: /Start project/ }).first().click();
+    await expect(page.getByRole("heading", { name: "In progress" })).toBeVisible();
+    await page.getByRole("button", { name: "Open" }).first().click();
+    const dlg = page.getByRole("dialog").filter({ has: page.getByRole("checkbox") });
+    const boxes = dlg.getByRole("checkbox");
+    const n = await boxes.count();
+    for (let i = 0; i < n; i++) await boxes.nth(i).check();
+    await dlg.getByRole("button", { name: "Done" }).click();
+    await expect(page.getByRole("heading", { name: "Completed projects" })).toBeVisible();
+    await expect(page.getByText("Add a repo or demo link from Details")).toBeVisible();
     expect(errors).toEqual([]);
 });

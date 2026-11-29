@@ -3,6 +3,7 @@
 
 import { GUIDES, type Guide } from "./content/guides";
 import { INTERVIEW_CHECKLIST, INTERVIEW_PRACTICE_TARGET, QUESTION_BANK } from "./content/interview";
+import { PROJECTS, type ProjectIdea } from "./content/projects";
 import { ROLE_SKILLS, findSkillDef, type RoleSkill } from "./content/skills";
 import type { AppData, Application, ApplicationStatus, Profile, ResumeAnalysis } from "./types";
 
@@ -151,7 +152,7 @@ export type RoadmapStage = {
     color: SectionColor;
 };
 
-export type SectionColor = "pineapple" | "sky" | "rose" | "emerald" | "amber" | "teal" | "gold";
+export type SectionColor = "azure" | "sky" | "rose" | "emerald" | "amber" | "teal" | "gold";
 
 export function profileCompleteness(profile: Profile | null): number {
     if (!profile) return 0;
@@ -172,7 +173,7 @@ export function roadmap(data: AppData): RoadmapStage[] {
 
     const stages: Omit<RoadmapStage, "done" | "step">[] = [
         {
-            id: "profile", title: "Complete your profile", color: "pineapple",
+            id: "profile", title: "Complete your profile", color: "azure",
             description: "Tell us your major, graduation date and target role so guidance fits you.",
             progress: profileCompleteness(data.profile),
             detail: "Fill in name, university, major, graduation date, target role and at least one interest.",
@@ -202,9 +203,9 @@ export function roadmap(data: AppData): RoadmapStage[] {
         {
             id: "improve", title: "Improve your qualifications", color: "emerald",
             description: "Learn a missing skill through a focused project.",
-            progress: skills.completed > 0 ? 1 : skills.learning > 0 ? 0.5 : 0,
-            detail: "Start learning a skill (50%) and mark it complete (100%).",
-            href: "/skills", cta: "Start learning",
+            progress: skills.completed > 0 || data.projects.some((p) => p.status === "done") ? 1 : skills.learning > 0 || data.projects.length > 0 ? 0.5 : 0,
+            detail: "Start learning a skill or a portfolio project (50%), then complete one (100%).",
+            href: "/projects", cta: "Pick a project",
         },
         {
             id: "discover", title: "Discover internships & jobs", color: "sky",
@@ -273,6 +274,7 @@ export function achievements(data: AppData): Achievement[] {
     add("five-applications", "briefcase", "Building momentum", "Submitted 5 applications", apps.submitted >= 5);
     add("first-interview", "mic", "You got noticed", "Received your first interview invitation", apps.interviews >= 1);
     add("first-skill", "sprout", "Level up", "Completed learning a new skill", skills.completed >= 1);
+    add("first-project", "lightbulb", "Builder", "Completed a portfolio project", data.projects.some((p) => p.status === "done"));
     add("practice-5", "quote", "Practice makes progress", "Practiced 5 interview questions", interview.practicedCount >= 5);
     add("interview-ready", "lightbulb", "Interview ready", "Reached 100% interview preparation", interview.progress >= 100);
     add("first-offer", "trophy", "Offer in hand", "Received your first offer", apps.offers >= 1);
@@ -476,6 +478,8 @@ export function xpBreakdown(data: AppData) {
         { label: "Prep checklist", xp: data.interviewChecklist.length * 5 },
         { label: "Guides read", xp: data.guidesRead.length * 10 },
         { label: "Journal entries", xp: data.reflectionNotes.length * 10 },
+        { label: "Projects started", xp: data.projects.length * 10 },
+        { label: "Projects completed", xp: data.projects.filter((p) => p.status === "done").length * 50 },
     ];
     return { parts, total: parts.reduce((s, p) => s + p.xp, 0) };
 }
@@ -515,4 +519,35 @@ export function briefing(data: AppData, now: number): string {
         parts.push(next ? `Next milestone: ${next.title.toLowerCase()}.` : "Every roadmap stage is complete.");
     }
     return parts.join(" ");
+}
+
+// ---------- Project recommendations ----------
+
+export type ProjectRecommendation = { project: ProjectIdea; score: number; reasons: string[]; closes: string[] };
+
+/**
+ * Ranks portfolio projects for this user: projects that prove the core skills their
+ * target role is missing come first, then role fit, then a level that suits their experience.
+ */
+export function recommendProjects(data: AppData, roleOverride?: string): ProjectRecommendation[] {
+    const gap = skillGap(data, roleOverride);
+    const role = gap.role;
+    const missingCore = new Set(gap.missingCore.map((s) => s.name.toLowerCase()));
+    const missingBonus = new Set(gap.missingBonus.map((s) => s.name.toLowerCase()));
+    const have = new Set(data.skills.filter((s) => s.status === "have").map((s) => (findSkillDef(s.name)?.name ?? s.name).toLowerCase()));
+    const level = data.profile?.experienceLevel ?? "No experience yet";
+    const prefer = level === "No experience yet" ? "Beginner" : level === "1+ years full-time" ? "Advanced" : "Intermediate";
+
+    return PROJECTS.map((project) => {
+        const reasons: string[] = [];
+        const closes = project.skills.filter((s) => missingCore.has(s.toLowerCase()) || missingBonus.has(s.toLowerCase()));
+        const core = project.skills.filter((s) => missingCore.has(s.toLowerCase()));
+        let score = core.length * 3 + (closes.length - core.length) * 1.5;
+        if (core.length) reasons.push(`Proves ${core.slice(0, 3).join(", ")}, core for ${role}`);
+        if (role && project.roles.includes(role)) { score += 2; reasons.push(`Built for ${role} roles`); }
+        const builds = project.skills.filter((s) => have.has(s.toLowerCase()));
+        if (builds.length) { score += 0.5; reasons.push(`Uses what you know: ${builds.slice(0, 2).join(", ")}`); }
+        if (project.level === prefer) { score += 1; reasons.push(`${project.level} level fits your experience`); }
+        return { project, score, reasons, closes };
+    }).sort((a, b) => b.score - a.score);
 }
