@@ -1,0 +1,12 @@
+import type { MetadataRoute } from "next";
+
+// Public pages are indexable; the personal workspace is not.
+export default function robots(): MetadataRoute.Robots {
+    return {
+        rules: {
+            userAgent: "*",
+            allow: ["/", "/privacy", "/accessibility"],
+            disallow: ["/dashboard", "/roadmap", "/applications", "/resumes", "/skills", "/interview", "/career-center", "/reflections", "/activity", "/profile", "/settings", "/onboarding"],
+        },
+    };
+}
