@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
+// The browser talks to /api/* on the same origin; Next.js forwards it to the FastAPI
+// backend. Keeping the API same-origin means the session cookie is first-party.
+const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${BACKEND_URL}/:path*` }];
+  },
 };
 
 export default nextConfig;

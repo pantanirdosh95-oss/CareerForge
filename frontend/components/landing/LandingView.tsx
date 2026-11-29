@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { compareKeywords, resumeStructureChecks, scoreChecks } from "@/lib/analysis";
 import { REFLECTIONS, THEME_LABELS, citation, type Reflection } from "@/lib/content/stoic";
+import { useAuth } from "@/lib/auth/AuthProvider";
 import { useStore } from "@/lib/store/StoreProvider";
 import { cityFromTimeZone, greetingFor, longDate } from "@/lib/locale";
 import { useNow } from "@/lib/useNow";
@@ -19,12 +20,19 @@ import { CareerQuest } from "./CareerQuest";
 
 function PrimaryCta({ className = "" }: { className?: string }) {
     const { data, ready } = useStore();
-    const returning = ready && data.profile !== null;
+    const { user } = useAuth();
+    const href = user ? (data.profile ? "/dashboard" : "/onboarding") : ready && data.profile ? "/dashboard" : "/register";
     return (
-        <Link href={returning ? "/dashboard" : "/onboarding"} className={`btn btn-primary ${className}`}>
-            {returning ? "Open your dashboard" : "Start forging"} <Icon name="arrowRight" className="h-4 w-4" />
+        <Link href={href} className={`btn btn-primary ${className}`}>
+            {user || (ready && data.profile) ? "Open your dashboard" : "Start forging"} <Icon name="arrowRight" className="h-4 w-4" />
         </Link>
     );
+}
+
+function LoginLink() {
+    const { user, status } = useAuth();
+    if (user || status === "loading") return null;
+    return <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">Log in</Link>;
 }
 
 /** Time-of-day greeting with today's date and the visitor's city (from their time zone). */
@@ -296,6 +304,7 @@ export function LandingView() {
                     </div>
                     <div className="flex items-center gap-1">
                         <ThemeToggle />
+                        <LoginLink />
                         <PrimaryCta className="btn-sm" />
                     </div>
                 </nav>
