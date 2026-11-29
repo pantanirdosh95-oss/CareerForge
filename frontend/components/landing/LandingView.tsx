@@ -390,7 +390,7 @@ export function LandingView() {
                 {/* Worldwide */}
                 <section id="global" className="py-24">
                     <div className="mx-auto max-w-6xl px-5">
-                        <SectionHead eyebrow="Built for students everywhere" title="The world is small." accent="So are its questions." text="Wherever you are, the questions are the same, and we're here to answer every one of them. Spin the globe to see what students ask." />
+                        <SectionHead eyebrow="Built for students everywhere" title="Different countries." accent="Shared questions." text="Wherever students are, their career questions are remarkably similar, and CareerForge is built to answer every one of them. Spin the globe to explore." />
                         <div className="mt-12" data-reveal><Globe /></div>
                     </div>
                 </section>
