@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs><linearGradient id="s" x1="9" y1="0" x2="27" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".6" stop-color="#4f8dff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
-  <rect width="32" height="32" rx="8" fill="#0b1020"/>
+  <defs><linearGradient id="s" x1="9" y1="0" x2="27" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff5e7e"/><stop offset=".6" stop-color="#ffa04d"/><stop offset="1" stop-color="#fff1c7"/></linearGradient></defs>
+  <rect width="32" height="32" rx="8" fill="#140d1f"/>
   <g transform="translate(16 16) scale(0.86) translate(-15.5 -18)">
     <path d="M10 9.6h13.2l4.3 1.65-4.3 1.65H10a1.65 1.65 0 0 1 0-3.3z" fill="url(#s)"/>
-    <g fill="#e8eefc">
+    <g fill="#fdf0e6">
       <path d="M8 14h19.5a1.5 1.5 0 0 1 1.5 1.5v1.5a1.5 1.5 0 0 1-1.5 1.5H8c-2.6 0-4.8-1.1-6-2.25C3.2 14.9 5.4 14 8 14z"/>
       <path d="M12 18.5h12l-2.6 4.5h-6.8z" opacity=".85"/>
       <rect x="9.5" y="23" width="17" height="4.5" rx="1.6"/>

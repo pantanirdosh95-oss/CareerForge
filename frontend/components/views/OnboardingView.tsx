@@ -132,11 +132,9 @@ function Wizard({ initial }: { initial: Profile | null }) {
                 <Logo />
                 <div className="flex items-center gap-2">
                     <ThemeToggle />
-                    {editing ? (
-                        <Link href="/profile" className="btn btn-ghost btn-sm">Cancel</Link>
-                    ) : (
-                        <Link href="/" className="btn btn-ghost btn-sm">Exit</Link>
-                    )}
+                    <Link href={editing ? "/profile" : "/"} className="btn btn-secondary btn-icon" aria-label={editing ? "Close and return to profile" : "Close setup"} title="Close">
+                        <Icon name="x" className="h-4 w-4" />
+                    </Link>
                 </div>
             </header>
 
@@ -332,7 +330,7 @@ function Choice<T extends string>({ label, options, value, onChange }: { label: 
                         key={o}
                         onClick={() => onChange(o)}
                         className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200 ${
-                            value === o ? "border-accent bg-azure-soft shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_18%,transparent)]" : "border-line-strong hover:border-accent/50 hover:bg-surface-2"
+                            value === o ? "border-accent bg-sunset-soft shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_18%,transparent)]" : "border-line-strong hover:border-accent/50 hover:bg-surface-2"
                         }`}
                     >
                         <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${value === o ? "border-accent" : "border-line-strong"}`}>

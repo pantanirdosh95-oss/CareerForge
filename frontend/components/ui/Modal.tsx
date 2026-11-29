@@ -44,8 +44,11 @@ export function Modal({ open, onClose, title, children, footer, size = "md", acc
             className={`modal-surface m-auto w-[calc(100%-2rem)] ${SIZES[size]} max-h-[90vh] overflow-hidden p-0 text-ink backdrop:bg-[#050814]/70 backdrop:backdrop-blur-md open:animate-pop`}
         >
             {open && bare && (
-                <div className="max-h-[90vh] overflow-y-auto">
+                <div className="relative max-h-[90vh] overflow-y-auto">
                     <h2 id={titleId} className="sr-only">{title}</h2>
+                    <button onClick={onClose} className="btn btn-secondary btn-icon absolute right-4 top-4 z-10" aria-label="Close dialog">
+                        <Icon name="x" className="h-4 w-4" />
+                    </button>
                     {children}
                 </div>
             )}

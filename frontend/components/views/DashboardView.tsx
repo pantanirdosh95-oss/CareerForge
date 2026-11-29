@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { citation, reflectionForDay } from "@/lib/content/stoic";
-import { cityFromTimeZone, greetingFor } from "@/lib/locale";
+import { clockTime, greetingFor } from "@/lib/locale";
 import {
     achievements, applicationStats, briefing, interviewStats, levelInfo, readiness, reminders, resumeStats, roadmap,
     skillStats, suggestions, weeklyActivity, weeklyProgress, xpBreakdown,
@@ -22,6 +22,62 @@ import { Icon, type IconName } from "../ui/Icon";
 import { Modal } from "../ui/Modal";
 import { ProgressBar, ProgressRing } from "../ui/Progress";
 import { ActivityIcon } from "./ActivityView";
+
+const SECTIONS = [
+    { id: "overview", label: "Overview" },
+    { id: "next", label: "Next steps" },
+    { id: "pipeline", label: "Pipeline" },
+    { id: "progress", label: "Progress" },
+    { id: "week", label: "This week" },
+    { id: "milestones", label: "Milestones" },
+];
+
+function SectionLabel({ id, title }: { id: string; title: string }) {
+    return (
+        <div id={id} className="scroll-mt-36 flex items-center gap-3 pt-4 lg:scroll-mt-24">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{title}</h2>
+            <span className="h-px flex-1 bg-line" aria-hidden="true" />
+        </div>
+    );
+}
+
+/** Sticky jump bar: shows where you are on the dashboard and jumps between sections. */
+function SectionNav() {
+    const [active, setActive] = useState("overview");
+    // Active = the last section whose heading has scrolled up to just below the bar.
+    useEffect(() => {
+        let raf = 0;
+        const update = () => {
+            raf = 0;
+            let current = SECTIONS[0].id;
+            for (const sec of SECTIONS) {
+                const el = document.getElementById(sec.id);
+                if (el && el.getBoundingClientRect().top <= 150) current = sec.id;
+            }
+            // at the very bottom, the last section is the one being read
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = SECTIONS[SECTIONS.length - 1].id;
+            setActive(current);
+        };
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+        update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+    }, []);
+    return (
+        <nav aria-label="Dashboard sections" className="nav-solid sticky top-[4.5rem] z-30 -mx-1 flex gap-1 overflow-x-auto rounded-2xl p-1.5 [scrollbar-width:none] lg:top-4">
+            {SECTIONS.map((sec) => (
+                <a
+                    key={sec.id}
+                    href={`#${sec.id}`}
+                    aria-current={active === sec.id ? "true" : undefined}
+                                        className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${active === sec.id ? "bg-accent/15 text-accent-ink" : "text-ink-soft hover:bg-surface-2/60 hover:text-ink"}`}
+                >
+                    {sec.label}
+                </a>
+            ))}
+        </nav>
+    );
+}
 
 function Panel({ title, action, children, className = "" }: { title?: string; action?: ReactNode; children: ReactNode; className?: string }) {
     return (
@@ -73,19 +129,20 @@ export function DashboardView() {
 
     const firstName = data.profile?.name.split(" ")[0];
     const next = d.stages.filter((s) => !s.done);
-    const city = now ? cityFromTimeZone() : null;
     const projectsDone = data.projects.filter((p) => p.status === "done").length;
     const unlocked = d.badges.filter((b) => b.unlocked).length;
 
     return (
         <div className="space-y-6">
+            <SectionNav />
+            <div id="overview" className="scroll-mt-36 space-y-6 lg:scroll-mt-24">
             {/* ===== Hero + readiness ===== */}
             <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
                 <section className="card relative overflow-hidden p-6 sm:p-8">
                     <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
                     <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-accent-2/15 blur-3xl" aria-hidden="true" />
                     <div className="relative">
-                        <p className="text-xs font-medium text-ink-soft">{now ? formatDate(now, { weekday: "long", month: "long", day: "numeric" }) : ""}{city ? ` · ${city}` : ""}</p>
+                        <p className="text-xs font-medium text-ink-soft">{now ? `${formatDate(now, { weekday: "long", month: "long", day: "numeric" })} · ${clockTime(now)}` : ""}</p>
                         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                             {now ? greetingFor(now) : "Hello"}{firstName ? <>, <span className="text-gradient">{firstName}</span></> : ""}
                         </h1>
@@ -146,7 +203,10 @@ export function DashboardView() {
                 ))}
             </section>
 
+            </div>
+
             {/* ===== Next steps + reflection ===== */}
+            <SectionLabel id="next" title="Next steps" />
             <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
                 <Panel title="Recommended next" action={more("/roadmap", "Roadmap")}>
                     <ul className="space-y-2">
@@ -196,6 +256,7 @@ export function DashboardView() {
             </div>
 
             {/* ===== Charts ===== */}
+            <SectionLabel id="pipeline" title="Pipeline" />
             <div className="grid gap-6 lg:grid-cols-2">
                 <Panel title="Pipeline" action={more("/applications", "Tracker")}>
                     {d.apps.total === 0 ? (
@@ -210,6 +271,7 @@ export function DashboardView() {
             </div>
 
             {/* ===== Progress across the workspace ===== */}
+            <SectionLabel id="progress" title="Progress" />
             <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Progress">
                 {([
                     { title: "Resume", href: "/resumes", icon: "file", value: d.res.bestMatch ?? 0, big: d.res.bestMatch === null ? "—" : `${d.res.bestMatch}%`, sub: d.res.uploaded ? `best match · ${d.res.uploaded} uploaded` : "upload to analyze", color: "var(--color-rose)" },
@@ -231,6 +293,7 @@ export function DashboardView() {
             </section>
 
             {/* ===== Reminders + goals ===== */}
+            <SectionLabel id="week" title="This week" />
             <div className="grid gap-6 lg:grid-cols-2">
                 <Panel title="Upcoming" action={more("/applications", "Tracker")}>
                     {time.reminders.length === 0 ? (
@@ -256,6 +319,7 @@ export function DashboardView() {
             </div>
 
             {/* ===== Milestones + recent activity ===== */}
+            <SectionLabel id="milestones" title="Milestones & activity" />
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
                 <Panel title={`Milestones · ${unlocked} of ${d.badges.length}`} action={<span className="text-xs text-ink-soft">{Math.round((unlocked / d.badges.length) * 100)}%</span>}>
                     <div id="achievements" className="grid grid-cols-5 gap-2 sm:grid-cols-7">

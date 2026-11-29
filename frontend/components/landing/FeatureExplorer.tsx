@@ -39,7 +39,7 @@ function RoadmapPreview() {
                         <span className={`absolute -left-8 grid h-6 w-6 place-items-center rounded-full text-[10px] font-semibold ${s.done ? "bg-gradient-to-br from-accent to-accent-2 text-on-accent" : s.current ? "border border-accent bg-surface text-accent-ink ring-4 ring-accent/15" : "border border-line-strong bg-surface text-ink-soft"}`}>
                             {s.done ? <Icon name="check" className="h-3 w-3" /> : i + 1}
                         </span>
-                        <span className={`flex-1 rounded-lg px-3 py-2 text-sm ${s.current ? "border border-accent/40 bg-azure-soft font-medium" : "text-ink-soft"}`}>{s.t}</span>
+                        <span className={`flex-1 rounded-lg px-3 py-2 text-sm ${s.current ? "border border-accent/40 bg-sunset-soft font-medium" : "text-ink-soft"}`}>{s.t}</span>
                         {s.current && <span className="chip border-accent/40 text-[10px] text-accent-ink">You are here</span>}
                     </li>
                 ))}
@@ -160,7 +160,7 @@ function InterviewPreview() {
 }
 
 const FEATURES: Feature[] = [
-    { id: "roadmap", tab: "Roadmap", icon: "map", color: "azure", title: "A roadmap that knows where you are", text: "Ten stages from profile to offer, each measured from what you've actually done, so your progress is never invented.", points: ["Personalized from onboarding", "One clear next step", "Readiness you can explain"], preview: RoadmapPreview },
+    { id: "roadmap", tab: "Roadmap", icon: "map", color: "sunset", title: "A roadmap that knows where you are", text: "Ten stages from profile to offer, each measured from what you've actually done, so your progress is never invented.", points: ["Personalized from onboarding", "One clear next step", "Readiness you can explain"], preview: RoadmapPreview },
     { id: "tracker", tab: "Tracker", icon: "briefcase", color: "sky", title: "Every application, one calm place", text: "Cards, list, timeline or Kanban. Status changes ripple through your dashboard, roadmap and activity automatically.", points: ["Deadline & follow-up reminders", "Attach the resume you sent", "Drag-and-drop pipeline"], preview: TrackerPreview },
     { id: "resume", tab: "Resume", icon: "file", color: "rose", title: "Resumes measured against real jobs", text: "Compare any version with a job description and see missing keywords and format fixes, with every score explained.", points: ["Keyword & skill alignment", "11 format checks", "Analysis history"], preview: ResumePreview },
     { id: "skills", tab: "Skills", icon: "sprout", color: "emerald", title: "Skill gaps turned into projects", text: "Pick a target role, see the gap, and close it through portfolio projects worth talking about in interviews.", points: ["Role-based skill maps", "Learning roadmap", "Job-description comparison"], preview: SkillsPreview },
@@ -237,12 +237,6 @@ export function FeatureExplorer() {
                                 <span className={`block text-sm font-semibold ${on ? "" : "text-ink-soft group-hover:text-ink"}`}>{ft.tab}</span>
                                 <span className="hidden truncate text-xs text-ink-soft lg:block">{ft.title}</span>
                             </span>
-                            {/* progress bar for auto-rotation */}
-                            {on && !reduce && (
-                                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-surface-3" aria-hidden="true">
-                                    <span key={`${active}-${paused}`} className="block h-full" style={{ background: sc.hex, animation: paused ? "none" : `grow ${ROTATE_MS}ms linear both`, width: paused ? "100%" : undefined, opacity: paused ? 0.35 : 1 }} />
-                                </span>
-                            )}
                         </button>
                     );
                 })}

@@ -5,8 +5,8 @@
 ## Built and verified
 
 - All 20 pages build statically; typecheck and lint are clean.
-- 21 unit tests (reducer, selectors, analysis, persistence, Forger commands, XP, project recommendations).
-- 10 Playwright end-to-end journeys against the production build, each asserting zero console or page errors: landing demo, onboarding → personalized dashboard/roadmap/skills, application tracker (validation, status changes, all 4 views, rejection support, persistence, delete), resume upload/analysis/preview, interview practice, settings (theme persistence, export, journal), every nav page + 404, and the mobile drawer with no horizontal overflow.
+- 21 frontend unit tests and 13 backend API tests (auth, sessions, rate limits, data isolation, sync conflicts, verification, reset, deletion).
+- 11 Playwright end-to-end journeys (run against the real API) against the production build, each asserting zero console or page errors: landing demo, onboarding → personalized dashboard/roadmap/skills, application tracker (validation, status changes, all 4 views, rejection support, persistence, delete), resume upload/analysis/preview, interview practice, settings (theme persistence, export, journal), every nav page + 404, and the mobile drawer with no horizontal overflow.
 
 ## Not built: launch blockers
 
