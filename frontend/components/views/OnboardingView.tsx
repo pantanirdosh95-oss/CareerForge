@@ -158,7 +158,7 @@ function Wizard({ initial }: { initial: Profile | null }) {
                                     disabled={i > step && !editing || i === STEPS.length - 1}
                                     onClick={() => go(i)}
                                     aria-current={i === step ? "step" : undefined}
-                                    className={`w-full truncate rounded-md px-1 py-1 text-[11px] font-medium transition ${i === step ? "text-ink" : i < step ? "text-accent" : "text-ink-soft/60"} enabled:hover:text-ink disabled:cursor-default`}
+                                    className={`w-full truncate rounded-md px-1 py-1 text-[11px] font-medium transition ${i === step ? "text-ink" : i < step ? "text-accent-ink" : "text-ink-soft/60"} enabled:hover:text-ink disabled:cursor-default`}
                                 >
                                     {s.title.replace("Let's start with you", "You").replace("Your personalized plan", "Plan")}
                                 </button>
@@ -264,7 +264,7 @@ function Wizard({ initial }: { initial: Profile | null }) {
                         )}
                     </form>
                 </section>
-                <p className="mt-4 text-center text-xs text-ink-soft">Your answers are stored only in this browser until accounts are available. You can change them anytime.</p>
+                <p className="mt-4 text-center text-xs text-ink-soft">You can change any answer later from your profile.</p>
             </main>
         </div>
     );

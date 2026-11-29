@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import type { SectionColor } from "@/lib/selectors";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { SECTION } from "../theme";
+import { Tilt } from "../fx/Tilt";
 import { Icon, type IconName } from "../ui/Icon";
 
 type Feature = {
@@ -36,11 +37,11 @@ function RoadmapPreview() {
             <ul className="space-y-3">
                 {stages.map((s, i) => (
                     <li key={s.t} className="relative flex items-center gap-3" style={{ animation: `rise 0.45s cubic-bezier(0.2,0.8,0.2,1) ${i * 90}ms both` }}>
-                        <span className={`absolute -left-8 grid h-6 w-6 place-items-center rounded-full text-[10px] font-semibold ${s.done ? "bg-gradient-to-br from-accent to-accent-2 text-on-accent" : s.current ? "border border-accent bg-surface text-accent ring-4 ring-accent/15" : "border border-line-strong bg-surface text-ink-soft"}`}>
+                        <span className={`absolute -left-8 grid h-6 w-6 place-items-center rounded-full text-[10px] font-semibold ${s.done ? "bg-gradient-to-br from-accent to-accent-2 text-on-accent" : s.current ? "border border-accent bg-surface text-accent-ink ring-4 ring-accent/15" : "border border-line-strong bg-surface text-ink-soft"}`}>
                             {s.done ? <Icon name="check" className="h-3 w-3" /> : i + 1}
                         </span>
                         <span className={`flex-1 rounded-lg px-3 py-2 text-sm ${s.current ? "border border-accent/40 bg-pineapple-soft font-medium" : "text-ink-soft"}`}>{s.t}</span>
-                        {s.current && <span className="chip border-accent/40 text-[10px] text-accent">You are here</span>}
+                        {s.current && <span className="chip border-accent/40 text-[10px] text-accent-ink">You are here</span>}
                     </li>
                 ))}
             </ul>
@@ -69,7 +70,7 @@ function TrackerPreview() {
                                 <p className="text-ink-soft">{card.split(" · ")[1]}</p>
                             </div>
                         ))}
-                        {ci === 1 && <div className="rounded-lg border border-dashed border-accent/50 p-2 text-center text-[10px] text-accent" style={{ animation: "pulse-core 2.4s ease-in-out infinite" }}>Drop to move</div>}
+                        {ci === 1 && <div className="rounded-lg border border-dashed border-accent/50 p-2 text-center text-[10px] text-accent-ink" style={{ animation: "pulse-core 2.4s ease-in-out infinite" }}>Drop to move</div>}
                     </div>
                 </div>
             ))}
@@ -265,10 +266,12 @@ export function FeatureExplorer() {
                             ))}
                         </ul>
                     </div>
-                    <div className="relative rounded-2xl border border-line bg-canvas/60 p-5" style={{ animation: "pop 0.5s cubic-bezier(0.2,0.8,0.2,1) 0.1s both" }}>
-                        <span className="absolute right-3 top-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-soft/70">Example</span>
-                        <div className="pt-3"><Preview /></div>
-                    </div>
+                    <Tilt max={9} className="rounded-2xl">
+                        <div className="relative rounded-2xl border border-line bg-canvas/60 p-5 shadow-[var(--shadow-lift)]" style={{ animation: "pop 0.5s cubic-bezier(0.2,0.8,0.2,1) 0.1s both" }}>
+                            <span className="absolute right-3 top-3 text-[9px] uppercase tracking-[0.2em] text-ink-soft/70">Example</span>
+                            <div className="pt-3"><Preview /></div>
+                        </div>
+                    </Tilt>
                 </div>
             </div>
         </div>

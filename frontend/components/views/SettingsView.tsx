@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { switchTheme } from "@/lib/themeTransition";
 import { useDispatch, useStore } from "@/lib/store/StoreProvider";
 import { fileStore, normalizeData } from "@/lib/store/storage";
 import { useToast } from "../ui/Toast";
@@ -84,7 +85,7 @@ export function SettingsView() {
                 <h2 className="text-base font-semibold">Appearance</h2>
                 <div role="radiogroup" aria-label="Theme" className="grid gap-2 sm:grid-cols-3">
                     {(["dark", "light", "system"] as const).map((t) => (
-                        <button key={t} role="radio" aria-checked={data.settings.theme === t} onClick={() => dispatch({ type: "settings/update", settings: { theme: t } })}
+                        <button key={t} role="radio" aria-checked={data.settings.theme === t} onClick={() => switchTheme(t, () => dispatch({ type: "settings/update", settings: { theme: t } }))}
                             className={`flex items-center gap-3 rounded-xl border p-4 text-left text-sm transition ${data.settings.theme === t ? "border-accent bg-pineapple-soft" : "border-line-strong hover:border-accent/50"}`}>
                             <Icon name={t === "dark" ? "moon" : t === "light" ? "sun" : "settings"} className="h-4 w-4" />
                             <span><span className="block font-semibold capitalize">{t === "system" ? "Match system" : `${t} mode`}</span><span className="text-xs text-ink-soft">{t === "dark" ? "The signature look" : t === "light" ? "Bright and crisp" : "Follows your OS"}</span></span>
@@ -108,14 +109,14 @@ export function SettingsView() {
                     onChange={(v) => dispatch({ type: "settings/update", settings: { hud: v } })}
                 />
                 <Toggle
-                    label="Forge voice"
-                    description="Forge reads its answers aloud using your browser's speech engine."
+                    label="Forger voice"
+                    description="Forger reads its answers aloud using your browser's speech engine."
                     checked={data.settings.voice}
                     onChange={(v) => dispatch({ type: "settings/update", settings: { voice: v } })}
                 />
                 <Toggle
                     label="Interface sounds"
-                    description="Soft tones when Forge answers and when you reach a milestone or level."
+                    description="Soft tones when Forger answers and when you reach a milestone or level."
                     checked={data.settings.sounds}
                     onChange={(v) => dispatch({ type: "settings/update", settings: { sounds: v } })}
                 />

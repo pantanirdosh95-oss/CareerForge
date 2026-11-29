@@ -74,7 +74,7 @@ export function useTypewriter(text: string, speed = 18) {
     return { shown: text.slice(0, count), done: count >= text.length };
 }
 
-const BOOT_LINES = ["Initializing CareerForge core", "Loading career profile", "Syncing roadmap telemetry", "Forge assistant online"];
+const BOOT_LINES = ["Initializing CareerForge core", "Loading career profile", "Syncing roadmap telemetry", "Forger assistant online"];
 
 /** A ~1.5s intro once per browser session. Never blocks clicks (pointer-events: none). */
 export function BootSequence() {
@@ -92,7 +92,7 @@ export function BootSequence() {
     if (!show) return null;
     return (
         <div className="pointer-events-none fixed inset-0 z-[95] grid place-items-center bg-canvas/95 backdrop-blur" style={{ animation: "boot-out 0.5s ease-in 1.7s forwards" }} aria-hidden="true">
-            <div className="w-72 font-mono text-xs">
+            <div className="w-72 text-xs">
                 <div className="mb-4 h-px w-full overflow-hidden bg-surface-3"><div className="h-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" style={{ animation: "grow 1.5s cubic-bezier(0.6,0,0.2,1) both" }} /></div>
                 {BOOT_LINES.map((l, i) => (
                     <p key={l} className="hud-text mb-1.5" style={{ animation: `boot-line 0.25s ease-out ${0.15 + i * 0.32}s both` }}>
@@ -111,7 +111,7 @@ export function XpMeter() {
         <div aria-label={`Level ${lv.level}, ${lv.title}. ${lv.intoLevel} of ${lv.levelSize} XP to next level`}>
             <div className="flex items-baseline justify-between">
                 <p className="text-xs font-medium text-ink-soft">Level <span className="hud-text text-sm font-semibold">{String(lv.level).padStart(2, "0")}</span> · {lv.title}</p>
-                <span className="font-mono text-[10px] text-ink-soft">{lv.intoLevel}/{lv.levelSize} XP</span>
+                <span className="text-[10px] text-ink-soft">{lv.intoLevel}/{lv.levelSize} XP</span>
             </div>
             <div className="mt-2 flex gap-[3px]" aria-hidden="true">
                 {Array.from({ length: 20 }, (_, i) => (

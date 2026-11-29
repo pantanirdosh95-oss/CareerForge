@@ -88,7 +88,7 @@ export function Celebration() {
                         </li>
                     ))}
                 </ul>
-                <p className="mt-4 font-serif text-lg italic leading-snug text-ink-soft">
+                <p className="mt-4 text-lg italic leading-snug text-ink-soft">
                     Progress is made of steps like this one. Keep a pace you can sustain.
                 </p>
                 <button className="btn btn-primary mt-5 w-full" onClick={close} autoFocus>

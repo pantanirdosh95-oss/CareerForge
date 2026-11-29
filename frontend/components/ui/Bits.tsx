@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SectionColor } from "@/lib/selectors";
 import type { ApplicationStatus } from "@/lib/types";
 import { SECTION, STATUS_META } from "../theme";
+import { Tilt } from "../fx/Tilt";
 import { Icon, type IconName } from "./Icon";
 
 export function PageHeader({
@@ -109,12 +110,16 @@ export function StatCard({
             <span className="absolute inset-x-4 bottom-0 h-px opacity-60" style={{ background: `linear-gradient(90deg, transparent, ${c.hex}, transparent)` }} aria-hidden="true" />
         </>
     );
-    return href ? (
-        <Link href={href} className="card card-hover relative block overflow-hidden p-4">
-            {body}
-        </Link>
-    ) : (
-        <div className="card relative overflow-hidden p-4">{body}</div>
+    return (
+        <Tilt max={10} className="rounded-xl">
+            {href ? (
+                <Link href={href} className="card card-hover relative block overflow-hidden p-4">
+                    {body}
+                </Link>
+            ) : (
+                <div className="card relative overflow-hidden p-4">{body}</div>
+            )}
+        </Tilt>
     );
 }
 

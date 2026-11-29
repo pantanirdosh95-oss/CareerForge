@@ -52,17 +52,27 @@ async function onboard(page: Page) {
 test("landing page loads and the live resume demo analyzes", async ({ page }) => {
     await setup(page);
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("From campus to career");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Forge a career");
+    await expect(page.getByText(/Good (morning|afternoon|evening)|Working late/).first()).toBeVisible();
     await expect(page.getByText("Demonstration data")).toBeVisible();
     // feature explorer: click + keyboard navigation
-    await page.getByRole("tab", { name: /Resume/ }).click();
-    await expect(page.getByRole("tabpanel")).toContainText("Resumes measured against real jobs");
+    await page.getByRole("tab", { name: /^Resume/ }).first().click();
+    await expect(page.locator("#features").getByRole("tabpanel")).toContainText("Resumes measured against real jobs");
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("tab", { name: /Skills/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toContainText("Skill gaps turned into projects");
-    await page.getByRole("button", { name: "Run analysis" }).click();
-    await expect(page.getByText("Keyword match")).toBeVisible();
-    await expect(page.locator("p", { hasText: "Missing:" })).toContainText("Docker");
+    // compact demo: live results, switch to the job description tab and edit it
+    const demo = page.locator("#demo");
+    await expect(demo.getByText("Keyword match")).toBeVisible();
+    await expect(demo.getByText("Missing (")).toBeVisible();
+    await demo.getByRole("tab", { name: "Job description" }).click();
+    await demo.getByLabel("Job description text").fill("We need Kubernetes, Terraform and React experience for this cloud platform role on our infrastructure team.");
+    await expect(demo.locator(".chip", { hasText: "Kubernetes" })).toBeVisible();
+    // globe: choosing a country shows its question
+    await page.locator("#global").getByRole("button", { name: "Japan" }).click();
+    await expect(page.locator("#global")).toContainText("Tokyo, Japan asks");
+    // Forger launcher on the right
+    await page.getByRole("button", { name: /Open Forger/ }).click();
+    await expect(page.getByRole("dialog", { name: "Forger, AI mentor" })).toContainText("Incoming");
     expect(errors).toEqual([]);
 });
 
@@ -222,9 +232,9 @@ test("mobile layout: drawer navigation works", async ({ page }) => {
 test("Forge console answers from real data, navigates and pre-fills", async ({ page }) => {
     await setup(page);
     await page.goto("/dashboard");
-    await expect(page.getByText("FORGE · DAILY BRIEFING")).toBeVisible();
+    await expect(page.getByText("FORGER · DAILY BRIEFING")).toBeVisible();
     await page.keyboard.press("Control+k");
-    const forge = page.getByRole("dialog", { name: "Forge command console" });
+    const forge = page.getByRole("dialog", { name: "Forger command console" });
     await expect(forge).toBeVisible();
     await forge.getByRole("textbox", { name: "Command" }).fill("how many applications are pending?");
     await forge.getByRole("textbox", { name: "Command" }).press("Enter");
@@ -238,7 +248,7 @@ test("Forge console answers from real data, navigates and pre-fills", async ({ p
     await page.getByRole("button", { name: "Add application", exact: true }).last().click();
     await expect(page.getByRole("button", { name: "Google", exact: true })).toBeVisible();
 
-    await page.getByRole("button", { name: /Ask Forge/ }).first().click();
+    await page.getByRole("button", { name: /Ask Forger/ }).first().click();
     await forge.getByRole("textbox", { name: "Command" }).fill("open skills page");
     await forge.getByRole("textbox", { name: "Command" }).press("Enter");
     await expect(page).toHaveURL(/\/skills/);

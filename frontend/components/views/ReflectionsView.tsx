@@ -31,7 +31,7 @@ export function ReflectionsView() {
                 <figure className="card relative overflow-hidden p-8 sm:p-10">
                     <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
                     <p className="eyebrow mb-4">{selected ? THEME_LABELS[active.theme] : "Today's reflection"}</p>
-                    <blockquote key={active.id} className="font-serif text-2xl leading-snug sm:text-3xl motion-safe:animate-rise">
+                    <blockquote key={active.id} className="text-2xl leading-snug sm:text-3xl motion-safe:animate-rise">
                         {active.kind === "quote" ? `“${active.text}”` : active.text}
                     </blockquote>
                     <figcaption className="mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
@@ -60,7 +60,7 @@ export function ReflectionsView() {
                     {list.map((r, i) => (
                         <li key={r.id} style={{ ["--i" as string]: i }}>
                             <button onClick={() => { setSelected(r); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={`card card-hover flex h-full w-full flex-col p-5 text-left ${active.id === r.id ? "border-accent/50" : ""}`}>
-                                <p className="font-serif text-lg leading-snug">{r.kind === "quote" ? `“${r.text}”` : r.text}</p>
+                                <p className="text-lg leading-snug">{r.kind === "quote" ? `“${r.text}”` : r.text}</p>
                                 <p className="mt-auto pt-3 text-xs text-ink-soft">{r.author} · {THEME_LABELS[r.theme]}</p>
                             </button>
                         </li>

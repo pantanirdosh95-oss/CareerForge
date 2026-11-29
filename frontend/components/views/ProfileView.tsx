@@ -82,7 +82,7 @@ export function ProfileView() {
             </Section>
             <Section title="Experience" step={3}>
                 <Item label="Experience level" value={p.experienceLevel} />
-                <Item label="Skills" value={<Link href="/skills" className="text-accent underline-offset-4 hover:underline">{data.skills.filter((s) => s.status === "have").length} recorded. Manage on Skills</Link>} />
+                <Item label="Skills" value={<Link href="/skills" className="text-accent-ink underline-offset-4 hover:underline">{data.skills.filter((s) => s.status === "have").length} recorded. Manage on Skills</Link>} />
             </Section>
             <Section title="Opportunity preferences" step={4}>
                 <Item label="Opportunity types" value={p.opportunityTypes} />
@@ -93,10 +93,9 @@ export function ProfileView() {
             <Section title="Goals & links" step={5}>
                 <Item label="Next 6–12 months" value={p.shortTermGoal} />
                 <Item label="3–5 years" value={p.longTermGoal} />
-                <Item label="LinkedIn" value={p.linkedin ? <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{p.linkedin}</a> : ""} />
-                <Item label="GitHub" value={p.github ? <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{p.github}</a> : ""} />
+                <Item label="LinkedIn" value={p.linkedin ? <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">{p.linkedin}</a> : ""} />
+                <Item label="GitHub" value={p.github ? <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">{p.github}</a> : ""} />
             </Section>
-            <p className="flex items-center gap-2 text-xs text-ink-soft"><Icon name="lock" className="h-3.5 w-3.5" /> Stored only in this browser until accounts are available.</p>
         </div>
     );
 }

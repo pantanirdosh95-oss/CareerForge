@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+export { Logo } from "./brand/Logo";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { readiness, roadmap } from "@/lib/selectors";
 import { useDerived, useDispatch, useStore } from "@/lib/store/StoreProvider";
+import { BrandMark, Logo } from "./brand/Logo";
+import { switchTheme } from "@/lib/themeTransition";
 import { Celebration } from "./Celebration";
 import { CommandConsole, openForge } from "./hud/CommandConsole";
 import { BootSequence, XpMeter } from "./hud/Hud";
@@ -12,23 +15,6 @@ import { NAV, SECONDARY_NAV, SECTION, type NavItem } from "./theme";
 import { Skeleton } from "./ui/Bits";
 import { Icon } from "./ui/Icon";
 import { ProgressBar } from "./ui/Progress";
-
-export function Logo({ className = "" }: { className?: string }) {
-    return (
-        <Link href="/" className={`group flex items-center gap-2.5 text-[15px] font-semibold tracking-tight ${className}`}>
-            <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_6px_16px_-6px_var(--accent)]" aria-hidden="true">
-                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 18 L10 8 L14 13 L20 4" />
-                    <circle cx="20" cy="4" r="1.6" fill="currentColor" />
-                </svg>
-                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            </span>
-            <span>
-                CareerForge <span className="font-serif text-[17px] italic text-accent">AI</span>
-            </span>
-        </Link>
-    );
-}
 
 function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean; onNavigate?: () => void }) {
     const c = SECTION[item.color];
@@ -62,7 +48,10 @@ export function ThemeToggle() {
     return (
         <button
             className="btn btn-ghost btn-icon"
-            onClick={() => dispatch({ type: "settings/update", settings: { theme: dark ? "light" : "dark" } })}
+            onClick={() => {
+                const theme = dark ? "light" : "dark";
+                switchTheme(theme, () => dispatch({ type: "settings/update", settings: { theme } }));
+            }}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             title={dark ? "Light mode" : "Dark mode"}
         >
@@ -86,7 +75,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     <span className="absolute inset-0 rounded-full bg-[var(--hud)]/20 blur-sm transition group-hover:bg-[var(--hud)]/40" />
                     <span className="relative h-2 w-2 rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" />
                 </span>
-                <span className="flex-1">Ask Forge…</span>
+                <span className="flex-1">Ask Forger…</span>
                 <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
             </button>
             <nav aria-label="Main" className="flex flex-col gap-0.5">
@@ -137,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="glass sticky top-0 z-40 flex items-center justify-between border-x-0 border-t-0 px-4 py-3 lg:hidden">
                 <Logo />
                 <div className="flex items-center gap-1">
-                    <button className="btn btn-ghost btn-icon" onClick={openForge} aria-label="Ask Forge"><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /></button>
+                    <button className="btn btn-ghost btn-icon" onClick={openForge} aria-label="Ask Forger"><Icon name="sparkles" className="h-4 w-4 text-[var(--hud)]" /></button>
                     <ThemeToggle />
                     <button className="btn btn-secondary btn-icon" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open}>
                         <Icon name="menu" className="h-4 w-4" />
@@ -162,6 +151,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             </main>
             <Celebration />
             <CommandConsole />
+            <button
+                onClick={openForge}
+                aria-label="Ask Forger (Ctrl K)"
+                title="Ask Forger (Ctrl K)"
+                className="glass fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift),0_0_30px_-8px_var(--accent)] transition hover:scale-105"
+            >
+                <span className="pulse-core absolute inset-0 rounded-full border border-accent/40" aria-hidden="true" />
+                <BrandMark className="h-8 w-8 text-ink" />
+            </button>
             <div className="hud-scan" aria-hidden="true" />
             {ready && <BootSequence />}
         </div>

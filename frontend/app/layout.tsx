@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ToastProvider } from "@/components/ui/Toast";
 import { StoreProvider } from "@/lib/store/StoreProvider";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "CareerForge AI: your career journey, mapped",
-    template: "%s · CareerForge AI",
+    default: "CareerForge: your career journey, mapped",
+    template: "%s · CareerForge",
   },
   description:
     "A career companion for university students: personal roadmap, application tracker, resume analysis, skill-gap planning and interview practice.",
-  applicationName: "CareerForge AI",
+  applicationName: "CareerForge",
   openGraph: {
-    title: "CareerForge AI",
+    title: "CareerForge",
     description: "Your career journey, from campus to first offer, mapped and measured.",
     type: "website",
   },
@@ -39,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
+      className={`dark ${jakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

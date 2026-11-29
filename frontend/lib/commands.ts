@@ -1,4 +1,4 @@
-// Forge: a rule-based command assistant. It understands a fixed set of phrasings
+// Forger: the in-app assistant. Currently rule-based (the AI mentor is incoming). It understands a fixed set of phrasings
 // and answers ONLY from the user's stored data. It is not an AI model; anything it
 // can't handle gets an honest fallback instead of a made-up answer.
 
@@ -197,6 +197,6 @@ export function runCommand(input: string, data: AppData, now: number): CommandRe
     }
 
     return {
-        reply: "I can't handle that one yet. I understand a fixed set of commands about your saved data. Open-ended conversation arrives with the AI mentor, once the backend is built. Type “help” to see what I can do.",
+        reply: "I can't handle that one yet. I understand a fixed set of commands about your saved data. Open-ended conversation arrives when Forger's AI mentor launches. Type “help” to see what I can do.",
     };
 }
