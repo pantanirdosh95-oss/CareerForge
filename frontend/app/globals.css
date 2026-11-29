@@ -491,3 +491,6 @@ html:not(.dark) .hud-text { color: var(--accent); text-shadow: none; }
     .hud-scan, .spin-slow, .spin-rev, .pulse-core { animation: none !important; }
 }
 html.reduce-motion .hud-scan, html.reduce-motion .spin-slow, html.reduce-motion .spin-rev, html.reduce-motion .pulse-core { animation: none !important; }
+
+@keyframes grow-y { from { transform: scaleY(0); transform-origin: top; } to { transform: scaleY(1); transform-origin: top; } }
+@keyframes dash-in { from { stroke-dashoffset: var(--dash-from); } }

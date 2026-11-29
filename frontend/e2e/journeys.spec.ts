@@ -54,6 +54,12 @@ test("landing page loads and the live resume demo analyzes", async ({ page }) =>
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("From campus to career");
     await expect(page.getByText("Demonstration data")).toBeVisible();
+    // feature explorer: click + keyboard navigation
+    await page.getByRole("tab", { name: /Resume/ }).click();
+    await expect(page.getByRole("tabpanel")).toContainText("Resumes measured against real jobs");
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("tab", { name: /Skills/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toContainText("Skill gaps turned into projects");
     await page.getByRole("button", { name: "Run analysis" }).click();
     await expect(page.getByText("Keyword match")).toBeVisible();
     await expect(page.locator("p", { hasText: "Missing:" })).toContainText("Docker");
