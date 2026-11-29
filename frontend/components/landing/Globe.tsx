@@ -119,8 +119,8 @@ export function Globe() {
                 rot.current.yaw = (rot.current.yaw + 0.1) % 360;
             }
 
-            const accent = cssVar("--accent", "#4f8dff");
-            const accent2 = cssVar("--accent-2", "#2dd4bf");
+            const accent = cssVar("--accent", "#ffa04d");
+            const accent2 = cssVar("--accent-2", "#ff5e7e");
             const dark = document.documentElement.classList.contains("dark");
             const S = w * dpr, C = S / 2, R = S * 0.42;
             ctx.clearRect(0, 0, S, S);
@@ -134,9 +134,9 @@ export function Globe() {
 
             // lit sphere body
             const body = ctx.createRadialGradient(C - R * 0.35, C - R * 0.4, R * 0.1, C, C, R);
-            body.addColorStop(0, dark ? "#1d2a47" : "#ffffff");
-            body.addColorStop(0.7, dark ? "#101a30" : "#e9eef8");
-            body.addColorStop(1, dark ? "#0a1122" : "#d5deec");
+            body.addColorStop(0, dark ? "#33244a" : "#ffffff");
+            body.addColorStop(0.7, dark ? "#1d1430" : "#fbeee2");
+            body.addColorStop(1, dark ? "#120d1d" : "#f1d9c4");
             ctx.fillStyle = body;
             ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = accent + "66"; ctx.lineWidth = dpr; ctx.stroke();
@@ -168,7 +168,7 @@ export function Globe() {
                 const p = P(la, lo);
                 if (p.z <= 0.02) continue;
                 ctx.globalAlpha = 0.25 + p.z * 0.7;
-                ctx.fillStyle = p.z > 0.5 ? accent : dark ? "#7c8db0" : "#64748b";
+                ctx.fillStyle = p.z > 0.5 ? accent : dark ? "#a08aa8" : "#9a7a6a";
                 const size = (0.9 + p.z * 1.2) * dpr;
                 ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
             }
@@ -221,13 +221,13 @@ export function Globe() {
                 ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12 * dpr;
                 ctx.beginPath(); ctx.arc(p.x, p.y, (on ? 5.5 : 3.8) * dpr, 0, Math.PI * 2); ctx.fill();
                 ctx.shadowBlur = 0;
-                ctx.lineWidth = 2 * dpr; ctx.strokeStyle = dark ? "#0b1020" : "#ffffff"; ctx.stroke();
+                ctx.lineWidth = 2 * dpr; ctx.strokeStyle = dark ? "#120d1d" : "#ffffff"; ctx.stroke();
                 ctx.globalAlpha = 1;
                 if (on) {
                     ctx.font = "600 " + 12 * dpr + "px " + getComputedStyle(document.body).fontFamily;
                     const tw = ctx.measureText(pl.city).width;
                     const bx = p.x + 12 * dpr, by = p.y - 26 * dpr, bw = tw + 18 * dpr, bh = 22 * dpr;
-                    ctx.fillStyle = dark ? "rgba(17,24,39,0.92)" : "rgba(255,255,255,0.95)";
+                    ctx.fillStyle = dark ? "rgba(27,20,40,0.94)" : "rgba(255,255,255,0.95)";
                     ctx.strokeStyle = accent + "88"; ctx.lineWidth = dpr;
                     ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 11 * dpr); ctx.fill(); ctx.stroke();
                     ctx.fillStyle = dark ? "#f8fafc" : "#0f172a";

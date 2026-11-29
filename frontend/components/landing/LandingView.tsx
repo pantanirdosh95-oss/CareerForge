@@ -6,7 +6,7 @@ import { compareKeywords, resumeStructureChecks, scoreChecks } from "@/lib/analy
 import { REFLECTIONS, THEME_LABELS, citation, type Reflection } from "@/lib/content/stoic";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useStore } from "@/lib/store/StoreProvider";
-import { cityFromTimeZone, greetingFor, longDate } from "@/lib/locale";
+import { clockTime, greetingFor, longDate } from "@/lib/locale";
 import { useNow } from "@/lib/useNow";
 import { ThemeToggle } from "../AppShell";
 import { BrandMark, Logo } from "../brand/Logo";
@@ -35,18 +35,17 @@ function LoginLink() {
     return <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">Log in</Link>;
 }
 
-/** Time-of-day greeting with today's date and the visitor's city (from their time zone). */
+/** Time-of-day greeting with today's date and the exact local time. */
 function HeroGreeting() {
     const now = useNow();
     const { data, ready } = useStore();
     if (!now) return <div className="mb-6 h-8" aria-hidden="true" />; // reserve space; filled in the browser
-    const city = cityFromTimeZone();
     const name = ready ? data.profile?.name.split(" ")[0] : undefined;
     return (
         <p className="glass mb-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-4 py-1.5 text-sm" style={{ animation: "rise 0.6s ease-out both" }}>
             <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" aria-hidden="true" />
-            <span className="font-semibold">{greetingFor(now)}{name ? `, ${name}` : ""}{city && !name ? ` from ${city}` : ""}</span>
-            <span className="text-ink-soft">· {longDate(now)}{city && name ? ` · ${city}` : ""}</span>
+            <span className="font-semibold">{greetingFor(now)}{name ? `, ${name}` : ""}</span>
+            <span className="text-ink-soft">· {longDate(now)} · <time dateTime={new Date(now).toISOString()}>{clockTime(now)}</time></span>
         </p>
     );
 }
@@ -267,9 +266,10 @@ function ForgerLauncher() {
         <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
             {open && (
                 <div className="glass w-72 rounded-2xl p-5 shadow-[var(--shadow-lift)] motion-safe:animate-pop" role="dialog" aria-label="Forger, AI mentor">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                         <p className="flex items-center gap-2 font-semibold"><BrandMark className="h-6 w-6 text-ink" /> Forger</p>
-                        <span className="chip border-gold/50 text-gold-ink">Incoming</span>
+                        <span className="chip ml-auto border-gold/50 text-gold-ink">Incoming</span>
+                        <button className="btn btn-ghost btn-icon -mr-2" onClick={() => setOpen(false)} aria-label="Close Forger"><Icon name="x" className="h-4 w-4" /></button>
                     </div>
                     <p className="mt-3 text-sm text-ink-soft">Your AI career mentor is being forged: personal coaching from your real profile, resumes and applications.</p>
                     <a href="#forger" onClick={() => setOpen(false)} className="btn btn-secondary btn-sm mt-4 w-full">Learn about Forger</a>

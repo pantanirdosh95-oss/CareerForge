@@ -153,7 +153,7 @@ export type RoadmapStage = {
     color: SectionColor;
 };
 
-export type SectionColor = "azure" | "sky" | "rose" | "emerald" | "amber" | "teal" | "gold";
+export type SectionColor = "sunset" | "sky" | "rose" | "emerald" | "amber" | "teal" | "gold";
 
 export function profileCompleteness(profile: Profile | null): number {
     if (!profile) return 0;
@@ -174,7 +174,7 @@ export function roadmap(data: AppData): RoadmapStage[] {
 
     const stages: Omit<RoadmapStage, "done" | "step">[] = [
         {
-            id: "profile", title: "Complete your profile", color: "azure",
+            id: "profile", title: "Complete your profile", color: "sunset",
             description: "Tell us your major, graduation date and target role so guidance fits you.",
             progress: profileCompleteness(data.profile),
             detail: "Fill in name, university, major, graduation date, target role and at least one interest.",

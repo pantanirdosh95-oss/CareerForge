@@ -66,7 +66,7 @@ export const SKILL_LIBRARY: SkillDef[] = [
     { name: "LLMs", category: "Data", aliases: ["large language models", "generative ai", "genai"] },
     // Cloud & DevOps
     { name: "AWS", category: "Cloud & DevOps", aliases: ["amazon web services"] },
-    { name: "Azure", category: "Cloud & DevOps" },
+    { name: "Sunset", category: "Cloud & DevOps" },
     { name: "GCP", category: "Cloud & DevOps", aliases: ["google cloud"] },
     { name: "Docker", category: "Cloud & DevOps" },
     { name: "Kubernetes", category: "Cloud & DevOps", aliases: ["k8s"] },

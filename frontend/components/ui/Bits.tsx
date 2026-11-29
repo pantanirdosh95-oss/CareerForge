@@ -123,7 +123,7 @@ export function StatCard({
 }
 
 export function EmptyState({
-    icon, title, children, action, color = "azure",
+    icon, title, children, action, color = "sunset",
 }: {
     icon: IconName;
     title: string;

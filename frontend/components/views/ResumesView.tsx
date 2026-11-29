@@ -316,7 +316,7 @@ function AnalysisResults({ resume, analysis: a }: { resume: Resume; analysis: Re
 
             <div className="mt-6 grid gap-6 sm:grid-cols-3">
                 <ScoreRing value={a.matchScore} label="Job keyword match" color="var(--color-rose)" />
-                <ScoreRing value={a.techScore} label="Technical skill alignment" color="var(--color-azure)" />
+                <ScoreRing value={a.techScore} label="Technical skill alignment" color="var(--color-sunset)" />
                 <ScoreRing value={a.atsScore} label="Format & structure (ATS est.)" color="var(--color-teal)" />
             </div>
 

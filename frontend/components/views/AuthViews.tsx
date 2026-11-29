@@ -25,7 +25,7 @@ function ExitButton() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     return (
-        <button onClick={exit} className="btn btn-ghost btn-icon absolute right-4 top-4" aria-label="Close and go back" title="Close (Esc)">
+        <button onClick={exit} className="btn btn-secondary btn-icon absolute right-4 top-4" aria-label="Close and go back" title="Close (Esc)">
             <Icon name="x" className="h-4 w-4" />
         </button>
     );

@@ -17,13 +17,13 @@ export function BrandMark({ className = "h-8 w-8", title }: { className?: string
         <svg viewBox="0 0 32 32" className={`forge-mark shrink-0 ${className}`} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
             <defs>
                 <linearGradient id={steel} x1="9" y1="0" x2="27" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stopColor="#2dd4bf" />
-                    <stop offset="0.6" stopColor="#4f8dff" />
-                    <stop offset="1" stopColor="#dbeafe" />
+                    <stop offset="0" stopColor="#ff5e7e" />
+                    <stop offset="0.6" stopColor="#ffa04d" />
+                    <stop offset="1" stopColor="#fff1c7" />
                 </linearGradient>
                 <radialGradient id={heat} cx="0.5" cy="0.5" r="0.5">
-                    <stop offset="0" stopColor="#4f8dff" stopOpacity="0.55" />
-                    <stop offset="1" stopColor="#4f8dff" stopOpacity="0" />
+                    <stop offset="0" stopColor="#ffa04d" stopOpacity="0.55" />
+                    <stop offset="1" stopColor="#ffa04d" stopOpacity="0" />
                 </radialGradient>
             </defs>
             {/* heat glow above the anvil face */}
