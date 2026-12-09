@@ -40,7 +40,7 @@ export function RoadmapView() {
                 <div className="card p-5">
                     <p className="text-xs text-ink-soft">Overall readiness</p>
                     <p className="mt-1 text-3xl font-semibold"><AnimatedNumber value={score} suffix="%" /></p>
-                    <div className="mt-3"><ProgressBar value={score} label="Readiness" color="bg-gradient-to-r from-accent to-accent-2" showValue={false} size="sm" /></div>
+                    <div className="mt-3"><ProgressBar value={score} label="Readiness" color="bg-accent" showValue={false} size="sm" /></div>
                 </div>
                 <div className="card p-5">
                     <p className="text-xs text-ink-soft">Stages complete</p>
@@ -58,7 +58,7 @@ export function RoadmapView() {
                     {/* track + animated fill */}
                     <div className="absolute bottom-6 left-[19px] top-6 w-0.5 rounded-full bg-surface-3" aria-hidden="true" />
                     <div
-                        className="absolute left-[19px] top-6 w-0.5 rounded-full bg-gradient-to-b from-accent via-accent-2 to-teal shadow-[0_0_12px_var(--accent)] transition-[height] duration-[1.4s] ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+                        className="absolute left-[19px] top-6 w-0.5 rounded-full bg-accent transition-[height] duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)]"
                         style={{ height: `calc((100% - 3rem) * ${lineFill / 100})` }}
                         aria-hidden="true"
                     />
@@ -77,9 +77,9 @@ export function RoadmapView() {
                                         return (
                                             <li key={s.id} className="relative pl-14">
                                                 <span
-                                                    className={`absolute left-0 top-2 grid h-10 w-10 place-items-center rounded-full border text-sm font-semibold transition-all duration-500 ${
+                                                    className={`absolute left-0 top-2 grid h-10 w-10 place-items-center rounded-full border text-sm font-semibold transition-colors ${
                                                         s.done
-                                                            ? "border-transparent bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_6px_18px_-6px_var(--accent)]"
+                                                            ? "border-transparent bg-accent text-on-accent"
                                                             : isCurrent
                                                               ? "border-accent bg-surface text-accent-ink ring-4 ring-accent/15"
                                                               : "border-line-strong bg-surface text-ink-soft"
@@ -87,9 +87,8 @@ export function RoadmapView() {
                                                     aria-hidden="true"
                                                 >
                                                     {s.done ? <Icon name="check" className="h-4 w-4" /> : s.step}
-                                                    {isCurrent && <span className="absolute inset-0 animate-ping rounded-full border border-accent/40 motion-reduce:hidden" />}
                                                 </span>
-                                                <div className={`rounded-xl border transition-all duration-300 ${expanded ? "border-line-strong bg-surface-2/60" : "border-transparent hover:border-line hover:bg-surface-2/30"}`}>
+                                                <div className={`rounded-xl border transition-colors ${expanded ? "border-line-strong bg-surface-2/60" : "border-transparent hover:border-line hover:bg-surface-2/30"}`}>
                                                     <button
                                                         className="flex w-full items-center gap-3 px-4 py-3 text-left"
                                                         aria-expanded={expanded}

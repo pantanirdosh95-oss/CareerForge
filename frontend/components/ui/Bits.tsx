@@ -34,7 +34,7 @@ export function PageHeader({
                 </div>
                 {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
             </div>
-            <div className="mt-6 h-px w-full bg-gradient-to-r from-transparent via-line-strong to-transparent" aria-hidden="true" />
+            <div className="mt-6 h-px w-full bg-line" aria-hidden="true" />
         </header>
     );
 }
@@ -134,7 +134,7 @@ export function EmptyState({
     const c = SECTION[color];
     return (
         <div className="rounded-2xl border border-dashed border-line-strong bg-surface/40 px-6 py-12 text-center">
-            <div className={`mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-line ${c.soft} ${c.ink} motion-safe:animate-float`}>
+            <div className={`mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-line ${c.soft} ${c.ink}`}>
                 <Icon name={icon} className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-base font-semibold">{title}</h3>
@@ -183,7 +183,7 @@ export function Segmented<T extends string>({
                     role="radio"
                     aria-checked={value === o.value}
                     onClick={() => onChange(o.value)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         value === o.value ? "bg-surface text-ink shadow-[var(--shadow-sticker)] ring-1 ring-line-strong" : "text-ink-soft hover:text-ink"
                     }`}
                 >

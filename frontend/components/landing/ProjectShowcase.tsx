@@ -29,7 +29,7 @@ export function ProjectShowcase() {
             </div>
             <ol key={role} className="mt-6 grid gap-4 md:grid-cols-3" role="tabpanel">
                 {list.map((p, i) => (
-                    <li key={p.id} className="card flex flex-col p-5" style={{ animation: `rise 0.45s cubic-bezier(0.2,0.8,0.2,1) ${i * 70}ms both` }}>
+                    <li key={p.id} className="card flex flex-col p-5" style={{ animation: `rise 0.45s cubic-bezier(0.22,1,0.36,1) ${i * 70}ms both` }}>
                         <div className="flex items-center justify-between text-xs">
                             <span className="chip">Step {i + 1}</span>
                             <span className="font-semibold text-ink-soft">{p.level} · ~{p.weeks} wk</span>

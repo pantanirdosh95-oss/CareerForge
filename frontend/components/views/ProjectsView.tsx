@@ -148,7 +148,7 @@ export function ProjectsView() {
                             if (!p) return null;
                             return (
                                 <li key={pr.projectId} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/40 p-4">
-                                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-white"><Icon name="trophy" className="h-5 w-5" /></span>
+                                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent text-on-accent"><Icon name="trophy" className="h-5 w-5" /></span>
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate font-medium">{p.title}</p>
                                         {pr.link ? <a href={pr.link} target="_blank" rel="noopener noreferrer" className="truncate text-xs text-accent-ink hover:underline">{pr.link}</a> : <p className="text-xs text-ink-soft">Add a repo or demo link from Details</p>}
@@ -191,7 +191,7 @@ function ActiveProject({ progress, onOpen }: { progress: ProjectProgress; onOpen
                 </div>
                 <button className="btn btn-ghost btn-sm" onClick={() => onOpen(p)}>Open</button>
             </div>
-            <div className="mt-3"><ProgressBar value={pct} label={`${p.title} progress`} color="bg-gradient-to-r from-accent to-accent-2" size="sm" showValue={false} /></div>
+            <div className="mt-3"><ProgressBar value={pct} label={`${p.title} progress`} color="bg-accent" size="sm" showValue={false} /></div>
             {next >= 0 && (
                 <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-lg bg-surface-2/50 px-3 py-2 text-sm">
                     <input type="checkbox" className="mt-1 accent-[var(--accent)]" checked={false} onChange={() => dispatch({ type: "project/toggleMilestone", projectId: p.id, index: next, total: p.milestones.length, title: p.title })} />

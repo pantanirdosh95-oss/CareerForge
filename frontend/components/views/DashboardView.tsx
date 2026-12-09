@@ -35,7 +35,7 @@ const SECTIONS = [
 function SectionLabel({ id, title }: { id: string; title: string }) {
     return (
         <div id={id} className="scroll-mt-36 flex items-center gap-3 pt-4 lg:scroll-mt-24">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{title}</h2>
+            <h2 className="text-xs font-semibold text-ink-soft">{title}</h2>
             <span className="h-px flex-1 bg-line" aria-hidden="true" />
         </div>
     );
@@ -94,7 +94,7 @@ function Panel({ title, action, children, className = "" }: { title?: string; ac
 }
 
 const more = (href: string, label = "View all") => (
-    <Link href={href} className="inline-flex items-center gap-1 text-xs font-medium text-ink-soft transition hover:text-ink">{label} <Icon name="arrowRight" className="h-3.5 w-3.5" /></Link>
+    <Link href={href} className="inline-flex items-center gap-1 text-xs font-medium text-ink-soft transition-colors hover:text-ink">{label} <Icon name="arrowRight" className="h-3.5 w-3.5" /></Link>
 );
 
 export function DashboardView() {
@@ -139,11 +139,9 @@ export function DashboardView() {
             {/* ===== Hero + readiness ===== */}
             <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
                 <section className="card relative overflow-hidden p-6 sm:p-8">
-                    <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
-                    <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-accent-2/15 blur-3xl" aria-hidden="true" />
                     <div className="relative">
                         <p className="text-xs font-medium text-ink-soft">{now ? `${formatDate(now, { weekday: "long", month: "long", day: "numeric" })} · ${clockTime(now)}` : ""}</p>
-                        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
                             {now ? greetingFor(now) : "Hello"}{firstName ? <>, <span className="text-gradient">{firstName}</span></> : ""}
                         </h1>
                         <Briefing text={time.briefing} />
@@ -158,7 +156,7 @@ export function DashboardView() {
                 <Link href="/roadmap" className="card card-hover flex flex-col items-center justify-center p-6 text-center" aria-label={`Career readiness ${d.score}%. Open roadmap`}>
                     <ProgressRing value={d.score} label="Career readiness" color="var(--color-accent)" size={150} stroke={11}>
                         <div>
-                            <p className="text-4xl font-bold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
+                            <p className="text-4xl font-semibold tracking-tight"><AnimatedNumber value={d.score} suffix="%" /></p>
                             <p className="text-[11px] text-ink-soft">readiness</p>
                         </div>
                     </ProgressRing>
@@ -168,7 +166,7 @@ export function DashboardView() {
                             <span className="font-semibold">Level {d.level.level} · {d.level.title}</span>
                             <span className="tabular-nums text-ink-soft">{d.level.intoLevel}/{d.level.levelSize} XP</span>
                         </div>
-                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700" style={{ width: `${d.level.progress}%` }} /></div>
+                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${d.level.progress}%` }} /></div>
                     </div>
                 </Link>
             </div>
@@ -192,11 +190,11 @@ export function DashboardView() {
                     ["Interviews", d.apps.interviews, "mic", `${d.interview.practicedCount} questions practiced`, "/interview"],
                     ["Offers", d.apps.offers, "trophy", d.apps.accepted ? `${d.apps.accepted} accepted` : "keep going", "/applications"],
                 ] as [string, number, IconName, string, string][]).map(([label, v, icon, sub, href]) => (
-                    <Link key={label} href={href} className="group flex items-center gap-4 p-5 transition hover:bg-surface-2/40">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent-ink transition group-hover:scale-105"><Icon name={icon} className="h-5 w-5" /></span>
+                    <Link key={label} href={href} className="group flex items-center gap-4 p-5 transition-colors hover:bg-surface-2/40">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent-ink transition-colors"><Icon name={icon} className="h-5 w-5" /></span>
                         <div className="min-w-0">
                             <p className="text-xs text-ink-soft">{label}</p>
-                            <p className="text-2xl font-bold leading-tight"><AnimatedNumber value={v} /></p>
+                            <p className="text-2xl font-semibold leading-tight"><AnimatedNumber value={v} /></p>
                             <p className="truncate text-[11px] text-ink-soft">{sub}</p>
                         </div>
                     </Link>
@@ -213,14 +211,14 @@ export function DashboardView() {
                         {time.suggestions.map((s) => {
                             const c = SECTION[s.color];
                             return (
-                                <li key={s.id} className="group flex items-center gap-3 rounded-xl border border-line bg-surface-2/40 p-3 transition hover:border-line-strong">
+                                <li key={s.id} className="group flex items-center gap-3 rounded-xl border border-line bg-surface-2/40 p-3 transition-colors hover:border-line-strong">
                                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${c.soft} ${c.ink}`}><Icon name={s.icon as IconName} className="h-4 w-4" /></span>
                                     <div className="min-w-0 flex-1">
                                         <p className="text-sm font-semibold">{s.title}</p>
                                         <p className="truncate text-xs text-ink-soft">{s.body}</p>
                                     </div>
                                     <Link href={s.href} className="btn btn-secondary btn-sm">{s.cta}</Link>
-                                    <button className="btn btn-ghost btn-icon opacity-50 transition group-hover:opacity-100" onClick={() => dispatch({ type: "suggestion/dismiss", id: s.id })} aria-label={`Dismiss: ${s.title}`}><Icon name="x" className="h-3.5 w-3.5" /></button>
+                                    <button className="btn btn-ghost btn-icon opacity-50 transition-colors group-hover:opacity-100" onClick={() => dispatch({ type: "suggestion/dismiss", id: s.id })} aria-label={`Dismiss: ${s.title}`}><Icon name="x" className="h-3.5 w-3.5" /></button>
                                 </li>
                             );
                         })}
@@ -228,7 +226,7 @@ export function DashboardView() {
                             const c = SECTION[s.color];
                             return (
                                 <li key={s.id} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/40 p-3">
-                                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sm font-bold ${c.soft} ${c.ink}`}>{s.step}</span>
+                                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sm font-semibold ${c.soft} ${c.ink}`}>{s.step}</span>
                                     <div className="min-w-0 flex-1">
                                         <p className="text-sm font-semibold">{s.title}</p>
                                         <p className="truncate text-xs text-ink-soft">{s.detail}</p>
@@ -243,7 +241,6 @@ export function DashboardView() {
 
                 {data.settings.showReflections ? (
                     <figure className="card relative flex flex-col overflow-hidden p-6">
-                        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent-2/15 blur-2xl" aria-hidden="true" />
                         <p className="flex items-center gap-2 text-xs font-semibold text-ink-soft"><Icon name="feather" className="h-3.5 w-3.5 text-accent-ink" /> Daily reflection</p>
                         <blockquote className="mt-3 text-lg font-semibold leading-snug">{time.reflection.kind === "quote" ? `“${time.reflection.text}”` : time.reflection.text}</blockquote>
                         <figcaption className="mt-2 text-xs text-ink-soft">{citation(time.reflection)}</figcaption>
@@ -285,7 +282,7 @@ export function DashboardView() {
                         </ProgressRing>
                         <div className="min-w-0">
                             <p className="text-xs text-ink-soft">{m.title}</p>
-                            <p className="text-xl font-bold">{m.big}</p>
+                            <p className="text-xl font-semibold">{m.big}</p>
                             <p className="truncate text-[11px] text-ink-soft">{m.sub}</p>
                         </div>
                     </Link>
@@ -325,7 +322,7 @@ export function DashboardView() {
                     <div id="achievements" className="grid grid-cols-5 gap-2 sm:grid-cols-7">
                         {d.badges.map((b) => (
                             <div key={b.id} title={`${b.title}: ${b.description}${b.unlocked ? "" : " (locked)"}`}
-                                className={`group grid aspect-square place-items-center rounded-xl transition duration-300 ${b.unlocked ? "bg-gradient-to-br from-accent to-accent-2 text-white shadow-[0_8px_20px_-10px_var(--accent)] hover:-translate-y-0.5" : "border border-dashed border-line-strong text-ink-soft/60"}`}>
+                                className={`group grid aspect-square place-items-center rounded-xl transition-colors ${b.unlocked ? "bg-accent text-on-accent" : "border border-dashed border-line-strong text-ink-soft/60"}`}>
                                 <Icon name={b.unlocked ? (b.icon as IconName) : "lock"} className="h-5 w-5" />
                                 <span className="sr-only">{b.title}: {b.unlocked ? "unlocked" : "locked"}</span>
                             </div>

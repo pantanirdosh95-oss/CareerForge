@@ -30,12 +30,12 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
         >
             {/* animated active indicator */}
             <span
-                className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full transition-all duration-300 ${active ? "opacity-100" : "scale-y-0 opacity-0"}`}
+                className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full transition-colors ${active ? "opacity-100" : "scale-y-0 opacity-0"}`}
                 style={{ background: c.hex }}
                 aria-hidden="true"
             />
-            <span className={`grid h-7 w-7 place-items-center rounded-md transition-all duration-200 ${active ? `${c.soft} ${c.ink}` : "group-hover:text-ink"}`}>
-                <Icon name={item.icon} className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+            <span className={`grid h-7 w-7 place-items-center rounded-md transition-colors ${active ? `${c.soft} ${c.ink}` : "group-hover:text-ink"}`}>
+                <Icon name={item.icon} className="h-4 w-4 transition-transform duration-200" />
             </span>
             {item.label}
         </Link>
@@ -71,13 +71,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 <Logo />
                 <ThemeToggle />
             </div>
-            <button onClick={() => { onNavigate?.(); openForge(); }} className="group flex items-center gap-3 rounded-lg border border-line bg-surface-2/60 px-3 py-2.5 text-left text-sm text-ink-soft transition hover:border-[var(--hud)]/50 hover:text-ink hover:shadow-[0_0_20px_-8px_var(--hud)]">
+            <button onClick={() => { onNavigate?.(); openForge(); }} className="group flex items-center gap-3 rounded-lg border border-line bg-surface-2/60 px-3 py-2.5 text-left text-sm text-ink-soft transition-colors hover:border-[var(--hud)]/50 hover:text-ink hover:">
                 <span className="relative grid h-6 w-6 place-items-center">
-                    <span className="absolute inset-0 rounded-full bg-[var(--hud)]/20 blur-sm transition group-hover:bg-[var(--hud)]/40" />
-                    <span className="relative h-2 w-2 rounded-full bg-[var(--hud)] shadow-[0_0_8px_var(--hud)]" />
+                    <span className="absolute inset-0 rounded-full bg-[var(--hud)]/20 blur-sm transition-colors group-hover:bg-[var(--hud)]/40" />
+                    <span className="relative h-2 w-2 rounded-full bg-[var(--hud)]" />
                 </span>
                 <span className="flex-1">Forger</span>
-                <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+                <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[11px]">Ctrl K</kbd>
             </button>
             <nav aria-label="Main" className="flex flex-col gap-0.5">
                 <p className="eyebrow mb-2 px-3">Workspace</p>
@@ -92,7 +92,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                             <p className="text-xs font-medium text-ink-soft">Career readiness</p>
                             <span className="text-sm font-semibold tabular-nums">{score}%</span>
                         </div>
-                        <ProgressBar value={score} label={data.profile ? `${data.profile.name.split(" ")[0]}'s readiness` : "Career readiness"} color="bg-gradient-to-r from-accent to-accent-2" size="sm" showValue={false} />
+                        <ProgressBar value={score} label={data.profile ? `${data.profile.name.split(" ")[0]}'s readiness` : "Career readiness"} color="bg-accent" size="sm" showValue={false} />
                     </div>
                     <XpMeter />
                 </Link>
@@ -138,7 +138,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {open && (
                 <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
                     <button className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} aria-label="Close navigation" />
-                    <div className="absolute inset-y-0 left-0 w-[min(85vw,300px)] overflow-y-auto border-r border-line bg-surface px-3 py-5 shadow-[var(--shadow-lift)] motion-safe:animate-[slide-in_0.3s_cubic-bezier(0.2,0.8,0.2,1)]">
+                    <div className="absolute inset-y-0 left-0 w-[min(85vw,300px)] overflow-y-auto border-r border-line bg-surface px-3 py-5 shadow-[var(--shadow-lift)] motion-safe:animate-[slide-in_0.3s_cubic-bezier(0.22,1,0.36,1)]">
                         <button className="btn btn-ghost btn-icon absolute right-3 top-5" onClick={() => setOpen(false)} aria-label="Close navigation">
                             <Icon name="x" className="h-4 w-4" />
                         </button>
@@ -157,7 +157,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 onClick={openForge}
                 aria-label="Open Forger (Ctrl K)"
                 title="Forger (Ctrl K)"
-                className="glass fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift),0_0_30px_-8px_var(--accent)] transition hover:scale-105"
+                className="glass fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift)] transition-colors"
             >
                 <span className="pulse-core absolute inset-0 rounded-full border border-accent/40" aria-hidden="true" />
                 <BrandMark className="h-7 w-7 text-ink" />

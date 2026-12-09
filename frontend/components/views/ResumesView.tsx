@@ -160,7 +160,7 @@ export function ResumesView() {
                             return (
                                 <li key={r.id} className="card flex flex-col p-5">
                                     <div className="flex items-start gap-3">
-                                        <span className="grid h-12 w-10 shrink-0 place-items-center rounded-lg border border-line bg-rose-soft text-[10px] font-bold uppercase" aria-hidden="true">
+                                        <span className="grid h-12 w-10 shrink-0 place-items-center rounded-lg border border-line bg-rose-soft text-[11px] font-semibold uppercase" aria-hidden="true">
                                             {r.fileName.split(".").pop()}
                                         </span>
                                         <div className="min-w-0 flex-1">

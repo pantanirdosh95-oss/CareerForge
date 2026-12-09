@@ -30,7 +30,7 @@ export function HBarChart({ data, title, unit = "" }: { data: BarDatum[]; title:
                                     className="absolute inset-y-0 left-0 rounded-r-full rounded-l-sm transition-[width] duration-700 ease-out group-hover:brightness-110"
                                     style={{ width: d.value ? `max(6px, ${(d.value / max) * 100}%)` : 0, background: d.color }}
                                 />
-                                <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-surface px-2 py-1 text-xs font-semibold opacity-0 shadow-[var(--shadow-sticker)] transition group-hover:opacity-100 group-focus-within:opacity-100">
+                                <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-surface px-2 py-1 text-xs font-semibold opacity-0 shadow-[var(--shadow-sticker)] transition-colors group-hover:opacity-100 group-focus-within:opacity-100">
                                     {d.label}: {d.value}{unit} · {pct}%
                                 </span>
                             </div>
@@ -70,7 +70,7 @@ export function ColumnChart({
             {showTable ? (
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="text-left text-xs uppercase text-ink-soft">
+                        <tr className="text-left text-xs text-ink-soft">
                             <th className="py-1 font-semibold">Week of</th>
                             <th className="py-1 text-right font-semibold">Actions</th>
                         </tr>
@@ -87,7 +87,7 @@ export function ColumnChart({
             ) : (
                 <div className="relative grid grid-cols-[1.75rem_1fr] gap-2">
                     {/* y axis labels */}
-                    <div className="relative h-40 text-right text-[10px] text-ink-soft" aria-hidden="true">
+                    <div className="relative h-40 text-right text-[11px] text-ink-soft" aria-hidden="true">
                         {ticks.map((t) => (
                             <span key={t} className="absolute right-0 -translate-y-1/2 tabular-nums" style={{ bottom: `calc(${(t / top) * 100}% - 0.5em)` }}>
                                 {t}
@@ -106,14 +106,14 @@ export function ColumnChart({
                                             className="w-full max-w-9 rounded-t-[4px] transition-[height] duration-700 ease-out group-hover:brightness-110"
                                             style={{ height: d.value ? `max(4px, ${(d.value / top) * 100}%)` : 0, background: color }}
                                         />
-                                        <span className="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-lg border border-line bg-surface px-2 py-1 text-xs font-semibold opacity-0 shadow-[var(--shadow-sticker)] transition group-hover:opacity-100 group-focus:opacity-100">
+                                        <span className="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-lg border border-line bg-surface px-2 py-1 text-xs font-semibold opacity-0 shadow-[var(--shadow-sticker)] transition-colors group-hover:opacity-100 group-focus:opacity-100">
                                             {d.label}: {d.value}
                                         </span>
                                     </div>
                                 ))}
                             </div>
                         </div>
-                        <div className="mt-1 flex gap-[6px] text-[10px] text-ink-soft" aria-hidden="true">
+                        <div className="mt-1 flex gap-[6px] text-[11px] text-ink-soft" aria-hidden="true">
                             {data.map((d, i) => (
                                 <span key={d.key} className="flex-1 truncate text-center">
                                     {i % 2 === data.length % 2 ? "" : formatLabel ? formatLabel(d.label) : d.label}

@@ -85,7 +85,7 @@ export function InterviewView() {
                             const checked = data.interviewChecklist.includes(c.id);
                             return (
                                 <li key={c.id}>
-                                    <label className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2 transition hover:bg-surface-2">
+                                    <label className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface-2">
                                         <input type="checkbox" className="peer sr-only" checked={checked} onChange={() => dispatch({ type: "interview/toggleChecklist", itemId: c.id })} />
                                         <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent ${checked ? "border-transparent bg-accent text-on-accent" : "border-line-strong"}`} aria-hidden="true">
                                             {checked && <Icon name="check" className="h-3.5 w-3.5" />}

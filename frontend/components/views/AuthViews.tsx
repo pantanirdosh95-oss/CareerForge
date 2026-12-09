@@ -40,10 +40,9 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
             </header>
             <main className="flex flex-1 items-center justify-center px-5 pb-16">
                 <div className="w-full max-w-md">
-                    <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
                     <div className="card relative p-7 sm:p-9 motion-safe:animate-rise">
                         <ExitButton />
-                        <h1 className="pr-10 text-2xl font-bold tracking-tight">{title}</h1>
+                        <h1 className="pr-10 text-2xl font-semibold tracking-tight">{title}</h1>
                         <p className="mt-1.5 text-sm text-ink-soft">{subtitle}</p>
                         <div className="mt-7">{children}</div>
                     </div>

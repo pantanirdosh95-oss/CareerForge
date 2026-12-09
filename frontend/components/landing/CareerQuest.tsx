@@ -163,13 +163,13 @@ export function CareerQuest() {
                 </div>
                 <div>
                     <p className="text-xs text-ink-soft">Level {completed} · {xp} XP</p>
-                    <p key={title} className="text-2xl font-bold tracking-tight" style={{ animation: "pop 0.4s ease-out both" }}>{title}</p>
+                    <p key={title} className="text-2xl font-semibold tracking-tight" style={{ animation: "pop 0.4s ease-out both" }}>{title}</p>
                     <div className="mt-3 space-y-1.5">
                         {STATS.map((st) => (
                             <div key={st} className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 text-[11px]">
                                 <span className="text-ink-soft">{st}</span>
                                 <span className="h-1.5 overflow-hidden rounded-full bg-surface-3">
-                                    <span className="block h-full rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700 ease-out" style={{ width: `${stats[st]}%` }} />
+                                    <span className="block h-full rounded-full bg-accent transition-[width] duration-700 ease-out" style={{ width: `${stats[st]}%` }} />
                                 </span>
                                 <span className="text-right font-semibold tabular-nums">{stats[st]}</span>
                             </div>
@@ -181,7 +181,7 @@ export function CareerQuest() {
             {/* level select */}
             <div className="relative mx-5 mt-4">
                 <div className="absolute left-5 right-5 top-5 h-0.5 rounded-full bg-surface-3" aria-hidden="true" />
-                <div className="absolute left-5 top-5 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700" style={{ width: `calc((100% - 2.5rem) * ${Math.min(1, completed / (LEVELS.length - 1))})` }} aria-hidden="true" />
+                <div className="absolute left-5 top-5 h-0.5 rounded-full bg-accent transition-[width] duration-700" style={{ width: `calc((100% - 2.5rem) * ${Math.min(1, completed / (LEVELS.length - 1))})` }} aria-hidden="true" />
                 <ol className="relative flex justify-between" aria-label="Levels">
                     {LEVELS.map((l, i) => {
                         const isDone = levelDone(i), open = unlocked(i), on = i === selected;
@@ -192,15 +192,15 @@ export function CareerQuest() {
                                     disabled={!open}
                                     aria-current={on ? "step" : undefined}
                                     aria-label={`Level ${i + 1}: ${l.name}${isDone ? " (complete)" : open ? "" : " (locked)"}`}
-                                    className={`relative grid h-10 w-10 place-items-center rounded-xl border transition-all duration-300 ${
-                                        isDone ? "border-transparent bg-gradient-to-br from-accent to-accent-2 text-white shadow-[0_6px_18px_-6px_var(--accent)]"
+                                    className={`relative grid h-10 w-10 place-items-center rounded-xl border transition-colors ${
+                                        isDone ? "border-transparent bg-accent text-on-accent"
                                             : open ? "border-accent bg-surface text-accent-ink" : "border-line bg-surface-2 text-ink-soft/50"
-                                    } ${on ? "scale-110 ring-4 ring-accent/20" : "hover:scale-105"} disabled:cursor-not-allowed`}
+                                    } ${on ? "scale-110 ring-4 ring-accent/20" : ""} disabled:cursor-not-allowed`}
                                 >
                                     <Icon name={open ? l.icon : "lock"} className="h-4 w-4" />
                                     {last?.level === i && last.perfect && <span className="absolute -right-1.5 -top-1.5 grid h-4 w-4 place-items-center rounded-full bg-[#ffd257] text-[9px] text-[#3a2a00]">★</span>}
                                 </button>
-                                <span className={`text-[10px] font-semibold ${on ? "text-ink" : "text-ink-soft"}`}>{l.name}</span>
+                                <span className={`text-[11px] font-semibold ${on ? "text-ink" : "text-ink-soft"}`}>{l.name}</span>
                             </li>
                         );
                     })}
@@ -217,10 +217,10 @@ export function CareerQuest() {
                         </div>
                         <div className="mt-3 flex items-center gap-3">
                             <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-surface-3" aria-hidden="true">
-                                <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-accent/30 via-accent/60 to-accent-2/40" />
-                                <div className="absolute inset-y-0 rounded-full bg-[#ffd257]/70 shadow-[0_0_12px_#ffd257]" style={{ left: `${ZONE.from * 100}%`, width: `${(ZONE.to - ZONE.from) * 100}%` }} />
+                                <div className="absolute inset-y-0 left-0 w-full bg-accent/40" />
+                                <div className="absolute inset-y-0 rounded-full bg-[#ffd257]/70" style={{ left: `${ZONE.from * 100}%`, width: `${(ZONE.to - ZONE.from) * 100}%` }} />
                                 <div ref={markerRef} className="absolute inset-y-[-2px] left-0 w-full will-change-transform" style={{ transform: "translateX(0%)" }}>
-                                    <span className="absolute inset-y-0 -left-[3px] w-1.5 rounded-full bg-ink shadow-[0_0_8px_var(--accent)] dark:bg-white dark:shadow-[0_0_10px_#fff]" />
+                                    <span className="absolute inset-y-0 -left-[3px] w-1.5 rounded-full bg-ink dark:bg-white dark:" />
                                 </div>
                             </div>
                             <button onClick={() => strike()} className="btn btn-primary btn-sm shrink-0" aria-label={`Strike to forge level ${selected + 1}, ${lv.name}`}>

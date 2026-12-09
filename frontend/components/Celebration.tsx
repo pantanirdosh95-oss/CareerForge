@@ -40,7 +40,7 @@ function Badge({ children }: { children: ReactNode }) {
                         }} />
                 );
             })}
-            <div className="celebrate-badge relative grid h-24 w-24 place-items-center rounded-[28px] bg-gradient-to-br from-accent to-accent-2 text-white shadow-[0_18px_40px_-12px_var(--accent),inset_0_1px_0_rgb(255_255_255/0.4)]">
+            <div className="celebrate-badge relative grid h-24 w-24 place-items-center rounded-[28px] bg-accent text-on-accent shadow-[0_18px_40px_-12px_var(--accent),inset_0_1px_0_rgb(255_255_255/0.4)]">
                 <div className="absolute inset-[3px] rounded-[25px] border border-white/25" aria-hidden="true" />
                 {children}
             </div>
@@ -69,13 +69,13 @@ export function Celebration() {
         return (
             <Modal open bare onClose={close} title="Level up" size="sm">
                 <div className="px-7 pb-7 pt-8 text-center">
-                    <Badge><span className="text-4xl font-bold tabular-nums">{lv.level}</span></Badge>
+                    <Badge><span className="text-4xl font-semibold tabular-nums">{lv.level}</span></Badge>
                     <p className="eyebrow mt-2">Level up</p>
-                    <h3 className="mt-1 text-3xl font-bold tracking-tight">You&apos;re now a <span className="text-gradient">{lv.title}</span></h3>
+                    <h3 className="mt-1 text-3xl font-semibold tracking-tight">You&apos;re now a <span className="text-gradient">{lv.title}</span></h3>
                     <p className="mt-2 text-sm text-ink-soft">{lv.xp} XP earned through real progress: applications, resumes, skills, projects and practice.</p>
                     <div className="mt-5 text-left">
                         <div className="mb-1 flex justify-between text-xs text-ink-soft"><span>Next level</span><span className="tabular-nums">{lv.intoLevel} / {lv.levelSize} XP</span></div>
-                        <div className="h-2 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2" style={{ width: `${lv.progress}%` }} /></div>
+                        <div className="h-2 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-accent" style={{ width: `${lv.progress}%` }} /></div>
                     </div>
                     <button className="btn btn-primary mt-6 w-full" onClick={close} autoFocus>Continue</button>
                 </div>
@@ -93,14 +93,14 @@ export function Celebration() {
             <div className="px-7 pb-7 pt-8 text-center">
                 <Badge><Icon name={main.icon as IconName} className="h-10 w-10" strokeWidth={1.8} /></Badge>
                 <p className="eyebrow mt-2">{fresh.length > 1 ? `${fresh.length} milestones unlocked` : "Milestone unlocked"}</p>
-                <h3 className="mt-1 text-3xl font-bold tracking-tight">{main.title}</h3>
+                <h3 className="mt-1 text-3xl font-semibold tracking-tight">{main.title}</h3>
                 <p className="mt-2 text-ink-soft">{main.description}</p>
 
                 {fresh.length > 1 && (
                     <ul className="mt-4 space-y-2 text-left">
                         {fresh.slice(1).map((a) => (
                             <li key={a.id} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/60 px-3 py-2">
-                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-white"><Icon name={a.icon as IconName} className="h-4 w-4" /></span>
+                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent text-on-accent"><Icon name={a.icon as IconName} className="h-4 w-4" /></span>
                                 <span className="min-w-0"><span className="block text-sm font-semibold">{a.title}</span><span className="block truncate text-xs text-ink-soft">{a.description}</span></span>
                             </li>
                         ))}
@@ -112,7 +112,7 @@ export function Celebration() {
                     <span className="chip">{unlockedCount} of {all.length} milestones</span>
                 </div>
                 <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden="true">
-                    <div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700" style={{ width: `${(unlockedCount / all.length) * 100}%` }} />
+                    <div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${(unlockedCount / all.length) * 100}%` }} />
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-2">

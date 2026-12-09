@@ -60,7 +60,7 @@ export function ProfileView() {
 
             <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                 <div className="flex-1">
-                    <ProgressBar value={completeness} label="Profile completeness" color="bg-gradient-to-r from-accent to-accent-2" />
+                    <ProgressBar value={completeness} label="Profile completeness" color="bg-accent" />
                 </div>
                 <p className="text-xs text-ink-soft sm:max-w-xs">Counts name, university, major, graduation date, target role and at least one interest.</p>
             </div>
