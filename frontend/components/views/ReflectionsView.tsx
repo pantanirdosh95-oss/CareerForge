@@ -29,7 +29,6 @@ export function ReflectionsView() {
 
             <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
                 <figure className="card relative overflow-hidden p-8 sm:p-10">
-                    <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
                     <p className="eyebrow mb-4">{selected ? THEME_LABELS[active.theme] : "Today's reflection"}</p>
                     <blockquote key={active.id} className="text-2xl leading-snug sm:text-3xl motion-safe:animate-rise">
                         {active.kind === "quote" ? `“${active.text}”` : active.text}
@@ -97,7 +96,7 @@ function Journal({ reflection }: { reflection: Reflection }) {
                         <li key={n.id} className="group rounded-lg bg-surface-2/60 p-3 text-sm">
                             <div className="mb-1 flex items-center justify-between text-[11px] text-ink-soft">
                                 {formatDate(n.at, { month: "short", day: "numeric", year: "numeric" })}
-                                <button className="opacity-0 transition group-hover:opacity-100 focus:opacity-100 hover:text-danger" onClick={() => confirm.ask({ title: "Delete entry?", message: "This journal entry will be permanently removed.", onConfirm: () => dispatch({ type: "reflection/deleteNote", id: n.id }) })} aria-label="Delete entry">
+                                <button className="opacity-0 transition-colors group-hover:opacity-100 focus:opacity-100 hover:text-danger" onClick={() => confirm.ask({ title: "Delete entry?", message: "This journal entry will be permanently removed.", onConfirm: () => dispatch({ type: "reflection/deleteNote", id: n.id }) })} aria-label="Delete entry">
                                     <Icon name="trash" className="h-3.5 w-3.5" />
                                 </button>
                             </div>

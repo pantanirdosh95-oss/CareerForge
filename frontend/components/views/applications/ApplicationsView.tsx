@@ -261,7 +261,7 @@ function RowActions({ app, onEdit, onDelete }: Pick<Actions, "onEdit" | "onDelet
 
 function CompanyAvatar({ app }: { app: Application }) {
     return (
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line font-display text-lg font-semibold text-white" style={{ background: STATUS_META[app.status].hex }} aria-hidden="true">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line font-display text-lg font-semibold text-on-accent" style={{ background: STATUS_META[app.status].hex }} aria-hidden="true">
             {app.company.charAt(0).toUpperCase()}
         </span>
     );
@@ -305,7 +305,7 @@ function ListView({ apps, ...a }: { apps: Application[] } & Actions) {
     return (
         <div className="card overflow-x-auto">
             <table className="w-full min-w-[720px] text-sm">
-                <thead className="border-b-2 border-line bg-sky-soft text-left text-xs uppercase tracking-wide">
+                <thead className="border-b-2 border-line bg-sky-soft text-left text-xs">
                     <tr>
                         <th className="px-4 py-3">Company & role</th>
                         <th className="px-4 py-3">Status</th>
@@ -357,7 +357,7 @@ function TimelineView({ apps, ...a }: { apps: Application[] } & Actions) {
                     <ol className="relative ml-3 space-y-4 border-l-2 border-dotted border-line pl-6">
                         {list.map(({ app, ts }) => (
                             <li key={app.id} className="relative">
-                                <span className="absolute -left-[35px] top-2 grid h-5 w-5 place-items-center rounded-full border border-line text-[10px] text-white" style={{ background: STATUS_META[app.status].hex }} aria-hidden="true">
+                                <span className="absolute -left-[35px] top-2 grid h-5 w-5 place-items-center rounded-full border border-line text-[11px] text-on-accent" style={{ background: STATUS_META[app.status].hex }} aria-hidden="true">
                                     {STATUS_META[app.status].symbol}
                                 </span>
                                 <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3 sm:flex-row sm:items-center">
@@ -402,7 +402,7 @@ function KanbanView({ apps, ...a }: { apps: Application[] } & Actions) {
                                 setDragId(null);
                                 setOver(null);
                             }}
-                            className={`flex w-64 shrink-0 flex-col rounded-2xl border border-line p-3 transition ${over === status ? "scale-[1.02] bg-gold-soft" : "bg-surface/60"}`}
+                            className={`flex w-64 shrink-0 flex-col rounded-2xl border border-line p-3 transition-colors ${over === status ? "border-accent bg-gold-soft" : "bg-surface/60"}`}
                         >
                             <header className="mb-3 flex items-center justify-between">
                                 <span className="flex items-center gap-2 font-semibold">

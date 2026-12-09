@@ -31,7 +31,7 @@ export function AccountCard({ onNavigate }: { onNavigate?: () => void }) {
 
     return (
         <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-sm font-bold text-white" aria-hidden="true">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent" aria-hidden="true">
                 {user.name.charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0 flex-1">

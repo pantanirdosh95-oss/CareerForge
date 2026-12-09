@@ -43,7 +43,7 @@ function HeroGreeting() {
     const name = ready ? data.profile?.name.split(" ")[0] : undefined;
     return (
         <p className="glass mb-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-4 py-1.5 text-sm" style={{ animation: "rise 0.6s ease-out both" }}>
-            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             <span className="font-semibold">{greetingFor(now)}{name ? `, ${name}` : ""}</span>
             <span className="text-ink-soft">· {longDate(now)} · <time dateTime={new Date(now).toISOString()}>{clockTime(now)}</time></span>
         </p>
@@ -54,7 +54,7 @@ function SectionHead({ eyebrow, title, accent, text, center = false }: { eyebrow
     return (
         <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
             <p className="eyebrow mb-3" data-reveal>{eyebrow}</p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                 <RevealWords text={title} /> {accent && <RevealWords text={accent} className="text-gradient" delay={title.split(" ").length} />}
             </h2>
             {text && <p className="mt-4 text-lg leading-relaxed text-ink-soft" data-reveal>{text}</p>}
@@ -64,10 +64,10 @@ function SectionHead({ eyebrow, title, accent, text, center = false }: { eyebrow
 
 function DemoDashboard() {
     const bars = [
-        { label: "Applied", v: 9, c: "#60a5fa" },
-        { label: "Under Review", v: 4, c: "#a78bfa" },
-        { label: "Interview", v: 2, c: "#fb923c" },
-        { label: "Offer", v: 1, c: "#34d399" },
+        { label: "Applied", v: 9, c: "#7a8296" },
+        { label: "Under Review", v: 4, c: "#a3a9b8" },
+        { label: "Interview", v: 2, c: "#ffc93c" },
+        { label: "Offer", v: 1, c: "#4cc38a" },
     ];
     return (
         <div className="rounded-2xl">
@@ -77,14 +77,14 @@ function DemoDashboard() {
                 <p className="mt-1 text-lg font-semibold">Good evening, Alex</p>
                 <div className="mt-4 grid grid-cols-3 gap-2">
                     {[["Readiness", "62%"], ["Submitted", "16"], ["Interviews", "2"]].map(([k, v]) => (
-                        <div key={k} className="rounded-lg bg-surface-2 px-3 py-2"><p className="text-[10px] text-ink-soft">{k}</p><p className="text-lg font-semibold">{v}</p></div>
+                        <div key={k} className="rounded-lg bg-surface-2 px-3 py-2"><p className="text-[11px] text-ink-soft">{k}</p><p className="text-lg font-semibold">{v}</p></div>
                     ))}
                 </div>
                 <div className="mt-4 space-y-2">
                     {bars.map((b, i) => (
                         <div key={b.label} className="grid grid-cols-[5.5rem_1fr_1.5rem] items-center gap-2 text-xs">
                             <span className="text-ink-soft">{b.label}</span>
-                            <span className="h-2 overflow-hidden rounded-full bg-surface-3"><span className="block h-full rounded-full" style={{ width: `${(b.v / 9) * 100}%`, background: b.c, animation: `grow 1s cubic-bezier(0.2,0.8,0.2,1) ${0.2 + i * 0.12}s both` }} /></span>
+                            <span className="h-2 overflow-hidden rounded-full bg-surface-3"><span className="block h-full rounded-full" style={{ width: `${(b.v / 9) * 100}%`, background: b.c, animation: `grow 1s cubic-bezier(0.22,1,0.36,1) ${0.2 + i * 0.12}s both` }} /></span>
                             <span className="text-right tabular-nums">{b.v}</span>
                         </div>
                     ))}
@@ -155,7 +155,7 @@ function ResumeDemo() {
                                     <circle cx="36" cy="36" r={r} fill="none" stroke="var(--color-surface-3)" strokeWidth="6" />
                                     <circle cx="36" cy="36" r={r} fill="none" stroke="var(--color-accent)" strokeWidth="6" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - result.match / 100)} style={{ transition: "stroke-dashoffset 0.6s ease" }} />
                                 </svg>
-                                <span className="absolute text-lg font-bold tabular-nums">{result.match}%</span>
+                                <span className="absolute text-lg font-semibold tabular-nums">{result.match}%</span>
                             </div>
                             <div className="text-sm">
                                 <p className="font-semibold">Keyword match</p>
@@ -172,7 +172,7 @@ function ResumeDemo() {
                                 <div className="flex flex-wrap gap-1">{result.missing.length ? result.missing.map((k) => <span key={k} className="chip text-rose-ink">{k}</span>) : <span className="text-ink-soft">Nothing missing</span>}</div>
                             </div>
                         </div>
-                        <p className="mt-4 text-[10px] text-ink-soft">Estimates from keyword and format rules, not any employer&apos;s actual scoring.</p>
+                        <p className="mt-4 text-[11px] text-ink-soft">Estimates from keyword and format rules, not any employer&apos;s actual scoring.</p>
                     </>
                 ) : (
                     <p className="text-sm text-ink-soft">Add a job description with recognizable skills to see results.</p>
@@ -226,17 +226,16 @@ function WisdomSection() {
     return (
         <section id="reflection" className="relative overflow-hidden border-y border-line py-28">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-                <div className="absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-accent/15 via-accent-2/10 to-transparent blur-3xl" />
                 {Array.from({ length: 18 }, (_, i) => (
                     <span key={i} className="ember absolute bottom-0 h-1 w-1 rounded-full bg-accent" style={{ left: `${5 + ((i * 53) % 90)}%`, animationDelay: `${(i * 0.7) % 6}s`, animationDuration: `${6 + (i % 5)}s` }} />
                 ))}
             </div>
             <div className="relative mx-auto max-w-4xl px-5 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent-ink shadow-[0_0_40px_-10px_var(--accent)]"><Icon name="feather" className="h-6 w-6" /></span>
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent-ink"><Icon name="feather" className="h-6 w-6" /></span>
                 <p className="eyebrow mt-6">Timeless wisdom for the search</p>
                 <div className="min-h-[14rem]">
                     {r && (
-                        <figure key={r.id} style={{ animation: "rise 0.7s cubic-bezier(0.2,0.8,0.2,1) both" }}>
+                        <figure key={r.id} style={{ animation: "rise 0.7s cubic-bezier(0.22,1,0.36,1) both" }}>
                             <blockquote className="mt-6 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
                                 <span className="text-gradient">“</span><RevealWords text={r.text} /><span className="text-gradient">”</span>
                             </blockquote>
@@ -279,7 +278,7 @@ function ForgerLauncher() {
                 onClick={() => setOpen((o) => !o)}
                 aria-expanded={open}
                 aria-label={open ? "Close Forger" : "Open Forger, AI mentor (incoming)"}
-                className="glass relative grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift),0_0_30px_-8px_var(--accent)] transition hover:scale-105"
+                className="glass relative grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-lift)] transition-colors"
             >
                 <span className="pulse-core absolute inset-0 rounded-full border border-accent/40" aria-hidden="true" />
                 <BrandMark className="h-7 w-7 text-ink" />
@@ -296,11 +295,11 @@ export function LandingView() {
                 <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Primary">
                     <Logo />
                     <div className="hidden items-center gap-6 text-sm text-ink-soft md:flex">
-                        <a href="#how" className="transition hover:text-ink">How it works</a>
-                        <a href="#features" className="transition hover:text-ink">Features</a>
-                        <a href="#global" className="transition hover:text-ink">Worldwide</a>
-                        <a href="#forger" className="transition hover:text-ink">Forger</a>
-                        <a href="#faq" className="transition hover:text-ink">FAQ</a>
+                        <a href="#how" className="transition-colors hover:text-ink">How it works</a>
+                        <a href="#features" className="transition-colors hover:text-ink">Features</a>
+                        <a href="#global" className="transition-colors hover:text-ink">Worldwide</a>
+                        <a href="#forger" className="transition-colors hover:text-ink">Forger</a>
+                        <a href="#faq" className="transition-colors hover:text-ink">FAQ</a>
                     </div>
                     <div className="flex items-center gap-1">
                         <ThemeToggle />
@@ -315,7 +314,7 @@ export function LandingView() {
                 <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-24 pt-16 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
                     <div>
                         <HeroGreeting />
-                        <h1 className="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+                        <h1 className="text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
                             <RevealWords intro text="Come in as stone." />
                             <span className="block"><RevealWords intro text="Leave as a sword." className="text-gradient" delay={4} /></span>
                         </h1>
@@ -343,13 +342,13 @@ export function LandingView() {
                     <div className="mx-auto max-w-6xl px-5">
                         <SectionHead eyebrow="How it works" title="Four steps from" accent="uncertain to hired." center />
                         <ol className="relative mt-14 grid gap-8 md:grid-cols-4">
-                            <div className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent md:block" aria-hidden="true" />
+                            <div className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-line md:block" aria-hidden="true" />
                             {STEPS.map((s, i) => (
                                 <li key={s.title} className="relative text-center" data-reveal>
                                     <div className="mx-auto w-fit">
-                                        <span className="glass relative grid h-14 w-14 place-items-center rounded-2xl text-accent-ink shadow-[0_10px_30px_-12px_var(--accent)]">
+                                        <span className="glass relative grid h-14 w-14 place-items-center rounded-2xl text-accent-ink">
                                             <Icon name={s.icon} className="h-6 w-6" />
-                                            <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-bold text-on-accent">{i + 1}</span>
+                                            <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-semibold text-on-accent">{i + 1}</span>
                                         </span>
                                     </div>
                                     <h3 className="mt-5 font-semibold">{s.title}</h3>
@@ -397,11 +396,10 @@ export function LandingView() {
 
                 {/* Mission */}
                 <section id="mission" className="relative overflow-hidden border-y border-line bg-surface/40 py-24">
-                    <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
                     <div className="relative mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.1fr_1fr] lg:items-center">
                         <div>
                             <p className="eyebrow mb-3">What we stand for</p>
-                            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+                            <h2 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
                                 <RevealWords text="Talent is everywhere." /> <RevealWords text="Opportunity should be too." className="text-gradient" delay={3} />
                             </h2>
                             <p className="mt-6 text-lg leading-relaxed text-ink-soft" data-reveal>
@@ -459,7 +457,7 @@ export function LandingView() {
                     <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2 lg:items-center">
                         <div>
                             <span className="chip mb-4 border-gold/50 text-gold-ink">Incoming</span>
-                            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl"><RevealWords text="Meet" /> <RevealWords text="Forger," className="text-gradient" delay={1} /> <RevealWords text="your AI career mentor." delay={2} /></h2>
+                            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl"><RevealWords text="Meet" /> <RevealWords text="Forger," className="text-gradient" delay={1} /> <RevealWords text="your AI career mentor." delay={2} /></h2>
                             <p className="mt-4 text-lg leading-relaxed text-ink-soft">Forger will work from your real profile, resumes and applications: explaining gaps, suggesting projects, preparing you for specific interviews and keeping you accountable.</p>
                             <ul className="mt-6 space-y-3 text-sm">
                                 {["Remembers your goals so you never repeat yourself", "Never invents jobs, qualifications or outcomes", "Asks before taking any action on your behalf"].map((t) => (
@@ -472,7 +470,7 @@ export function LandingView() {
                             <div className="card w-full max-w-md space-y-3 p-6" aria-label="Concept preview of a Forger conversation, not a working feature">
                                 <div className="flex items-center justify-between border-b border-line pb-3">
                                     <p className="flex items-center gap-2 text-sm font-semibold"><BrandMark className="h-6 w-6 text-ink" /> Forger</p>
-                                    <span className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">Concept preview</span>
+                                    <span className="text-[11px] text-ink-soft">Concept preview</span>
                                 </div>
                                 <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-accent/20 px-4 py-2.5 text-sm">What should I focus on this week?</div>
                                 <div className="max-w-[90%] rounded-2xl rounded-bl-md bg-surface-2 px-4 py-3 text-sm leading-relaxed">
@@ -504,10 +502,9 @@ export function LandingView() {
                 {/* CTA */}
                 <section className="mx-auto max-w-6xl px-5 pb-24">
                     <div className="rounded-3xl">
-                        <div className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-surface to-surface-2 p-10 text-center sm:p-16">
-                            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
+                        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-10 text-center sm:p-16">
                             <BrandMark className="relative mx-auto h-16 w-16 text-ink" />
-                            <h2 className="relative mt-6 text-3xl font-bold tracking-tight sm:text-5xl"><RevealWords text="Every great career is" /> <RevealWords text="forged, not found." className="text-gradient" delay={4} /></h2>
+                            <h2 className="relative mt-6 text-3xl font-semibold tracking-tight sm:text-5xl"><RevealWords text="Every great career is" /> <RevealWords text="forged, not found." className="text-gradient" delay={4} /></h2>
                             <p className="relative mx-auto mt-4 max-w-lg text-ink-soft">Five minutes of onboarding gives you a personal roadmap and a clear first move.</p>
                             <div className="relative mt-8 flex justify-center"><PrimaryCta /></div>
                         </div>

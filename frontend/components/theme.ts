@@ -46,4 +46,18 @@ export const STATUS_META: Record<ApplicationStatus, { hex: string; soft: string;
     Offer: { hex: "#34d399", soft: "bg-green-500/15", text: "text-green-800 dark:text-green-300", symbol: "★", hint: "Offer received" },
     Accepted: { hex: "#2dd4bf", soft: "bg-teal-500/15", text: "text-teal-800 dark:text-teal-300", symbol: "✓", hint: "You accepted the offer" },
     Rejected: { hex: "#f87171", soft: "bg-red-500/15", text: "text-red-800 dark:text-red-300", symbol: "✕", hint: "Not moving forward" },
+};/**
+ * Status identity. The pipeline reads as neutral steps of the ink ramp until something
+ * matters: Interview carries the gold accent, Offer/Accepted are positive, Rejected negative.
+ * Every status ALWAYS shows its label and symbol too, so nothing relies on color alone.
+ */
+export const STATUS_META: Record<ApplicationStatus, { hex: string; soft: string; text: string; symbol: string; hint: string }> = {
+    Draft: { hex: "#5c6475", soft: "bg-surface-2", text: "text-ink-soft", symbol: "✎", hint: "Saved, not sent yet" },
+    Applied: { hex: "#7a8296", soft: "bg-surface-2", text: "text-ink", symbol: "→", hint: "Application sent" },
+    Pending: { hex: "#8f97a8", soft: "bg-surface-2", text: "text-ink", symbol: "◷", hint: "Waiting to hear back" },
+    "Under Review": { hex: "#a3a9b8", soft: "bg-surface-2", text: "text-ink", symbol: "◎", hint: "Being reviewed / screened" },
+    Interview: { hex: "#ffc93c", soft: "bg-accent/15", text: "text-accent-ink", symbol: "●", hint: "Interview scheduled or done" },
+    Offer: { hex: "#4cc38a", soft: "bg-emerald-soft", text: "text-emerald-ink", symbol: "★", hint: "Offer received" },
+    Accepted: { hex: "#2f9e6e", soft: "bg-emerald-soft", text: "text-emerald-ink", symbol: "✓", hint: "You accepted the offer" },
+    Rejected: { hex: "#e5484d", soft: "bg-danger/10", text: "text-danger", symbol: "✕", hint: "Not moving forward" },
 };

@@ -27,7 +27,7 @@ export function ProgressBar({
                 aria-valuemax={100}
                 className={`overflow-hidden rounded-full bg-surface-3 ${size === "sm" ? "h-1.5" : "h-2.5"}`}
             >
-                <div className={`h-full rounded-full ${color} transition-[width] duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)]`} style={{ width: `${v}%` }} />
+                <div className={`h-full rounded-full ${color} transition-[width] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]`} style={{ width: `${v}%` }} />
             </div>
         </div>
     );
@@ -53,7 +53,7 @@ export function ProgressRing({
                 <circle
                     cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round"
                     strokeDasharray={c} strokeDashoffset={c * (1 - v / 100)}
-                    style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(0.2,0.8,0.2,1)", filter: `drop-shadow(0 0 6px ${color})` }}
+                    style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(0.22,1,0.36,1)" }}
                 />
             </svg>
             <div className="absolute inset-0 grid place-items-center text-center">{children}</div>

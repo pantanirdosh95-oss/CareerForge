@@ -118,7 +118,7 @@ export function ActivityView() {
                     <div className="space-y-6">
                         {groups.map(([day, list]) => (
                             <div key={day}>
-                                <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink-soft">{formatDate(list[0].at, { weekday: "long", month: "short", day: "numeric" })}</h3>
+                                <h3 className="mb-2 text-xs font-semibold text-ink-soft">{formatDate(list[0].at, { weekday: "long", month: "short", day: "numeric" })}</h3>
                                 <ol className="relative space-y-3 border-l-2 border-dashed border-line pl-6">
                                     {list.map((a) => (
                                         <li key={a.id} className="relative flex items-center gap-3 text-sm">

@@ -135,7 +135,7 @@ export function CommandConsole() {
     return (
         <div className="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-label="Forger command console">
             <button className="absolute inset-0 bg-black/25 motion-safe:animate-[rise_0.2s_ease-out]" onClick={() => setOpen(false)} aria-label="Close Forger" />
-            <aside className="modal-surface absolute bottom-3 right-3 top-3 flex w-[min(440px,calc(100vw-1.5rem))] flex-col overflow-hidden motion-safe:animate-[panel-in_0.35s_cubic-bezier(0.2,0.8,0.2,1)]">
+            <aside className="modal-surface absolute bottom-3 right-3 top-3 flex w-[min(440px,calc(100vw-1.5rem))] flex-col overflow-hidden motion-safe:animate-[panel-in_0.35s_cubic-bezier(0.22,1,0.36,1)]">
                 {/* header */}
                 <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
                     <div className="flex items-center gap-3">
@@ -162,10 +162,10 @@ export function CommandConsole() {
                             <ul className="mt-5 space-y-1.5">
                                 {SUGGESTIONS.map((s) => (
                                     <li key={s.text}>
-                                        <button onClick={() => submit(s.text)} className="group flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2/50 px-3 py-2.5 text-left text-sm transition hover:border-accent/40 hover:bg-accent/5">
+                                        <button onClick={() => submit(s.text)} className="group flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2/50 px-3 py-2.5 text-left text-sm transition-colors hover:border-accent/40 hover:bg-accent/5">
                                             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-ink"><Icon name={s.icon} className="h-4 w-4" /></span>
                                             <span className="flex-1">{s.text}</span>
-                                            <Icon name="arrowRight" className="h-4 w-4 text-ink-soft opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                                            <Icon name="arrowRight" className="h-4 w-4 text-ink-soft opacity-0 transition-colors group-hover:translate-x-0.5 group-hover:opacity-100" />
                                         </button>
                                     </li>
                                 ))}
@@ -174,7 +174,7 @@ export function CommandConsole() {
                     ) : (
                         log.map((e, i) =>
                             e.role === "you" ? (
-                                <p key={e.id} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-accent to-accent-2 px-4 py-2.5 text-sm text-white shadow-[0_8px_20px_-12px_var(--accent)]">{e.text}</p>
+                                <p key={e.id} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-sm text-on-accent">{e.text}</p>
                             ) : (
                                 <ForgeReply key={e.id} entry={e} latest={i === log.length - 1} onNavigate={() => setOpen(false)} />
                             )
@@ -184,7 +184,7 @@ export function CommandConsole() {
 
                 {/* composer */}
                 <form className="border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); submit(input); }}>
-                    <div className="flex items-center gap-1 rounded-2xl border border-line-strong bg-surface-2/60 py-1 pl-4 pr-1 transition focus-within:border-accent/60 focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_15%,transparent)]">
+                    <div className="flex items-center gap-1 rounded-2xl border border-line-strong bg-surface-2/60 py-1 pl-4 pr-1 transition-colors focus-within:border-accent/60 focus-within:">
                         <label className="sr-only" htmlFor="forge-input">Command</label>
                         <input
                             id="forge-input"
@@ -196,14 +196,14 @@ export function CommandConsole() {
                             autoComplete="off"
                             className="no-focus-ring min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-ink-soft/70"
                         />
-                        <button type="button" onClick={listen} className={`btn btn-icon ${listening ? "btn-primary animate-pulse" : "btn-ghost"}`} aria-label={listening ? "Stop listening" : "Speak a command"} aria-pressed={listening}>
+                        <button type="button" onClick={listen} className={`btn btn-icon ${listening ? "btn-primary" : "btn-ghost"}`} aria-label={listening ? "Stop listening" : "Speak a command"} aria-pressed={listening}>
                             <Icon name="mic" className="h-4 w-4" />
                         </button>
                         <button type="submit" className="btn btn-primary btn-icon" disabled={!input.trim()} aria-label="Send">
                             <Icon name="send" className="h-4 w-4" />
                         </button>
                     </div>
-                    <p className="mt-2 px-1 text-[10px] text-ink-soft">Preview: Forger understands set commands about your data. The AI mentor is incoming. Ctrl K to open anywhere.</p>
+                    <p className="mt-2 px-1 text-[11px] text-ink-soft">Preview: Forger understands set commands about your data. The AI mentor is incoming. Ctrl K to open anywhere.</p>
                 </form>
             </aside>
         </div>

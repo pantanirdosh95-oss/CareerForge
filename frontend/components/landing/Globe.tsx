@@ -127,7 +127,7 @@ export function Globe() {
 
             // atmosphere halo
             const halo = ctx.createRadialGradient(C, C, R * 0.92, C, C, R * 1.2);
-            halo.addColorStop(0, accent + "55");
+            halo.addColorStop(0, accent + "1f");
             halo.addColorStop(1, accent + "00");
             ctx.fillStyle = halo;
             ctx.beginPath(); ctx.arc(C, C, R * 1.2, 0, Math.PI * 2); ctx.fill();
@@ -305,8 +305,8 @@ export function Globe() {
                         </button>
                     ))}
                 </div>
-                <div key={selected.id} className="card mt-5 p-6" style={{ animation: "rise 0.45s cubic-bezier(0.2,0.8,0.2,1) both" }} aria-live="polite">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">A student in {selected.city}, {selected.country} asks</p>
+                <div key={selected.id} className="card mt-5 p-6" style={{ animation: "rise 0.45s cubic-bezier(0.22,1,0.36,1) both" }} aria-live="polite">
+                    <p className="text-xs font-semibold text-ink-soft">A student in {selected.city}, {selected.country} asks</p>
                     <p className="mt-3 text-xl font-semibold leading-snug">“{selected.question}”</p>
                     <div className="mt-5 flex gap-3 border-t border-line pt-5">
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-ink"><Icon name={selected.icon} className="h-5 w-5" /></span>

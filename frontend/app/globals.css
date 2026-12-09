@@ -4,9 +4,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------
-   CareerForge design tokens: golden-hour sunset (twilight violet, amber, coral).
-   Every color is a CSS variable so light and dark mode swap in one place.
-   Section identities: -soft = tinted background, -ink = readable text on it.
+   CareerForge design tokens: ink navy + pineapple gold.
+   One neutral ramp tinted toward navy, one accent (gold) used rarely.
+   Section colors are no longer a rainbow: decorative sections share the
+   neutral raised surface; emerald = positive, amber = caution, rose = negative.
 ------------------------------------------------------------------- */
 @theme inline {
     --color-canvas: var(--canvas);
@@ -17,6 +18,7 @@
     --color-line-strong: var(--line-strong);
     --color-ink: var(--ink);
     --color-ink-soft: var(--ink-soft);
+    --color-ink-muted: var(--ink-muted);
     --color-accent: var(--accent);
     --color-accent-2: var(--accent-2);
     --color-on-accent: var(--on-accent);
@@ -47,158 +49,114 @@
     --color-gold-soft: var(--gold-soft);
     --color-gold-ink: var(--gold-ink);
 
-    --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-    --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-        --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
     --shadow-sticker: var(--shadow-1);
     --shadow-lift: var(--shadow-2);
 
-    --animate-float: float 7s ease-in-out infinite;
-    --animate-pop: pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-    --animate-rise: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    --animate-wiggle: wiggle 0.6s ease-in-out;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --animate-pop: pop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-rise: rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     --animate-shimmer: shimmer 1.6s linear infinite;
 }
 
 /* Light mode */
 :root {
     color-scheme: light;
-    --canvas: #fff8f1;
+    --canvas: #f5f7fa;
     --surface: #ffffff;
-    --surface-2: #fdf1e7;
-    --surface-3: #f6e3d3;
-    --line: rgb(74 38 18 / 0.10);
-    --line-strong: rgb(74 38 18 / 0.18);
-    --ink: #2a1610;
-    --ink-soft: #6b5048;
-    --accent: #ee7a1e;
-    --accent-2: #e0446a;
-    --accent-ink: #a3410b;
-    --on-accent: #ffffff;
-    --btn-ink: #8a3608;
-    --success: #0f8a5f;
+    --surface-2: #eceff4;
+    --surface-3: #e1e5ec;
+    --line: rgb(17 24 39 / 0.08);
+    --line-strong: rgb(17 24 39 / 0.14);
+    --ink: #111827;
+    --ink-soft: #4b5565;
+    --ink-muted: #6b7487;
+    --accent: #ffc93c;
+    --accent-2: #f2b81f;
+    --accent-ink: #855d00;
+    --on-accent: #111827;
+    --success: #16a34a;
     --warning: #b45309;
-    --danger: #c43c3c;
+    --danger: #dc2626;
 
-    --sunset: #ee7a1e;
-    --sky: #d99a06;
-    --rose: #e0446a;
-    --emerald: #8b5cf6;
-    --amber: #d97706;
-    --teal: #c026d3;
-    --gold: #e8902f;
-    --sunset-ink: #a3410b;
-    --sky-ink: #8a5a00;
-    --rose-ink: #a8234a;
-    --emerald-ink: #6d28d9;
-    --amber-ink: #92400e;
-    --teal-ink: #a21caf;
-    --gold-ink: #9a4a0b;
-    --tint: 11%;
-
-    --shadow-1: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 14px -6px rgb(15 23 42 / 0.12);
-    --shadow-2: 0 2px 4px rgb(15 23 42 / 0.06), 0 14px 32px -12px rgb(15 23 42 / 0.22);
-    --glow-a: rgb(238 122 30 / 0.16);
-    --glow-b: rgb(224 68 106 / 0.12);
-    --glow-c: rgb(139 92 246 / 0.10);
-    --highlight: rgb(255 255 255 / 0.85);
-    --glass-border: rgb(255 255 255 / 0.7);
+    --shadow-1: 0 1px 2px rgb(17 24 39 / 0.05);
+    --shadow-2: 0 8px 24px rgb(17 24 39 / 0.08);
+    --highlight: transparent;
+    --glass-border: var(--line);
 }
 
-/* Dark mode: the signature experience */
+/* Dark mode (default) */
 .dark {
     color-scheme: dark;
-    --canvas: #120d1d;
-    --surface: #1b1428;
-    --surface-2: #251b35;
-    --surface-3: #33264a;
-    --line: rgb(255 214 190 / 0.10);
-    --line-strong: rgb(255 214 190 / 0.20);
-    --ink: #fff7f0;
-    --ink-soft: #c7b3c4;
-    --accent: #ffa04d;
-    --accent-2: #ff5e7e;
-    --accent-ink: #ffc58f;
-    --on-accent: #1b1022;
-    --btn-ink: #ffe2c7;
-    --success: #4ade80;
-    --warning: #fbbf24;
-    --danger: #f87171;
+    --canvas: #0b0d14;
+    --surface: #11141c;
+    --surface-2: #1a1e28;
+    --surface-3: #252a36;
+    --line: rgb(238 240 245 / 0.08);
+    --line-strong: rgb(238 240 245 / 0.14);
+    --ink: #eef0f5;
+    --ink-soft: #a3a9b8;
+    --ink-muted: #7a8296;
+    --accent: #ffc93c;
+    --accent-2: #f2b81f;
+    --accent-ink: #ffd36b;
+    --on-accent: #111827;
+    --success: #4cc38a;
+    --warning: #e8b04a;
+    --danger: #e5484d;
 
-    --sunset: #ffa04d;
-    --sky: #ffc857;
-    --rose: #ff6b8b;
-    --emerald: #b794f6;
-    --amber: #fbbf24;
-    --teal: #f472b6;
-    --gold: #ffb36b;
-    --sunset-ink: #ffc58f;
-    --sky-ink: #ffe0a3;
-    --rose-ink: #ffb3c3;
-    --emerald-ink: #d8c4fb;
-    --amber-ink: #fcd77a;
-    --teal-ink: #f9b4d8;
-    --gold-ink: #ffd3a8;
-    --tint: 14%;
-
-    --shadow-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
-    --shadow-2: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 18px 40px -16px rgb(0 0 0 / 0.75);
-    --glow-a: rgb(255 160 77 / 0.26);
-    --glow-b: rgb(255 94 126 / 0.20);
-    --glow-c: rgb(139 92 246 / 0.22);
-    --highlight: rgb(255 255 255 / 0.10);
-    --glass-border: rgb(255 255 255 / 0.09);
+    --shadow-1: none;
+    --shadow-2: 0 16px 40px rgb(0 0 0 / 0.45);
+    --highlight: rgb(255 255 255 / 0.04);
+    --glass-border: var(--line);
 }
 
+/* Section identities: decorative ones collapse into the neutral ramp + accent,
+   semantic ones keep a toned meaning color. */
 :root, .dark {
-    --sunset-soft: color-mix(in oklab, var(--sunset) var(--tint), transparent);
-    --sky-soft: color-mix(in oklab, var(--sky) var(--tint), transparent);
-    --rose-soft: color-mix(in oklab, var(--rose) var(--tint), transparent);
-    --emerald-soft: color-mix(in oklab, var(--emerald) var(--tint), transparent);
-    --amber-soft: color-mix(in oklab, var(--amber) var(--tint), transparent);
-    --teal-soft: color-mix(in oklab, var(--teal) var(--tint), transparent);
-    --gold-soft: color-mix(in oklab, var(--gold) var(--tint), transparent);
+    --sunset: var(--accent);
+    --sky: var(--accent);
+    --teal: var(--accent);
+    --gold: var(--accent);
+    --rose: var(--danger);
+    --emerald: var(--success);
+    --amber: var(--warning);
+
+    --sunset-soft: var(--surface-2);
+    --sky-soft: var(--surface-2);
+    --teal-soft: var(--surface-2);
+    --gold-soft: var(--surface-2);
+    --rose-soft: var(--surface-2);
+    --emerald-soft: color-mix(in oklab, var(--success) 12%, transparent);
+    --amber-soft: color-mix(in oklab, var(--warning) 12%, transparent);
+
+    --sunset-ink: var(--ink-soft);
+    --sky-ink: var(--ink-soft);
+    --teal-ink: var(--ink-soft);
+    --gold-ink: var(--accent-ink);
+    --rose-ink: var(--danger);
+    --emerald-ink: var(--success);
+    --amber-ink: var(--warning);
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
 @keyframes pop {
-    from { opacity: 0; transform: scale(0.96) translateY(6px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
 }
 @keyframes rise {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-@keyframes wiggle {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-4deg); }
-    75% { transform: rotate(4deg); }
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
 }
 @keyframes shimmer {
     from { background-position: -200% 0; }
     to { background-position: 200% 0; }
 }
-@keyframes drift-2 {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
-    50% { transform: translate3d(-4%, 3%, 0) scale(1); }
-}
-@keyframes drift {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(3%, -2%, 0) scale(1.05); }
-}
 @keyframes slide-in {
     from { transform: translateX(-100%); }
     to { transform: translateX(0); }
-}
-@keyframes travel {
-    0% { offset-distance: 0%; opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { offset-distance: 100%; opacity: 0; }
 }
 @keyframes grow {
     from { transform: scaleX(0); transform-origin: left; }
@@ -220,184 +178,135 @@ body {
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11";
-    letter-spacing: -0.005em;
-}
-
-/* Soft, slowly drifting light behind everything */
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    inset: -25%;
-    z-index: -1;
-    pointer-events: none;
-}
-/* Luminous ambient light: slow-moving pools of blue, teal and indigo behind the glass */
-body::before {
-    background:
-        radial-gradient(32% 28% at 18% 12%, var(--glow-a), transparent 70%),
-        radial-gradient(28% 26% at 82% 78%, var(--glow-b), transparent 70%),
-        radial-gradient(22% 22% at 70% 18%, var(--glow-c), transparent 70%);
-}
-body::after {
-    background:
-        radial-gradient(26% 24% at 30% 85%, var(--glow-c), transparent 70%),
-        radial-gradient(24% 22% at 90% 35%, var(--glow-a), transparent 70%);
-    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-    background: color-mix(in oklab, var(--accent) 40%, transparent);
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
 }
 
 :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 8px;
+    outline-offset: 2px;
+    border-radius: 6px;
 }
 
 /* ---------- Reusable component classes ---------- */
 @layer components {
-    /* Frosted glass panel: translucent surface + blur + soft top highlight */
+    /* Raised surface: solid fill, one hairline. Depth from surface steps, not glow. */
     .card {
-        background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 82%, transparent), color-mix(in oklab, var(--surface) 72%, transparent));
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid var(--glass-border);
-        border-radius: 1rem;
-        box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-1);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow-1);
     }
+    /* Kept for compatibility: a solid surface with a hairline. */
     .glass {
-        background: color-mix(in oklab, var(--surface) 45%, transparent);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid var(--glass-border);
-        box-shadow: inset 0 1px 0 var(--highlight);
+        background: var(--surface);
+        border: 1px solid var(--line);
     }
     .card-hover {
-        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
     }
     .card-hover:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--shadow-2);
-        border-color: color-mix(in oklab, var(--accent) 35%, var(--line));
+        border-color: var(--line-strong);
+        background-color: color-mix(in oklab, var(--surface-2) 45%, var(--surface));
     }
 
-    /* Buttons: layered shadow + top highlight, lift on hover, press on active */
     .btn {
-        position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
-        border-radius: 0.7rem;
-        padding: 0.55rem 1rem;
-        font-weight: 550;
-        font-size: 0.875rem;
-        line-height: 1.25rem;
+        gap: 8px;
+        height: 36px;
+        border-radius: 8px;
+        padding: 0 16px;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
         white-space: nowrap;
         cursor: pointer;
         user-select: none;
         border: 1px solid transparent;
-        transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+        transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
     }
-    .btn svg { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .btn:hover:not(:disabled) svg:last-child:not(:first-child) { transform: translateX(2px); }
-    .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Glass buttons: light translucent tint, hairline border, minimal shadow */
     .btn-primary {
-        color: var(--btn-ink);
-        background: color-mix(in oklab, var(--accent) 14%, transparent);
-        border-color: color-mix(in oklab, var(--accent) 32%, transparent);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+        color: var(--on-accent);
+        background: var(--accent);
+        border-color: var(--accent-2);
     }
-    .btn-primary:hover:not(:disabled) {
-        background: color-mix(in oklab, var(--accent) 22%, transparent);
-        border-color: color-mix(in oklab, var(--accent) 50%, transparent);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 22px -14px color-mix(in oklab, var(--accent) 80%, transparent);
-    }
-    .btn-primary:active:not(:disabled) { background: color-mix(in oklab, var(--accent) 26%, transparent); box-shadow: none; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-2); }
     .btn-secondary {
         color: var(--ink);
-        background: color-mix(in oklab, var(--surface) 28%, transparent);
+        background: var(--surface-2);
         border-color: var(--line);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: inset 0 1px 0 var(--highlight);
     }
-    .btn-secondary:hover:not(:disabled) {
-        background: color-mix(in oklab, var(--surface-2) 50%, transparent);
-        border-color: color-mix(in oklab, var(--accent) 30%, var(--line-strong));
-    }
-    .btn-secondary:active:not(:disabled) { background: color-mix(in oklab, var(--surface-2) 70%, transparent); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-3); border-color: var(--line-strong); }
     .btn-danger {
         color: #fff;
-        background: linear-gradient(180deg, #e46a6a, #cf4747);
-        border-color: #a83434;
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 6px 14px -6px rgb(207 71 71 / 0.6);
+        background: var(--danger);
     }
+    .btn-danger:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 88%, black); }
     .btn-ghost { color: var(--ink-soft); background: transparent; }
-    .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--surface-2); transform: none; }
-    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius: 0.6rem; }
-    .btn-icon { padding: 0.45rem; }
+    .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--surface-2); }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+    .btn-icon { width: 36px; padding: 0; }
+    .btn-sm.btn-icon { width: 32px; }
 
     .input {
         width: 100%;
         background: var(--surface-2);
         border: 1px solid var(--line-strong);
-        border-radius: 0.7rem;
-        padding: 0.6rem 0.8rem;
-        font-size: 0.9rem;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 14px;
         color: var(--ink);
-        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 150ms var(--ease-out);
     }
-    .input::placeholder { color: color-mix(in oklab, var(--ink-soft) 70%, transparent); }
-    .input:hover { border-color: color-mix(in oklab, var(--accent) 30%, var(--line-strong)); }
+    .input::placeholder { color: var(--ink-muted); }
+    .input:hover { border-color: color-mix(in oklab, var(--ink) 22%, transparent); }
     .input:focus {
         outline: none;
         background: var(--surface);
         border-color: var(--accent);
-        box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
     }
     .input[aria-invalid="true"] {
         border-color: var(--danger);
-        box-shadow: 0 0 0 3px color-mix(in oklab, var(--danger) 20%, transparent);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--danger) 18%, transparent);
     }
     select.input option { background: var(--surface); color: var(--ink); }
 
+    /* Quiet tag: small radius, regular weight. Not a glowing pill. */
     .chip {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
+        gap: 4px;
         border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 0.15rem 0.6rem;
-        font-size: 0.75rem;
-        font-weight: 600;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
         background: var(--surface-2);
         white-space: nowrap;
     }
 
+    /* Section label: sentence case, secondary color. */
     .eyebrow {
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
         color: var(--ink-soft);
     }
 
-    .text-gradient {
-        background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
+    /* Retired: gradient text renders as plain text. */
+    .text-gradient { color: inherit; }
 
     .skeleton {
         background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
@@ -408,13 +317,40 @@ body::after {
     .draw-path {
         stroke-dasharray: 1400;
         stroke-dashoffset: 1400;
-        animation: draw 2.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards;
+        animation: draw 1.2s var(--ease-out) 0.1s forwards;
     }
 
-    /* Staggered entrance for lists: set --i on children */
+    /* Staggered entrance for lists: set --i on children (first six only). */
     .stagger > * {
-        animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-        animation-delay: calc(var(--i, 0) * 45ms);
+        animation: rise 0.36s var(--ease-out) both;
+        animation-delay: calc(min(var(--i, 0), 6) * 50ms);
+    }
+
+    /* Keyboard shortcut */
+    .kbd {
+        display: inline-flex;
+        align-items: center;
+        height: 20px;
+        padding: 0 6px;
+        border: 1px solid var(--line-strong);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1;
+        color: var(--ink-soft);
+        background: var(--surface);
+    }
+
+    /* Signature: the ember dot marks the one recommended next step, nowhere else. */
+    .ember-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
     }
 }
 
@@ -439,197 +375,74 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 html.reduce-motion .draw-path { stroke-dashoffset: 0; }
 
 /* ==================================================================
-   HUD layer: holographic interface effects.
-   Active only with <html class="dark hud"> (Settings → HUD effects).
+   HUD layer. Active only with <html class="dark hud"> (Settings → HUD effects).
+   Kept deliberately quiet: corner ticks on panels, mono figures. No glow, no loops.
 =================================================================== */
-:root { --hud: #ffc27a; --hud-soft: rgb(255 194 122 / 0.12); }
+:root { --hud: var(--accent); --hud-soft: color-mix(in oklab, var(--accent) 12%, transparent); }
 
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes spin-rev { to { transform: rotate(-360deg); } }
-@keyframes pulse-core { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
-@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes boot-line { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
-@keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: 0.6; } 94% { opacity: 1; } }
 
-.spin-slow { animation: spin-slow 40s linear infinite; transform-origin: center; transform-box: fill-box; }
-.spin-rev { animation: spin-rev 26s linear infinite; transform-origin: center; transform-box: fill-box; }
-.pulse-core { animation: pulse-core 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-.caret::after { content: "▍"; margin-left: 1px; color: var(--hud); animation: blink 1s steps(1) infinite; }
+/* Former looping effects are now static. */
+.spin-slow, .spin-rev, .pulse-core { animation: none; }
+.caret::after { content: "▍"; margin-left: 1px; color: var(--ink-muted); animation: blink 1s steps(1) infinite; }
 
-
-/* Corner-bracket frames on every panel */
 .dark.hud .card {
-    --bc: color-mix(in oklab, var(--hud) 30%, transparent);
-    border-radius: 0.75rem;
-    border-color: rgb(255 194 122 / 0.13);
+    --bc: color-mix(in oklab, var(--accent) 28%, transparent);
     background:
-        linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 12px 1.5px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 1.5px 12px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) right 6px top 6px / 12px 1.5px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) right 6px top 6px / 1.5px 12px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) left 6px bottom 6px / 12px 1.5px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) left 6px bottom 6px / 1.5px 12px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 12px 1.5px no-repeat,
-        linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 1.5px 12px no-repeat,
-        linear-gradient(180deg, color-mix(in oklab, var(--surface) 82%, transparent), color-mix(in oklab, var(--surface) 72%, transparent));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: var(--shadow-1), inset 0 1px 0 var(--highlight);
+        linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 10px 1px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) left 6px top 6px / 1px 10px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 10px 1px no-repeat,
+        linear-gradient(var(--bc), var(--bc)) right 6px bottom 6px / 1px 10px no-repeat,
+        var(--surface);
 }
-.dark.hud .card-hover:hover {
-    --bc: var(--hud);
-    border-color: rgb(255 194 122 / 0.35);
-    box-shadow: var(--shadow-2), 0 0 0 1px rgb(255 194 122 / 0.08), 0 0 28px -8px rgb(255 194 122 / 0.35);
-}
-.dark.hud .eyebrow {
-    letter-spacing: 0.14em;
-    color: color-mix(in oklab, var(--hud) 70%, var(--ink-soft));
-}
-.dark.hud .input { border-color: rgb(255 194 122 / 0.18); }
-.dark.hud .input:focus { border-color: var(--hud); box-shadow: 0 0 0 4px rgb(255 194 122 / 0.15), 0 0 18px -4px rgb(255 194 122 / 0.4); }
-.dark.hud :focus-visible { outline-color: var(--hud); }
-.hud-text { font-variant-numeric: tabular-nums; color: var(--hud); text-shadow: 0 0 8px rgb(255 194 122 / 0.5); }
-html:not(.dark) .hud-text { color: var(--accent); text-shadow: none; }
-
-@media (prefers-reduced-motion: reduce) {
-    .spin-slow, .spin-rev, .pulse-core { animation: none !important; }
-}
-html.reduce-motion .spin-slow, html.reduce-motion .spin-rev, html.reduce-motion .pulse-core { animation: none !important; }
+.hud-text { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--accent-ink); }
 
 @keyframes grow-y { from { transform: scaleY(0); transform-origin: top; } to { transform: scaleY(1); transform-origin: top; } }
 @keyframes dash-in { from { stroke-dashoffset: var(--dash-from); } }
 
-/* ---------- Logo motion: the steel heats up on hover ---------- */
-.forge-mark .forge-heat { opacity: 0.7; transition: opacity 0.4s ease; }
-.forge-mark .forge-steel { transform-box: fill-box; transform-origin: left center; transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.group:hover .forge-mark .forge-heat { opacity: 1; }
-.group:hover .forge-mark .forge-steel { filter: brightness(1.2) drop-shadow(0 0 3px #ffa04d); transform: scaleX(1.04); }
-
-/* ---------- Theme switch: turning a page, like flipping through a stack of résumés ----------
-   The old theme is the top page; it lifts at the right edge and turns over its left
-   spine, revealing the new theme underneath. */
-::view-transition-group(root) { animation-duration: 1s; }
-::view-transition-image-pair(root) { isolation: isolate; perspective: 2400px; }
+/* ---------- Theme switch: a short crossfade ---------- */
 ::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; backface-visibility: hidden; }
-::view-transition-old(root) {
-    z-index: 2;
-    transform-origin: left center;
-    animation: page-turn 1s cubic-bezier(0.55, 0.05, 0.25, 1) both;
-}
-::view-transition-new(root) { z-index: 1; animation: page-under 1s ease-out both; }
-@keyframes page-turn {
-    0% { transform: rotateY(0deg); box-shadow: 0 0 0 rgb(0 0 0 / 0); filter: brightness(1); }
-    25% { transform: rotateY(-18deg) skewY(-1deg); box-shadow: 30px 0 60px rgb(0 0 0 / 0.35); }
-    100% { transform: rotateY(-120deg); box-shadow: 60px 0 80px rgb(0 0 0 / 0); filter: brightness(0.6); }
-}
-@keyframes page-under {
-    0% { filter: brightness(0.75); }
-    100% { filter: brightness(1); }
-}
+::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* Forge embers rising (Stoic section) */
-@keyframes ember-rise {
-    0% { transform: translateY(0) scale(1); opacity: 0; }
-    15% { opacity: 0.9; }
-    100% { transform: translateY(-420px) translateX(30px) scale(0.3); opacity: 0; }
-}
-.ember { animation: ember-rise 7s ease-out infinite; box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent-2); }
-@media (prefers-reduced-motion: reduce) { .ember { display: none; } }
-html.reduce-motion .ember { display: none; }
+/* Retired decoration (embers, motes): never rendered. */
+.ember, .mote, .motes { display: none; }
 
-
-/* ---------- Scroll reveal & intro motion (landing) ----------
-   Scroll reveals use CSS scroll-driven animations: progress is bound to scroll position
-   and runs on the compositor, so it never lags behind fast scrolling. Browsers without
-   support simply show content normally. */
-@supports (animation-timeline: view()) {
-    [data-reveal] {
-        animation: reveal-up linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 40%;
-    }
-}
-@keyframes reveal-up {
-    from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.985); }
-    to { opacity: 1; transform: none; }
-}
-
-/* intro (page load): hero words and blocks rise in once */
-.w-intro {
-    display: inline-block;
-    animation: word-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms + 80ms);
-}
-.intro { animation: intro-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
-@keyframes word-in { from { opacity: 0; transform: translate3d(0, 0.45em, 0); } to { opacity: 1; transform: none; } }
-@keyframes intro-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
-
-/* stronger glass for the sticky header so scrolled content doesn't read through */
-.glass-strong { background: color-mix(in oklab, var(--surface) 90%, transparent); }
-
-/* floating light motes */
-.mote {
-    position: absolute;
-    bottom: -10px;
-    width: var(--size, 3px);
-    height: var(--size, 3px);
-    border-radius: 999px;
-    background: var(--accent-2);
-    box-shadow: 0 0 10px var(--accent-2), 0 0 22px var(--accent);
-    opacity: 0;
-    animation: mote-rise 20s linear infinite;
-    will-change: transform, opacity;
-}
-.mote:nth-child(3n) { background: var(--accent); }
-.mote:nth-child(4n) { background: #c4b5fd; box-shadow: 0 0 10px #a78bfa; }
-@keyframes mote-rise {
-    0% { transform: translate3d(0, 0, 0); opacity: 0; }
-    10% { opacity: 0.7; }
-    50% { transform: translate3d(var(--sway, 0), -55vh, 0); }
-    90% { opacity: 0.5; }
-    100% { transform: translate3d(0, -110vh, 0); opacity: 0; }
-}
+/* Page-load entrance for the landing hero: one short fade and rise. */
+.intro { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(min(var(--d, 0), 240) * 1ms); }
 
 @media (prefers-reduced-motion: reduce) {
-    [data-reveal], .w-intro, .intro { animation: none !important; opacity: 1 !important; transform: none !important; }
-    .motes { display: none; }
+    .intro { animation: none !important; }
 }
-html.reduce-motion [data-reveal], html.reduce-motion .w-intro, html.reduce-motion .intro { animation: none !important; opacity: 1 !important; transform: none !important; }
-html.reduce-motion .motes { display: none; }
+html.reduce-motion .intro { animation: none !important; }
 
-/* ---------- Dialog surface: solid, softly lit (no muddy glass over the backdrop) ---------- */
+.glass-strong { background: var(--canvas); }
+
+/* ---------- Dialog surface: solid ---------- */
 .modal-surface {
-    background:
-        radial-gradient(120% 60% at 50% 0%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
-        var(--surface);
-    border: 1px solid var(--glass-border);
-    border-radius: 1.25rem;
-    box-shadow: inset 0 1px 0 var(--highlight), 0 30px 80px -20px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 0 0 / 0.04);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-2);
 }
 
-/* ---------- Celebration ---------- */
-@keyframes rays-spin { to { transform: rotate(360deg); } }
-@keyframes badge-in { 0% { transform: scale(0.4) rotate(-12deg); opacity: 0; } 60% { transform: scale(1.12) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+/* ---------- Celebration: a single, calm entrance ---------- */
+@keyframes badge-in { from { transform: scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--bx), var(--by)) scale(0.2); opacity: 0; } }
-.celebrate-rays { animation: rays-spin 14s linear infinite; }
-.celebrate-badge { animation: badge-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.celebrate-burst { animation: burst 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.15s both; }
-@media (prefers-reduced-motion: reduce) { .celebrate-rays, .celebrate-badge, .celebrate-burst { animation: none !important; } }
-html.reduce-motion .celebrate-rays, html.reduce-motion .celebrate-badge, html.reduce-motion .celebrate-burst { animation: none !important; }
+.celebrate-rays { display: none; }
+.celebrate-badge { animation: badge-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.celebrate-burst { animation: burst 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+@media (prefers-reduced-motion: reduce) { .celebrate-badge, .celebrate-burst { animation: none !important; } }
+html.reduce-motion .celebrate-badge, html.reduce-motion .celebrate-burst { animation: none !important; }
 
-@keyframes panel-in { from { opacity: 0; transform: translate3d(24px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes panel-in { from { opacity: 0; transform: translate3d(12px, 0, 0); } to { opacity: 1; transform: none; } }
 
 /* inputs inside a container that shows its own focus state */
 .no-focus-ring:focus-visible { outline: none; }
 
-/* Sticky in-page navigation: near-solid so labels stay readable over content */
+/* Sticky in-page navigation: solid so labels stay readable over content */
 .nav-solid {
-    background: color-mix(in oklab, var(--surface) 96%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--line-strong);
-    box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.55), inset 0 1px 0 var(--highlight);
+    background: var(--surface);
+    border: 1px solid var(--line);
 }

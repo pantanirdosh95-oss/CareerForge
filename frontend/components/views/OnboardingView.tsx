@@ -146,7 +146,7 @@ function Wizard({ initial }: { initial: Profile | null }) {
                         <span className="tabular-nums">{progress}%</span>
                     </div>
                     <div className="h-1 overflow-hidden rounded-full bg-surface-3" role="progressbar" aria-label="Onboarding progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-                        <div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)]" style={{ width: `${progress}%` }} />
+                        <div className="h-full rounded-full bg-accent transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ width: `${progress}%` }} />
                     </div>
                     <ol className="mt-3 hidden gap-1 sm:flex" aria-label="Steps">
                         {STEPS.map((s, i) => (
@@ -165,7 +165,7 @@ function Wizard({ initial }: { initial: Profile | null }) {
                     </ol>
                 </div>
 
-                <section key={current.id} className="card p-6 sm:p-8" style={{ animation: `${dir > 0 ? "rise" : "pop"} 0.45s cubic-bezier(0.2,0.8,0.2,1) both` }} aria-labelledby="step-title">
+                <section key={current.id} className="card p-6 sm:p-8" style={{ animation: `${dir > 0 ? "rise" : "pop"} 0.45s cubic-bezier(0.22,1,0.36,1) both` }} aria-labelledby="step-title">
                     <p className="eyebrow mb-2">{current.optional ? "Optional" : editing ? "Edit profile" : "Getting started"}</p>
                     <h1 id="step-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">{current.title}</h1>
                     <p className="mt-2 text-ink-soft">{current.subtitle}</p>
@@ -329,8 +329,8 @@ function Choice<T extends string>({ label, options, value, onChange }: { label: 
                         aria-checked={value === o}
                         key={o}
                         onClick={() => onChange(o)}
-                        className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200 ${
-                            value === o ? "border-accent bg-sunset-soft shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_18%,transparent)]" : "border-line-strong hover:border-accent/50 hover:bg-surface-2"
+                        className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
+                            value === o ? "border-accent bg-sunset-soft" : "border-line-strong hover:border-accent/50 hover:bg-surface-2"
                         }`}
                     >
                         <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${value === o ? "border-accent" : "border-line-strong"}`}>
@@ -357,8 +357,8 @@ export function Chips({ label, options, selected, onToggle, hint }: { label: str
                             key={o}
                             aria-pressed={on}
                             onClick={() => onToggle(o)}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-all duration-200 active:scale-95 ${
-                                on ? "border-accent bg-accent text-on-accent shadow-[0_4px_12px_-4px_var(--accent)]" : "border-line-strong text-ink-soft hover:border-accent/50 hover:text-ink"
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors active:scale-95 ${
+                                on ? "border-accent bg-accent text-on-accent" : "border-line-strong text-ink-soft hover:border-accent/50 hover:text-ink"
                             }`}
                         >
                             {on && <Icon name="check" className="h-3.5 w-3.5" />}

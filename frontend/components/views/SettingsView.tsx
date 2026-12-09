@@ -23,8 +23,8 @@ function Toggle({ label, description, checked, onChange }: { label: string; desc
             </span>
             <span className="relative mt-1 inline-flex shrink-0">
                 <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-                <span className="h-7 w-12 rounded-full border border-line bg-surface-3 transition peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sunset-ink" />
-                <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-surface shadow transition peer-checked:translate-x-5" />
+                <span className="h-7 w-12 rounded-full border border-line bg-surface-3 transition-colors peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sunset-ink" />
+                <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-surface shadow transition-colors peer-checked:translate-x-5" />
             </span>
         </label>
     );
@@ -223,7 +223,7 @@ function AccountSection() {
         <section className="card space-y-4 p-6">
             <h2 className="text-base font-semibold">Account</h2>
             <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-2/50 p-4">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-accent font-semibold text-on-accent">{user.name.charAt(0).toUpperCase()}</span>
                 <div className="min-w-0 flex-1">
                     <p className="font-semibold">{user.name}</p>
                     <p className="truncate text-sm text-ink-soft">{user.email}</p>

@@ -230,7 +230,7 @@ function JobCompare({ onAdd }: { onAdd: (name: string, status: Skill["status"]) 
                         <p className="mb-2 text-sm font-semibold">Not on your list ({result.missing.length})</p>
                         <div className="flex flex-wrap gap-1.5">
                             {result.missing.map((s) => (
-                                <button key={s.name} className="chip transition hover:border-accent" onClick={() => onAdd(s.name, "learning")} title={`Add ${s.name} to learning plan`}>
+                                <button key={s.name} className="chip transition-colors hover:border-accent" onClick={() => onAdd(s.name, "learning")} title={`Add ${s.name} to learning plan`}>
                                     <Icon name="plus" className="h-3 w-3" /> {s.name}
                                 </button>
                             ))}
